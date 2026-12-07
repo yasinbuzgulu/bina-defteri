@@ -1,5 +1,7 @@
 import * as Haptics from 'expo-haptics';
-import { ArrowDownLeft, Receipt } from 'lucide-react-native';
+import { router, Stack } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { ArrowDownLeft, Plus, Receipt } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import {
@@ -7,6 +9,7 @@ import {
   Button,
   Card,
   ErrorState,
+  HeaderIconButton,
   ListRow,
   ListSection,
   MoneyText,
@@ -16,6 +19,7 @@ import {
 } from '@/components';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import {
+  receiptUrl,
   useApprovePayment,
   useCashSummary,
   useRejectPayment,
@@ -48,6 +52,17 @@ export default function Cash() {
   const d = q.data;
   return (
     <Screen refreshing={q.isRefetching} onRefresh={() => q.refetch()}>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <HeaderIconButton
+              icon={Plus}
+              label={tr.expense.title}
+              onPress={() => router.push('/gider-ekle')}
+            />
+          ),
+        }}
+      />
       <Card style={styles.summary}>
         <AppText variant="footnote" color="textSecondary" weight="600">
           {tr.cash.balance.toLocaleUpperCase('tr-TR')}
@@ -91,6 +106,14 @@ export default function Cash() {
               title={e.aciklama || tr.cash.category[e.kategori]}
               subtitle={`${tr.cash.category[e.kategori]} · ${formatDate(e.tarih)}`}
               value={formatMoney(e.tutar)}
+              onPress={
+                e.fis_url
+                  ? async () => {
+                      const url = await receiptUrl(e.fis_url!);
+                      if (url) WebBrowser.openBrowserAsync(url).catch(() => undefined);
+                    }
+                  : undefined
+              }
             />
           ))
         ) : (

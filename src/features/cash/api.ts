@@ -158,3 +158,57 @@ export function useCancelPayment(buildingId: string) {
     onSuccess: invalidate,
   });
 }
+
+/** Özel `receipts` kovasına yükler ve depolama yolunu döner (görüntülemek için imzalı URL gerekir). */
+export async function uploadReceipt(
+  folder: string,
+  uri: string,
+  mimeType?: string | null,
+): Promise<string> {
+  const res = await fetch(uri);
+  const body = await res.arrayBuffer();
+  const type = mimeType ?? 'image/jpeg';
+  const ext = type.includes('png') ? 'png' : type.includes('pdf') ? 'pdf' : 'jpg';
+  const path = `${folder}/${Date.now()}.${ext}`;
+  const { error } = await supabase.storage
+    .from('receipts')
+    .upload(path, body, { contentType: type });
+  if (error) throw error;
+  return path;
+}
+
+export async function receiptUrl(path: string): Promise<string | null> {
+  const { data } = await supabase.storage.from('receipts').createSignedUrl(path, 600);
+  return data?.signedUrl ?? null;
+}
+
+export type NewExpense = {
+  tutar: number;
+  kategori: Tables<'expenses'>['kategori'];
+  tarih: string;
+  aciklama?: string;
+  fis?: { uri: string; mimeType?: string | null } | null;
+};
+
+/** GD-01: gider kaydı (fiş fotoğrafı isteğe bağlı). */
+export function useAddExpense(buildingId: string, userId: string | null) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (v: NewExpense) => {
+      const fis_url = v.fis
+        ? await uploadReceipt(`${buildingId}/fis`, v.fis.uri, v.fis.mimeType)
+        : null;
+      const { error } = await supabase.from('expenses').insert({
+        building_id: buildingId,
+        tutar: v.tutar,
+        kategori: v.kategori,
+        tarih: v.tarih,
+        aciklama: v.aciklama || null,
+        fis_url,
+        kaydeden: userId,
+      });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
