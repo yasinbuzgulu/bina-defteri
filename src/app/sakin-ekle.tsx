@@ -3,7 +3,16 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { AppText, Button, DateField, KeyboardScreen, ModalCancel, SegmentedControl, TextField, useToast } from '@/components';
+import {
+  AppText,
+  Button,
+  DateField,
+  KeyboardScreen,
+  ModalCancel,
+  SegmentedControl,
+  TextField,
+  useToast,
+} from '@/components';
 import { useBuildingId } from '@/features/building/BuildingProvider';
 import { useAddResident } from '@/features/units/api';
 import { tr } from '@/i18n/tr';
@@ -32,7 +41,9 @@ export default function AddOfflineResident() {
       { unitId: unit, ad: ad.trim(), soyad: soyad.trim(), tip, baslangic },
       {
         onSuccess: () => {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+            () => undefined,
+          );
           toast(tr.offline.added);
           router.back();
         },
@@ -62,7 +73,12 @@ export default function AddOfflineResident() {
           autoFocus
           error={error ?? undefined}
         />
-        <TextField label={tr.invite.lastName} value={soyad} onChangeText={setSoyad} autoCapitalize="words" />
+        <TextField
+          label={tr.invite.lastName}
+          value={soyad}
+          onChangeText={setSoyad}
+          autoCapitalize="words"
+        />
         <AppText variant="subhead" weight="600" style={styles.typeLabel}>
           {tr.invite.typeLabel}
         </AppText>
@@ -74,7 +90,12 @@ export default function AddOfflineResident() {
             { value: 'kiraci', label: tr.occupancyType.kiraci },
           ]}
         />
-        <DateField label={tr.offline.startDate} value={baslangic} onChange={setBaslangic} style={styles.date} />
+        <DateField
+          label={tr.offline.startDate}
+          value={baslangic}
+          onChange={setBaslangic}
+          style={styles.date}
+        />
       </KeyboardScreen>
     </>
   );

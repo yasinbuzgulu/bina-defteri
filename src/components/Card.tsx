@@ -2,7 +2,11 @@ import { Pressable, StyleSheet, View, type ViewProps, type ViewStyle } from 'rea
 
 import { cardShadow, radius, spacing, useTheme } from '@/theme';
 
-type Props = ViewProps & { padded?: boolean; onPress?: () => void; style?: ViewStyle | ViewStyle[] };
+type Props = ViewProps & {
+  padded?: boolean;
+  onPress?: () => void;
+  style?: ViewStyle | ViewStyle[];
+};
 
 export function Card({ padded = true, onPress, style, children, ...rest }: Props) {
   const { colors, scheme } = useTheme();

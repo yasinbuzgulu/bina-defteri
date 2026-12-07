@@ -76,6 +76,12 @@ const styles = StyleSheet.create({
     padding: spacing.xs,
     gap: spacing.sm,
   },
-  btn: { width: minTouch, height: minTouch, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
+  btn: {
+    width: minTouch,
+    height: minTouch,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   value: { flex: 1 },
 });

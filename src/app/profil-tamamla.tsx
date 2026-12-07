@@ -66,10 +66,19 @@ export default function CompleteProfile() {
   return (
     <KeyboardScreen
       headerOffset={100}
-      footer={<Button title={editing ? tr.common.save : tr.auth.finish} onPress={() => onSubmit()} loading={saving} testID="finish" />}
+      footer={
+        <Button
+          title={editing ? tr.common.save : tr.auth.finish}
+          onPress={() => onSubmit()}
+          loading={saving}
+          testID="finish"
+        />
+      }
     >
       {editing ? (
-        <Stack.Screen options={{ title: tr.profile.editProfile, headerBackVisible: true, gestureEnabled: true }} />
+        <Stack.Screen
+          options={{ title: tr.profile.editProfile, headerBackVisible: true, gestureEnabled: true }}
+        />
       ) : null}
       <View style={styles.head}>
         <AppText variant="title1" accessibilityRole="header">
@@ -141,7 +150,12 @@ export default function CompleteProfile() {
         control={control}
         name="kvkk"
         render={({ field }) => (
-          <Checkbox checked={field.value} onChange={field.onChange} label={tr.auth.consent} error={e.kvkk?.message} />
+          <Checkbox
+            checked={field.value}
+            onChange={field.onChange}
+            label={tr.auth.consent}
+            error={e.kvkk?.message}
+          />
         )}
       />
       {serverError ? (

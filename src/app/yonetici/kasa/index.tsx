@@ -15,7 +15,12 @@ import {
   useToast,
 } from '@/components';
 import { useBuilding } from '@/features/building/BuildingProvider';
-import { useApprovePayment, useCashSummary, useRejectPayment, type PendingPayment } from '@/features/cash/api';
+import {
+  useApprovePayment,
+  useCashSummary,
+  useRejectPayment,
+  type PendingPayment,
+} from '@/features/cash/api';
 import { tr } from '@/i18n/tr';
 import { askText } from '@/lib/actionSheet';
 import { formatDate, formatPeriod } from '@/lib/date';
@@ -53,7 +58,12 @@ export default function Cash() {
             <AppText variant="footnote" color="textSecondary">
               {`${formatPeriod(d.donem)} · ${tr.cash.income}`}
             </AppText>
-            <MoneyText kurus={d.monthIncome} variant="amountSmall" color="success" decimals={false} />
+            <MoneyText
+              kurus={d.monthIncome}
+              variant="amountSmall"
+              color="success"
+              decimals={false}
+            />
           </View>
           <View style={styles.splitCol}>
             <AppText variant="footnote" color="textSecondary">
@@ -91,7 +101,15 @@ export default function Cash() {
   );
 }
 
-function PendingRow({ p, buildingId, isLast }: { p: PendingPayment; buildingId: string; isLast?: boolean }) {
+function PendingRow({
+  p,
+  buildingId,
+  isLast,
+}: {
+  p: PendingPayment;
+  buildingId: string;
+  isLast?: boolean;
+}) {
   const approve = useApprovePayment(buildingId);
   const reject = useRejectPayment(buildingId);
   const toast = useToast();
@@ -100,14 +118,17 @@ function PendingRow({ p, buildingId, isLast }: { p: PendingPayment; buildingId: 
     <View
       style={[
         styles.pending,
-        !isLast && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+        !isLast && {
+          borderBottomWidth: StyleSheet.hairlineWidth,
+          borderBottomColor: colors.border,
+        },
       ]}
     >
       <ListRow
         icon={ArrowDownLeft}
         iconColor="warning"
         iconBg="warningSoft"
-        title={`${tr.common.unit} ${p.unit?.ad ?? ''} · ${p.odeyen_ad ?? ''}`.trim()}
+        title={[`${tr.common.unit} ${p.unit?.ad ?? ''}`, p.odeyen_ad].filter(Boolean).join(' · ')}
         subtitle={`${tr.units.paymentMethod[p.yontem]} · ${formatDate(p.tarih)}${p.not_metni ? ` · ${p.not_metni}` : ''}`}
         value={formatMoney(p.tutar)}
         isLast
@@ -120,8 +141,16 @@ function PendingRow({ p, buildingId, isLast }: { p: PendingPayment; buildingId: 
           style={styles.action}
           loading={reject.isPending}
           onPress={() =>
-            askText(tr.cash.reject, tr.cash.rejectReason, tr.cash.reject, tr.cash.rejectDefault, (neden) =>
-              reject.mutate({ paymentId: p.id, neden }, { onError: (e) => toast(errorMessage(e)) }),
+            askText(
+              tr.cash.reject,
+              tr.cash.rejectReason,
+              tr.cash.reject,
+              tr.cash.rejectDefault,
+              (neden) =>
+                reject.mutate(
+                  { paymentId: p.id, neden },
+                  { onError: (e) => toast(errorMessage(e)) },
+                ),
             )
           }
         />
@@ -134,7 +163,9 @@ function PendingRow({ p, buildingId, isLast }: { p: PendingPayment; buildingId: 
           onPress={() =>
             approve.mutate(p.id, {
               onSuccess: () => {
-                Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+                Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+                  () => undefined,
+                );
                 toast(tr.cash.approved);
               },
               onError: (e) => toast(errorMessage(e)),
@@ -148,7 +179,12 @@ function PendingRow({ p, buildingId, isLast }: { p: PendingPayment; buildingId: 
 
 const styles = StyleSheet.create({
   summary: { gap: spacing.xs, marginBottom: spacing.xxl },
-  split: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, marginTop: spacing.md, paddingTop: spacing.md },
+  split: {
+    flexDirection: 'row',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    marginTop: spacing.md,
+    paddingTop: spacing.md,
+  },
   splitCol: { flex: 1, gap: 2 },
   pending: { paddingBottom: spacing.md },
   actions: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg },

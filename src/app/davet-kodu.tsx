@@ -20,7 +20,14 @@ export default function EnterInviteCode() {
       <ModalCancel />
       <KeyboardScreen
         headerOffset={60}
-        footer={<Button title={tr.invite.lookUp} onPress={() => go()} disabled={!valid} testID="lookup-invite" />}
+        footer={
+          <Button
+            title={tr.invite.lookUp}
+            onPress={() => go()}
+            disabled={!valid}
+            testID="lookup-invite"
+          />
+        }
       >
         <AppText variant="body" color="textSecondary" style={styles.lead}>
           {tr.invite.joinBody}

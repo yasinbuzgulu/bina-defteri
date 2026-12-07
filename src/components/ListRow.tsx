@@ -55,7 +55,10 @@ export function ListRow({
       <View
         style={[
           styles.main,
-          !isLast && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+          !isLast && {
+            borderBottomWidth: StyleSheet.hairlineWidth,
+            borderBottomColor: colors.border,
+          },
         ]}
       >
         <View style={styles.texts}>
@@ -93,7 +96,12 @@ export function ListRow({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', paddingLeft: spacing.lg, minHeight: minTouch + 6 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: spacing.lg,
+    minHeight: minTouch + 6,
+  },
   iconWrap: {
     width: 30,
     height: 30,

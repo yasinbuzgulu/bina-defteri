@@ -46,7 +46,9 @@ export function useAcceptInvite() {
     mutationFn: async (code: string) => {
       const { data, error } = await supabase.rpc('accept_invite', { p_kod: code });
       if (error) throw error;
-      return z.object({ building_id: z.string(), unit_id: z.string(), occupancy_id: z.string() }).parse(data);
+      return z
+        .object({ building_id: z.string(), unit_id: z.string(), occupancy_id: z.string() })
+        .parse(data);
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['memberships'] }),
   });

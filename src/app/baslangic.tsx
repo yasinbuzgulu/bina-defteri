@@ -68,7 +68,11 @@ function Choice({
       style={({ pressed }) => [
         styles.choice,
         cardShadow,
-        { backgroundColor: colors.surface, borderColor: colors.hairline, opacity: pressed ? 0.85 : 1 },
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.hairline,
+          opacity: pressed ? 0.85 : 1,
+        },
       ]}
     >
       <View style={[styles.choiceIcon, { backgroundColor: colors.surfaceMuted }]}>
@@ -99,6 +103,12 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     minHeight: minTouch * 2,
   },
-  choiceIcon: { width: 48, height: 48, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  choiceIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   choiceText: { flex: 1, gap: 2 },
 });

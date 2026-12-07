@@ -13,7 +13,10 @@ type Props<T extends string> = {
 export function SegmentedControl<T extends string>({ options, value, onChange }: Props<T>) {
   const { colors, scheme } = useTheme();
   return (
-    <View accessibilityRole="tablist" style={[styles.wrap, { backgroundColor: colors.surfaceMuted }]}>
+    <View
+      accessibilityRole="tablist"
+      style={[styles.wrap, { backgroundColor: colors.surfaceMuted }]}
+    >
       {options.map((o) => {
         const selected = o.value === value;
         return (
@@ -33,7 +36,11 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
               },
             ]}
           >
-            <AppText variant="subhead" weight={selected ? '600' : '500'} color={selected ? 'text' : 'textSecondary'}>
+            <AppText
+              variant="subhead"
+              weight={selected ? '600' : '500'}
+              color={selected ? 'text' : 'textSecondary'}
+            >
               {o.label}
             </AppText>
           </Pressable>

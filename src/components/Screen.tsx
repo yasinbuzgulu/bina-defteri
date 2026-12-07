@@ -31,7 +31,11 @@ export function Screen({
 }: Props) {
   const { colors } = useTheme();
   return (
-    <SafeAreaView edges={edges} style={[styles.flex, { backgroundColor: colors.background }]} testID={testID}>
+    <SafeAreaView
+      edges={edges}
+      style={[styles.flex, { backgroundColor: colors.background }]}
+      testID={testID}
+    >
       {scroll ? (
         <ScrollView
           style={styles.flex}
@@ -41,7 +45,11 @@ export function Screen({
           contentContainerStyle={[styles.content, contentStyle]}
           refreshControl={
             onRefresh ? (
-              <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={colors.textTertiary} />
+              <RefreshControl
+                refreshing={!!refreshing}
+                onRefresh={onRefresh}
+                tintColor={colors.textTertiary}
+              />
             ) : undefined
           }
         >
@@ -51,7 +59,13 @@ export function Screen({
         <View style={[styles.flex, styles.content, contentStyle]}>{children}</View>
       )}
       {footer ? (
-        <SafeAreaView edges={['bottom']} style={[styles.footer, { backgroundColor: colors.background, borderTopColor: colors.hairline }]}>
+        <SafeAreaView
+          edges={['bottom']}
+          style={[
+            styles.footer,
+            { backgroundColor: colors.background, borderTopColor: colors.hairline },
+          ]}
+        >
           {footer}
         </SafeAreaView>
       ) : null}

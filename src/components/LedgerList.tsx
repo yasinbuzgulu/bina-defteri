@@ -37,7 +37,11 @@ export function LedgerList({ entries, header }: { entries: LedgerEntry[]; header
   return (
     <ListSection header={header}>
       {entries.map((e) =>
-        e.kind === 'charge' ? <ChargeRow key={`c-${e.id}`} c={e.charge} /> : <PaymentRow key={`p-${e.id}`} e={e} />,
+        e.kind === 'charge' ? (
+          <ChargeRow key={`c-${e.id}`} c={e.charge} />
+        ) : (
+          <PaymentRow key={`p-${e.id}`} e={e} />
+        ),
       )}
     </ListSection>
   );
@@ -75,7 +79,13 @@ function ChargeRow({ c, isLast }: { c: Views<'charge_balances'>; isLast?: boolea
   );
 }
 
-function PaymentRow({ e, isLast }: { e: Extract<LedgerEntry, { kind: 'payment' }>; isLast?: boolean }) {
+function PaymentRow({
+  e,
+  isLast,
+}: {
+  e: Extract<LedgerEntry, { kind: 'payment' }>;
+  isLast?: boolean;
+}) {
   const p = e.payment;
   const status: BadgeStatus | null =
     p.durum === 'onay_bekliyor'

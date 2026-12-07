@@ -22,7 +22,8 @@ export default function Gate() {
   let target: Href | null = null;
   if (session === null) target = '/giris';
   else if (session && profile !== undefined && !profileComplete) target = '/profil-tamamla';
-  else if (session && profileComplete && pending) target = { pathname: '/davet/[kod]', params: { kod: pending } };
+  else if (session && profileComplete && pending)
+    target = { pathname: '/davet/[kod]', params: { kod: pending } };
   else if (session && profileComplete && pending === null && !isLoading && memberships) {
     target = memberships.length === 0 ? '/baslangic' : isManager ? '/yonetici/ana' : '/sakin/ana';
   }
@@ -44,4 +45,6 @@ export default function Gate() {
   );
 }
 
-const styles = StyleSheet.create({ center: { flex: 1, alignItems: 'center', justifyContent: 'center' } });
+const styles = StyleSheet.create({
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+});

@@ -28,7 +28,9 @@ export function DateField({ label, value, onChange, maximumDate, minimumDate, st
   const [open, setOpen] = useState(false);
   const date = parse(value);
   return (
-    <View style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }, style]}>
+    <View
+      style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }, style]}
+    >
       <AppText variant="body" style={styles.label}>
         {label}
       </AppText>
@@ -88,5 +90,9 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   label: { flex: 1 },
-  androidBtn: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.sm },
+  androidBtn: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.sm,
+  },
 });

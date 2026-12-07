@@ -34,14 +34,16 @@ export const tr = {
   role: { yonetici: 'Yönetici', yardimci: 'Yardımcı yönetici', sakin: 'Sakin' },
   auth: {
     welcomeTitle: 'Apartmanınızın defteri, cebinizde',
-    welcomeBody: 'Aidat, ödeme ve duyurular tek yerde. Kim ödedi, para nereye gitti; herkes aynı defteri görür.',
+    welcomeBody:
+      'Aidat, ödeme ve duyurular tek yerde. Kim ödedi, para nereye gitti; herkes aynı defteri görür.',
     emailLabel: 'E-posta adresiniz',
     emailPlaceholder: 'ornek@eposta.com',
     emailInvalid: 'Geçerli bir e-posta adresi yazın.',
     sendCode: 'Giriş kodu gönder',
     noPassword: 'Şifre yok. E-postanıza gelen kodla girersiniz.',
     codeTitle: 'Kodu girin',
-    codeBody: (email: string) => `${email} adresine 6 haneli bir kod gönderdik. Kod 10 dakika geçerli.`,
+    codeBody: (email: string) =>
+      `${email} adresine 6 haneli bir kod gönderdik. Kod 10 dakika geçerli.`,
     codeLabel: 'Giriş kodu',
     verify: 'Giriş yap',
     resendIn: (s: number) => `Yeni kod ${s} sn sonra istenebilir`,
@@ -57,7 +59,8 @@ export const tr = {
     phone: 'Telefon',
     phoneHint: 'Yalnız apartman yönetimi görür.',
     nameRequired: 'Bu alan zorunlu.',
-    consent: 'Aydınlatma metnini okudum; verilerimin Bina Defteri hizmeti için yurt dışındaki (AB, Frankfurt) sunucularda işlenmesine açık rıza veriyorum.',
+    consent:
+      'Aydınlatma metnini okudum; verilerimin Bina Defteri hizmeti için yurt dışındaki (AB, Frankfurt) sunucularda işlenmesine açık rıza veriyorum.',
     consentLink: 'KVKK aydınlatma metni',
     consentRequired: 'Devam etmek için onay vermeniz gerekiyor.',
     finish: 'Başla',
@@ -108,7 +111,8 @@ export const tr = {
     to: 'Kaça kadar',
     prefix: 'Ön ek',
     prefixHint: 'Ör. "A-" yazarsanız A-1, A-2… olur.',
-    bulkPreview: (n: number, first: string, last: string) => `${n} daire eklenecek: ${first} … ${last}`,
+    bulkPreview: (n: number, first: string, last: string) =>
+      `${n} daire eklenecek: ${first} … ${last}`,
     bulkAdd: (n: number) => `${n} daire ekle`,
     unitName: 'Daire adı',
     unitNamePlaceholder: 'Ör. 3B, Zemin 1',
@@ -168,7 +172,8 @@ export const tr = {
     codePlaceholder: 'ABCD2345',
     lookUp: 'Daveti göster',
     confirmTitle: 'Davete katılın',
-    confirmBody: (b: string, u: string) => `${b} apartmanının ${u} numaralı dairesine katılmak üzeresiniz.`,
+    confirmBody: (b: string, u: string) =>
+      `${b} apartmanının ${u} numaralı dairesine katılmak üzeresiniz.`,
     join: 'Katıl',
     joined: 'Apartmana katıldınız',
     invitedAs: (name: string, type: string) => `${name} · ${type}`,
@@ -200,7 +205,8 @@ export const tr = {
     money: 'Aidat ve banka',
     privacy: 'Şeffaflık ve bildirimler',
     residentsSeeLedger: 'Sakinler gelir-gider özetini görsün',
-    residentsSeeLedgerHint: 'Toplam gelir, giderler ve fişler. Kimin borçlu olduğu hiçbir zaman gösterilmez.',
+    residentsSeeLedgerHint:
+      'Toplam gelir, giderler ve fişler. Kimin borçlu olduğu hiçbir zaman gösterilmez.',
     reminders: 'Borç hatırlatmaları',
     remindersHint: 'Son ödeme gününden 3 gün önce ve 5 gün sonra; ayda en fazla 2.',
     autoDues: 'Her ayın 1’inde aidatı otomatik oluştur',

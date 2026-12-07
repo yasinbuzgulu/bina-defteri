@@ -23,7 +23,9 @@ export default function Buildings() {
             left={<BuildingAvatar name={m.building.ad} uri={m.building.logo_url} />}
             title={m.building.ad}
             subtitle={tr.role[m.rol]}
-            right={m.id === active?.id ? <Icon icon={Check} size={20} color="primary" /> : undefined}
+            right={
+              m.id === active?.id ? <Icon icon={Check} size={20} color="primary" /> : undefined
+            }
             chevron={false}
             onPress={() => choose(m.building_id)}
             accessibilityLabel={`${m.building.ad}, ${tr.role[m.rol]}${m.id === active?.id ? ', seçili' : ''}`}
@@ -31,8 +33,20 @@ export default function Buildings() {
         ))}
       </ListSection>
       <ListSection>
-        <ListRow icon={Plus} title={tr.building.addAnother} titleColor="link" chevron={false} onPress={() => router.push('/apartman-yeni')} />
-        <ListRow icon={KeyRound} title={tr.profile.joinWithCode} titleColor="link" chevron={false} onPress={() => router.push('/davet-kodu')} />
+        <ListRow
+          icon={Plus}
+          title={tr.building.addAnother}
+          titleColor="link"
+          chevron={false}
+          onPress={() => router.push('/apartman-yeni')}
+        />
+        <ListRow
+          icon={KeyRound}
+          title={tr.profile.joinWithCode}
+          titleColor="link"
+          chevron={false}
+          onPress={() => router.push('/davet-kodu')}
+        />
       </ListSection>
     </Screen>
   );

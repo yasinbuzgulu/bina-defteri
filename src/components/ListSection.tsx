@@ -10,7 +10,9 @@ type Props = { header?: string; footer?: string; children: ReactNode; headerRigh
 /** iOS "inset grouped" bölüm. Son satırın ayırıcı çizgisini otomatik kaldırır. */
 export function ListSection({ header, footer, children, headerRight }: Props) {
   const { colors } = useTheme();
-  const items = Children.toArray(children).filter(isValidElement) as ReactElement<{ isLast?: boolean }>[];
+  const items = Children.toArray(children).filter(isValidElement) as ReactElement<{
+    isLast?: boolean;
+  }>[];
   return (
     <View style={styles.wrap}>
       {(header || headerRight) && (

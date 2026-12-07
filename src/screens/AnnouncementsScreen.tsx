@@ -61,5 +61,10 @@ export function AnnouncementsScreen() {
 const styles = StyleSheet.create({
   list: { gap: spacing.md },
   card: { gap: spacing.xs + 2 },
-  meta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+  meta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
 });

@@ -25,7 +25,9 @@ export default function MoveOut() {
       { occupancyId: occupancy, bitis },
       {
         onSuccess: () => {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+            () => undefined,
+          );
           toast(tr.moveOut.done);
           router.back();
         },
@@ -37,12 +39,24 @@ export default function MoveOut() {
     <>
       <ModalCancel />
       <KeyboardScreen
-        footer={<Button title={tr.moveOut.confirm} variant="destructive" onPress={submit} loading={moveOut.isPending} />}
+        footer={
+          <Button
+            title={tr.moveOut.confirm}
+            variant="destructive"
+            onPress={submit}
+            loading={moveOut.isPending}
+          />
+        }
       >
         <AppText variant="body" color="textSecondary" style={styles.lead}>
           {tr.moveOut.body(name)}
         </AppText>
-        <DateField label={tr.moveOut.date} value={bitis} onChange={setBitis} maximumDate={new Date()} />
+        <DateField
+          label={tr.moveOut.date}
+          value={bitis}
+          onChange={setBitis}
+          maximumDate={new Date()}
+        />
         {error ? (
           <AppText variant="footnote" color="danger" accessibilityLiveRegion="polite">
             {error}

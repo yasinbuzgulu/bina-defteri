@@ -43,14 +43,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryKey: ['profile', userId],
     enabled: !!userId,
     queryFn: async () => {
-      const { data, error } = await supabase.from('profiles').select('*').eq('id', userId!).maybeSingle();
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', userId!)
+        .maybeSingle();
       if (error) throw error;
       return data;
     },
   });
 
   const value = useMemo<AuthState>(() => {
-    const profile = userId ? (profileQuery.isPending ? undefined : (profileQuery.data ?? null)) : null;
+    const profile = userId
+      ? profileQuery.isPending
+        ? undefined
+        : (profileQuery.data ?? null)
+      : null;
     return {
       session,
       userId,

@@ -3,7 +3,16 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText, BuildingAvatar, Button, Card, ErrorState, KeyboardScreen, Skeleton, useToast } from '@/components';
+import {
+  AppText,
+  BuildingAvatar,
+  Button,
+  Card,
+  ErrorState,
+  KeyboardScreen,
+  Skeleton,
+  useToast,
+} from '@/components';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { normalizeInviteCode, useAcceptInvite, useInvitePreview } from '@/features/invites/api';
@@ -68,7 +77,12 @@ export default function InviteLanding() {
         blocked ? (
           <Button title={tr.common.close} variant="tinted" onPress={() => router.back()} />
         ) : (
-          <Button title={tr.invite.join} onPress={onJoin} loading={accept.isPending} testID="join" />
+          <Button
+            title={tr.invite.join}
+            onPress={onJoin}
+            loading={accept.isPending}
+            testID="join"
+          />
         )
       }
     >

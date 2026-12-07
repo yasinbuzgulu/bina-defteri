@@ -5,7 +5,16 @@ import { radius, spacing, useTheme } from '@/theme';
 
 import { AppText } from './AppText';
 
-export type BadgeStatus = 'odendi' | 'bekliyor' | 'gecikti' | 'bos' | 'onayBekliyor' | 'reddedildi' | 'iptal' | 'alacakli' | 'neutral';
+export type BadgeStatus =
+  | 'odendi'
+  | 'bekliyor'
+  | 'gecikti'
+  | 'bos'
+  | 'onayBekliyor'
+  | 'reddedildi'
+  | 'iptal'
+  | 'alacakli'
+  | 'neutral';
 
 type Props = { status: BadgeStatus; label?: string };
 

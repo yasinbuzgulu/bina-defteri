@@ -8,7 +8,15 @@ export type Occupancy = Pick<
 >;
 export type Invite = Pick<
   Tables<'invites'>,
-  'kod' | 'ad' | 'soyad' | 'tip' | 'iptal_at' | 'kullanildi_at' | 'son_gecerlilik' | 'occupancy_id' | 'created_at'
+  | 'kod'
+  | 'ad'
+  | 'soyad'
+  | 'tip'
+  | 'iptal_at'
+  | 'kullanildi_at'
+  | 'son_gecerlilik'
+  | 'occupancy_id'
+  | 'created_at'
 >;
 
 export type UnitRow = Tables<'units'> & {
@@ -20,7 +28,16 @@ export type UnitRow = Tables<'units'> & {
 export type UnitStatus = 'gecikti' | 'bekliyor' | 'odendi' | 'bos' | 'alacakli';
 
 const OCC_COLS = 'id, ad, soyad, tip, user_id, baslangic, bitis, unit_id';
-const INV_COLS = 'kod, ad, soyad, tip, iptal_at, kullanildi_at, son_gecerlilik, occupancy_id, created_at';
+const INV_COLS =
+  'kod, ad, soyad, tip, iptal_at, kullanildi_at, son_gecerlilik, occupancy_id, created_at';
+
+/** "2" → "2. kat"; "Zemin" ve "1. kat" olduğu gibi kalır. */
+export function formatFloor(kat: string | null | undefined): string | null {
+  if (!kat?.trim()) return null;
+  const k = kat.trim();
+  if (/^-?\d+$/.test(k)) return `${k}. kat`;
+  return k;
+}
 
 export function isInviteOpen(i: Invite, now = new Date()): boolean {
   return !i.iptal_at && !i.kullanildi_at && new Date(i.son_gecerlilik) > now;
@@ -93,7 +110,11 @@ export function useUnit(unitId: string | undefined) {
           .select('*')
           .eq('unit_id', unitId!)
           .order('son_odeme', { ascending: false }),
-        supabase.from('payments').select('*').eq('unit_id', unitId!).order('tarih', { ascending: false }),
+        supabase
+          .from('payments')
+          .select('*')
+          .eq('unit_id', unitId!)
+          .order('tarih', { ascending: false }),
       ]);
       if (unit.error) throw unit.error;
       if (charges.error) throw charges.error;
@@ -111,7 +132,12 @@ export function useUnit(unitId: string | undefined) {
 /** Borç ve ödemeleri tek zaman çizgisinde birleştirir (yeniden eskiye). */
 export function buildLedger(d: Pick<UnitDetail, 'charges' | 'payments'>): LedgerEntry[] {
   const entries: LedgerEntry[] = [
-    ...d.charges.map((c) => ({ kind: 'charge' as const, id: c.id ?? '', date: c.son_odeme ?? '', charge: c })),
+    ...d.charges.map((c) => ({
+      kind: 'charge' as const,
+      id: c.id ?? '',
+      date: c.son_odeme ?? '',
+      charge: c,
+    })),
     ...d.payments.map((p) => ({ kind: 'payment' as const, id: p.id, date: p.tarih, payment: p })),
   ];
   return entries.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
@@ -164,7 +190,12 @@ export function useAddUnit(buildingId: string) {
 export function useUpdateUnit(buildingId: string) {
   const invalidate = useInvalidateUnits(buildingId);
   return useMutation({
-    mutationFn: async (v: { id: string; ad: string; kat: string | null; aidat_tutari: number | null }) => {
+    mutationFn: async (v: {
+      id: string;
+      ad: string;
+      kat: string | null;
+      aidat_tutari: number | null;
+    }) => {
       const { error } = await supabase
         .from('units')
         .update({ ad: v.ad, kat: v.kat, aidat_tutari: v.aidat_tutari })
@@ -214,7 +245,10 @@ export function useMoveOut(buildingId: string) {
   const invalidate = useInvalidateUnits(buildingId);
   return useMutation({
     mutationFn: async (v: { occupancyId: string; bitis: string }) => {
-      const { error } = await supabase.rpc('move_out', { p_occupancy: v.occupancyId, p_bitis: v.bitis });
+      const { error } = await supabase.rpc('move_out', {
+        p_occupancy: v.occupancyId,
+        p_bitis: v.bitis,
+      });
       if (error) throw error;
     },
     onSuccess: invalidate,

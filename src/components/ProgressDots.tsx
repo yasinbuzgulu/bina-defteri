@@ -5,7 +5,15 @@ import { radius, spacing, useTheme } from '@/theme';
 import { AppText } from './AppText';
 
 /** Sihirbaz adım göstergesi: ince çubuklar + "Adım 1 / 3". */
-export function ProgressSteps({ step, total, label }: { step: number; total: number; label: string }) {
+export function ProgressSteps({
+  step,
+  total,
+  label,
+}: {
+  step: number;
+  total: number;
+  label: string;
+}) {
   const { colors } = useTheme();
   return (
     <View style={styles.wrap} accessible accessibilityLabel={label}>

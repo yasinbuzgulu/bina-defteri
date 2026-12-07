@@ -33,7 +33,8 @@ export const CodeInput = forwardRef<ComponentRef<typeof TextInput>, Props>(funct
     <Pressable onPress={() => inputRef?.focus()} accessible={false}>
       <View style={styles.row}>
         {Array.from({ length }).map((_, i) => {
-          const active = focused && (i === value.length || (i === length - 1 && value.length === length));
+          const active =
+            focused && (i === value.length || (i === length - 1 && value.length === length));
           return (
             <View
               key={i}
@@ -96,5 +97,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   cellNarrow: { maxWidth: 40, height: 54 },
-  hidden: { position: 'absolute', opacity: 0.011, width: '100%', height: '100%', color: 'transparent' },
+  hidden: {
+    position: 'absolute',
+    opacity: 0.011,
+    width: '100%',
+    height: '100%',
+    color: 'transparent',
+  },
 });

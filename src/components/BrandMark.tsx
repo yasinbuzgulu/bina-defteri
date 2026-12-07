@@ -39,7 +39,12 @@ export function BrandMark({ size = 48, variant = 'light' }: Props) {
   const page = variant === 'light' ? NAVY : CREAM;
   const hole = variant === 'light' ? '#FFFFFF' : NAVY;
   return (
-    <Svg width={size} height={(size * 800) / 1010} viewBox="120 250 1010 800" accessibilityLabel="Bina Defteri">
+    <Svg
+      width={size}
+      height={(size * 800) / 1010}
+      viewBox="120 250 1010 800"
+      accessibilityLabel="Bina Defteri"
+    >
       <Path d={D.cornice} fill={AMBER} />
       <Path d={D.body} fill={AMBER} />
       <Path d={D.windows} fill={hole} />

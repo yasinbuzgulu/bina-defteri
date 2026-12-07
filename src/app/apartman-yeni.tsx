@@ -14,7 +14,12 @@ import {
   useToast,
   type PickedImage,
 } from '@/components';
-import { formatIban, isValidTrIban, normalizeIban, useCreateBuilding } from '@/features/building/api';
+import {
+  formatIban,
+  isValidTrIban,
+  normalizeIban,
+  useCreateBuilding,
+} from '@/features/building/api';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { tr } from '@/i18n/tr';
 import { errorMessage } from '@/lib/errors';
@@ -67,7 +72,9 @@ export default function NewBuilding() {
       },
       {
         onSuccess: (id) => {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+            () => undefined,
+          );
           setActive(id);
           toast(tr.building.created);
           router.dismissAll();
@@ -92,9 +99,19 @@ export default function NewBuilding() {
         options={{
           headerLeft: () =>
             step > 1 ? (
-              <Button title={tr.common.back} variant="plain" size="small" onPress={() => setStep(step - 1)} />
+              <Button
+                title={tr.common.back}
+                variant="plain"
+                size="small"
+                onPress={() => setStep(step - 1)}
+              />
             ) : (
-              <Button title={tr.common.cancel} variant="plain" size="small" onPress={() => router.back()} />
+              <Button
+                title={tr.common.cancel}
+                variant="plain"
+                size="small"
+                onPress={() => router.back()}
+              />
             ),
         }}
       />

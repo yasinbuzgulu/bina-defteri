@@ -38,7 +38,16 @@ export function SkeletonList({ rows = 5 }: { rows?: number }) {
       style={[styles.box, { backgroundColor: colors.surface }]}
     >
       {Array.from({ length: rows }).map((_, i) => (
-        <View key={i} style={[styles.row, i < rows - 1 && { borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
+        <View
+          key={i}
+          style={[
+            styles.row,
+            i < rows - 1 && {
+              borderBottomColor: colors.border,
+              borderBottomWidth: StyleSheet.hairlineWidth,
+            },
+          ]}
+        >
           <Skeleton width={36} height={36} rounded={10} />
           <View style={styles.texts}>
             <Skeleton width="55%" height={14} />

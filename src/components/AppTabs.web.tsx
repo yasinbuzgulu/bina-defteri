@@ -19,7 +19,11 @@ export function AppTabs({ tabs }: AppTabsProps) {
       <TabList
         style={[
           styles.bar,
-          { backgroundColor: colors.surface, borderTopColor: colors.hairline, paddingBottom: insets.bottom || spacing.sm },
+          {
+            backgroundColor: colors.surface,
+            borderTopColor: colors.hairline,
+            paddingBottom: insets.bottom || spacing.sm,
+          },
         ]}
       >
         {tabs.map((t) => (
@@ -32,29 +36,38 @@ export function AppTabs({ tabs }: AppTabsProps) {
   );
 }
 
-const TabButton = forwardRef<ComponentRef<typeof View>, TabTriggerSlotProps & { tab: AppTab }>(function TabButton(
-  { tab, isFocused, ...props },
-  ref,
-) {
-  const color = isFocused ? 'primary' : 'textTertiary';
-  return (
-    <Pressable ref={ref} {...props} accessibilityRole="tab" accessibilityLabel={tab.label} style={styles.item}>
-      <View>
-        <Icon icon={tab.icon} size={24} color={color} strokeWidth={isFocused ? 2.3 : 1.8} />
-        {tab.badge ? <Badge text={tab.badge} /> : null}
-      </View>
-      <AppText variant="caption" color={color} weight={isFocused ? '600' : '500'}>
-        {tab.label}
-      </AppText>
-    </Pressable>
-  );
-});
+const TabButton = forwardRef<ComponentRef<typeof View>, TabTriggerSlotProps & { tab: AppTab }>(
+  function TabButton({ tab, isFocused, ...props }, ref) {
+    const color = isFocused ? 'primary' : 'textTertiary';
+    return (
+      <Pressable
+        ref={ref}
+        {...props}
+        accessibilityRole="tab"
+        accessibilityLabel={tab.label}
+        style={styles.item}
+      >
+        <View>
+          <Icon icon={tab.icon} size={24} color={color} strokeWidth={isFocused ? 2.3 : 1.8} />
+          {tab.badge ? <Badge text={tab.badge} /> : null}
+        </View>
+        <AppText variant="caption" color={color} weight={isFocused ? '600' : '500'}>
+          {tab.label}
+        </AppText>
+      </Pressable>
+    );
+  },
+);
 
 function Badge({ text }: { text: string }) {
   const { colors } = useTheme();
   return (
     <View style={[styles.badge, { backgroundColor: colors.danger }]}>
-      <AppText variant="caption" weight="700" style={{ color: '#fff', fontSize: 11, lineHeight: 14 }}>
+      <AppText
+        variant="caption"
+        weight="700"
+        style={{ color: '#fff', fontSize: 11, lineHeight: 14 }}
+      >
         {text}
       </AppText>
     </View>

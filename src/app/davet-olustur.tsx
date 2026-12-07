@@ -28,7 +28,13 @@ type Tip = Enums<'occupancy_type'>;
 
 /** DV-01: davet oluştur ve sistem paylaşım menüsüyle gönder. DV-04'teki sakini bağlamak için de kullanılır. */
 export default function CreateInvite() {
-  const p = useLocalSearchParams<{ unit: string; occupancy?: string; ad?: string; soyad?: string; tip?: Tip }>();
+  const p = useLocalSearchParams<{
+    unit: string;
+    occupancy?: string;
+    ad?: string;
+    soyad?: string;
+    tip?: Tip;
+  }>();
   const { building } = useBuilding();
   const units = useUnits(building?.id);
   const unit = units.data?.find((u) => u.id === p.unit);
@@ -49,7 +55,9 @@ export default function CreateInvite() {
       { unitId: p.unit, ad: ad.trim(), soyad: soyad.trim(), tip, occupancyId: p.occupancy },
       {
         onSuccess: (c) => {
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+            () => undefined,
+          );
           setCode(c);
         },
         onError: (e) => setError(errorMessage(e)),
@@ -59,9 +67,9 @@ export default function CreateInvite() {
 
   const share = () =>
     code &&
-    Share.share({ message: tr.invite.shareMessage(building?.ad ?? '', unitName, code, inviteLink(code)) }).catch(
-      () => undefined,
-    );
+    Share.share({
+      message: tr.invite.shareMessage(building?.ad ?? '', unitName, code, inviteLink(code)),
+    }).catch(() => undefined);
 
   const copy = async () => {
     if (!code) return;
@@ -77,7 +85,12 @@ export default function CreateInvite() {
           <>
             <Button title={tr.common.share} icon={Share2} onPress={share} testID="share-invite" />
             <Button title={tr.invite.copyCode} icon={Copy} variant="tinted" onPress={copy} />
-            <Button title={tr.common.done} variant="plain" size="medium" onPress={() => router.back()} />
+            <Button
+              title={tr.common.done}
+              variant="plain"
+              size="medium"
+              onPress={() => router.back()}
+            />
           </>
         }
       >
@@ -117,7 +130,14 @@ export default function CreateInvite() {
       <ModalCancel />
       <KeyboardScreen
         headerOffset={60}
-        footer={<Button title={tr.invite.create} onPress={submit} loading={create.isPending} testID="create-invite" />}
+        footer={
+          <Button
+            title={tr.invite.create}
+            onPress={submit}
+            loading={create.isPending}
+            testID="create-invite"
+          />
+        }
       >
         <AppText variant="subhead" color="textSecondary" style={styles.lead}>
           {`${tr.common.unit} ${unitName} · ${tr.invite.body}`}
@@ -161,7 +181,19 @@ const styles = StyleSheet.create({
   lead: { marginBottom: spacing.xl },
   typeLabel: { marginBottom: spacing.sm },
   ready: { alignItems: 'center', gap: spacing.md, paddingTop: spacing.xl },
-  readyIcon: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
-  codeCard: { alignSelf: 'stretch', marginTop: spacing.lg, gap: spacing.sm, paddingVertical: spacing.xxl, borderRadius: radius.lg },
+  readyIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  codeCard: {
+    alignSelf: 'stretch',
+    marginTop: spacing.lg,
+    gap: spacing.sm,
+    paddingVertical: spacing.xxl,
+    borderRadius: radius.lg,
+  },
   code: { letterSpacing: 4, fontFamily: undefined },
 });

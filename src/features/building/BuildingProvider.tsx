@@ -1,6 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useQuery } from '@tanstack/react-query';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { supabase, type Enums, type Tables } from '@/lib/supabase';
@@ -23,7 +31,7 @@ const STORAGE_KEY = 'bina-defteri:aktif-apartman';
 const BuildingContext = createContext<BuildingState | null>(null);
 
 export function BuildingProvider({ children }: { children: ReactNode }) {
-  const { userId } = useAuth();
+  const { userId, session } = useAuth();
   const [activeId, setActiveId] = useState<string | null | undefined>(undefined);
 
   useEffect(() => {
@@ -58,7 +66,7 @@ export function BuildingProvider({ children }: { children: ReactNode }) {
     const role = active?.rol ?? null;
     return {
       memberships: list,
-      isLoading: !!userId && (query.isPending || activeId === undefined),
+      isLoading: session === undefined || activeId === undefined || (!!userId && query.isPending),
       error: query.error,
       active,
       building: active?.building ?? null,
@@ -67,7 +75,7 @@ export function BuildingProvider({ children }: { children: ReactNode }) {
       setActive,
       refetch: () => query.refetch(),
     };
-  }, [query, activeId, userId, setActive]);
+  }, [query, activeId, userId, session, setActive]);
 
   return <BuildingContext.Provider value={value}>{children}</BuildingContext.Provider>;
 }
@@ -81,6 +89,5 @@ export function useBuilding(): BuildingState {
 /** Aktif apartman kimliği; yalnız apartman seçiliyken render edilen ekranlarda kullanın. */
 export function useBuildingId(): string {
   const { building } = useBuilding();
-  if (!building) throw new Error('Aktif apartman yok');
-  return building.id;
+  return building?.id ?? '';
 }

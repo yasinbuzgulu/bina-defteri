@@ -21,7 +21,10 @@ export function SwitchRow({ title, subtitle, value, onChange, disabled, isLast }
       <View
         style={[
           styles.main,
-          !isLast && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+          !isLast && {
+            borderBottomWidth: StyleSheet.hairlineWidth,
+            borderBottomColor: colors.border,
+          },
         ]}
       >
         <View style={styles.texts}>

@@ -17,7 +17,14 @@ import {
   UnitTile,
 } from '@/components';
 import { useBuilding } from '@/features/building/BuildingProvider';
-import { activeOccupants, isInviteOpen, unitStatus, useUnits, type UnitRow } from '@/features/units/api';
+import {
+  activeOccupants,
+  isInviteOpen,
+  formatFloor,
+  unitStatus,
+  useUnits,
+  type UnitRow,
+} from '@/features/units/api';
 import { tr } from '@/i18n/tr';
 import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
@@ -42,7 +49,11 @@ export default function Units() {
     <Stack.Screen
       options={{
         headerRight: () => (
-          <HeaderIconButton icon={Plus} label={tr.units.addTitle} onPress={() => router.push('/daire-ekle')} />
+          <HeaderIconButton
+            icon={Plus}
+            label={tr.units.addTitle}
+            onPress={() => router.push('/daire-ekle')}
+          />
         ),
       }}
     />
@@ -114,7 +125,10 @@ function UnitListRow({ unit, isLast }: { unit: UnitRow; isLast?: boolean }) {
   const openInvite = unit.invites.find((i) => isInviteOpen(i));
   const names = occ.map((o) => `${o.ad} ${o.soyad}`.trim()).join(', ');
   const borc = unit.balance?.borc ?? 0;
-  const subtitle = [unit.kat ? `${unit.kat}. kat` : null, openInvite ? tr.units.pendingInvite(openInvite.kod) : null]
+  const subtitle = [
+    formatFloor(unit.kat),
+    openInvite ? tr.units.pendingInvite(openInvite.kod) : null,
+  ]
     .filter(Boolean)
     .join(' · ');
   return (
@@ -126,7 +140,12 @@ function UnitListRow({ unit, isLast }: { unit: UnitRow; isLast?: boolean }) {
       right={
         <View style={styles.right}>
           {borc > 0 ? (
-            <AppText variant="subhead" weight="600" tabular color={status === 'gecikti' ? 'danger' : 'text'}>
+            <AppText
+              variant="subhead"
+              weight="600"
+              tabular
+              color={status === 'gecikti' ? 'danger' : 'text'}
+            >
               {formatMoney(borc, { decimals: false })}
             </AppText>
           ) : null}

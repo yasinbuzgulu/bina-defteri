@@ -1,5 +1,12 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { spacing, useTheme } from '@/theme';
@@ -15,7 +22,13 @@ type Props = {
 };
 
 /** Form ekranları: içerik kayar, birincil buton klavyenin üstünde kalır. */
-export function KeyboardScreen({ children, footer, edges = ['bottom'], contentStyle, headerOffset = 0 }: Props) {
+export function KeyboardScreen({
+  children,
+  footer,
+  edges = ['bottom'],
+  contentStyle,
+  headerOffset = 0,
+}: Props) {
   const { colors } = useTheme();
   return (
     <SafeAreaView edges={edges} style={[styles.flex, { backgroundColor: colors.background }]}>
@@ -41,6 +54,16 @@ export function KeyboardScreen({ children, footer, edges = ['bottom'], contentSt
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  content: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.xxl, flexGrow: 1 },
-  footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md, gap: spacing.sm },
+  content: {
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.xxl,
+    flexGrow: 1,
+  },
+  footer: {
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
+    gap: spacing.sm,
+  },
 });

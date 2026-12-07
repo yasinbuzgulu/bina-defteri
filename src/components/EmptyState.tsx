@@ -17,7 +17,14 @@ type Props = {
 };
 
 /** Boş durum: tek cümle + tek aksiyonla yönlendirir. */
-export function EmptyState({ icon, title, body, actionTitle, onAction, actionVariant = 'primary' }: Props) {
+export function EmptyState({
+  icon,
+  title,
+  body,
+  actionTitle,
+  onAction,
+  actionVariant = 'primary',
+}: Props) {
   const { colors } = useTheme();
   return (
     <View style={styles.wrap}>
@@ -33,14 +40,24 @@ export function EmptyState({ icon, title, body, actionTitle, onAction, actionVar
         </AppText>
       ) : null}
       {actionTitle && onAction ? (
-        <Button title={actionTitle} onPress={onAction} variant={actionVariant} style={styles.action} />
+        <Button
+          title={actionTitle}
+          onPress={onAction}
+          variant={actionVariant}
+          style={styles.action}
+        />
       ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: 'center', paddingHorizontal: spacing.xxl, paddingVertical: spacing.huge, gap: spacing.sm },
+  wrap: {
+    alignItems: 'center',
+    paddingHorizontal: spacing.xxl,
+    paddingVertical: spacing.huge,
+    gap: spacing.sm,
+  },
   iconCircle: {
     width: 68,
     height: 68,

@@ -9,14 +9,18 @@ const key = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '';
 
 export const isSupabaseConfigured = Boolean(url && key);
 
-export const supabase = createClient<Database>(url || 'https://placeholder.supabase.co', key || 'placeholder', {
-  auth: {
-    storage: Platform.OS === 'web' && typeof window === 'undefined' ? undefined : AsyncStorage,
-    autoRefreshToken: true,
-    persistSession: true,
-    detectSessionInUrl: false,
+export const supabase = createClient<Database>(
+  url || 'https://placeholder.supabase.co',
+  key || 'placeholder',
+  {
+    auth: {
+      storage: Platform.OS === 'web' && typeof window === 'undefined' ? undefined : AsyncStorage,
+      autoRefreshToken: true,
+      persistSession: true,
+      detectSessionInUrl: false,
+    },
   },
-});
+);
 
 // Uygulama ön plandayken token yenilensin, arka planda dursun.
 if (Platform.OS !== 'web') {
@@ -29,6 +33,8 @@ if (Platform.OS !== 'web') {
 export const DEMO_EMAIL = 'demo@binadefteri.app';
 export const DEMO_CODE = '246810';
 
-export type Tables<T extends keyof Database['public']['Tables']> = Database['public']['Tables'][T]['Row'];
-export type Views<T extends keyof Database['public']['Views']> = Database['public']['Views'][T]['Row'];
+export type Tables<T extends keyof Database['public']['Tables']> =
+  Database['public']['Tables'][T]['Row'];
+export type Views<T extends keyof Database['public']['Views']> =
+  Database['public']['Views'][T]['Row'];
 export type Enums<T extends keyof Database['public']['Enums']> = Database['public']['Enums'][T];

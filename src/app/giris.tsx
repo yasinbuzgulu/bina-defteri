@@ -36,7 +36,10 @@ export default function SignIn() {
       return;
     }
     setSending(true);
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: true },
+    });
     setSending(false);
     if (error) {
       setServerError(errorMessage(error));
@@ -50,7 +53,12 @@ export default function SignIn() {
       edges={['top', 'bottom']}
       footer={
         <>
-          <Button title={tr.auth.sendCode} onPress={onSubmit} loading={sending} testID="send-code" />
+          <Button
+            title={tr.auth.sendCode}
+            onPress={onSubmit}
+            loading={sending}
+            testID="send-code"
+          />
           <AppText variant="footnote" color="textSecondary" align="center">
             {tr.auth.noPassword}
           </AppText>

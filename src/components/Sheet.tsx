@@ -19,7 +19,15 @@ type Props = {
 };
 
 /** iOS'ta native page sheet; diğer platformlarda alttan açılan panel. */
-export function Sheet({ visible, title, onClose, children, confirmTitle, onConfirm, confirmDisabled }: Props) {
+export function Sheet({
+  visible,
+  title,
+  onClose,
+  children,
+  confirmTitle,
+  onConfirm,
+  confirmDisabled,
+}: Props) {
   const { colors } = useTheme();
   const isIOS = Platform.OS === 'ios';
   return (
@@ -30,11 +38,20 @@ export function Sheet({ visible, title, onClose, children, confirmTitle, onConfi
       transparent={!isIOS}
       onRequestClose={onClose}
     >
-      <View style={[styles.flex, !isIOS && { backgroundColor: colors.overlay, justifyContent: 'flex-end' }]}>
+      <View
+        style={[
+          styles.flex,
+          !isIOS && { backgroundColor: colors.overlay, justifyContent: 'flex-end' },
+        ]}
+      >
         {!isIOS && <Pressable style={styles.flex} onPress={onClose} accessibilityLabel="Kapat" />}
         <SafeAreaView
           edges={['bottom']}
-          style={[styles.panel, { backgroundColor: colors.background }, isIOS ? styles.flex : styles.floating]}
+          style={[
+            styles.panel,
+            { backgroundColor: colors.background },
+            isIOS ? styles.flex : styles.floating,
+          ]}
         >
           <View style={[styles.header, { borderBottomColor: colors.hairline }]}>
             <Button title="Vazgeç" variant="plain" size="medium" onPress={onClose} />

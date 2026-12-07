@@ -1,6 +1,14 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { Building2, FileText, KeyRound, LogOut, Settings, Shield, UserRound } from 'lucide-react-native';
+import {
+  Building2,
+  FileText,
+  KeyRound,
+  LogOut,
+  Settings,
+  Shield,
+  UserRound,
+} from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText, BuildingAvatar, ListRow, ListSection, Screen } from '@/components';
@@ -36,10 +44,22 @@ export function ProfileScreen() {
             onPress={(memberships?.length ?? 0) > 1 ? () => router.push('/apartmanlar') : undefined}
           />
           {isManager ? (
-            <ListRow icon={Settings} title={tr.profile.buildingSettings} onPress={() => router.push('/ayarlar')} />
+            <ListRow
+              icon={Settings}
+              title={tr.profile.buildingSettings}
+              onPress={() => router.push('/ayarlar')}
+            />
           ) : null}
-          <ListRow icon={KeyRound} title={tr.profile.joinWithCode} onPress={() => router.push('/davet-kodu')} />
-          <ListRow icon={Building2} title={tr.building.addAnother} onPress={() => router.push('/apartman-yeni')} />
+          <ListRow
+            icon={KeyRound}
+            title={tr.profile.joinWithCode}
+            onPress={() => router.push('/davet-kodu')}
+          />
+          <ListRow
+            icon={Building2}
+            title={tr.building.addAnother}
+            onPress={() => router.push('/apartman-yeni')}
+          />
         </ListSection>
       ) : null}
 
@@ -55,7 +75,9 @@ export function ProfileScreen() {
           destructive
           iconBg="dangerSoft"
           chevron={false}
-          onPress={() => confirm(tr.profile.signOut, tr.profile.signOutConfirm, tr.profile.signOut, signOut)}
+          onPress={() =>
+            confirm(tr.profile.signOut, tr.profile.signOutConfirm, tr.profile.signOut, signOut)
+          }
         />
       </ListSection>
       <View style={styles.version}>

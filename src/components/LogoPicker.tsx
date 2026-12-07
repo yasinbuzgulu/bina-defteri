@@ -30,7 +30,8 @@ export function LogoPicker({
       aspect: [1, 1],
       quality: 0.7,
     });
-    if (!res.canceled && res.assets[0]) onChange({ uri: res.assets[0].uri, mimeType: res.assets[0].mimeType });
+    if (!res.canceled && res.assets[0])
+      onChange({ uri: res.assets[0].uri, mimeType: res.assets[0].mimeType });
   };
   return (
     <Pressable
@@ -42,7 +43,13 @@ export function LogoPicker({
       <View
         style={[
           styles.circle,
-          { width: size, height: size, borderRadius: radius.xl, backgroundColor: colors.surfaceMuted, borderColor: colors.border },
+          {
+            width: size,
+            height: size,
+            borderRadius: radius.xl,
+            backgroundColor: colors.surfaceMuted,
+            borderColor: colors.border,
+          },
         ]}
       >
         {uri ? (
@@ -60,5 +67,10 @@ export function LogoPicker({
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xxl },
-  circle: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth },
+  circle: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    borderWidth: StyleSheet.hairlineWidth,
+  },
 });

@@ -29,8 +29,17 @@ export function useManagerDashboard(buildingId: string | undefined) {
           .eq('donem', donem)
           .eq('tip', 'aidat')
           .is('iptal_at', null),
-        supabase.from('charge_runs').select('donem').eq('building_id', buildingId!).eq('donem', donem).maybeSingle(),
-        supabase.from('unit_balances').select('unit_id, gecikmis').eq('building_id', buildingId!).gt('gecikmis', 0),
+        supabase
+          .from('charge_runs')
+          .select('donem')
+          .eq('building_id', buildingId!)
+          .eq('donem', donem)
+          .maybeSingle(),
+        supabase
+          .from('unit_balances')
+          .select('unit_id, gecikmis')
+          .eq('building_id', buildingId!)
+          .gt('gecikmis', 0),
         supabase
           .from('payments')
           .select('id', { count: 'exact', head: true })
@@ -44,7 +53,10 @@ export function useManagerDashboard(buildingId: string | undefined) {
           .order('created_at', { ascending: false })
           .limit(1)
           .maybeSingle(),
-        supabase.from('units').select('id', { count: 'exact', head: true }).eq('building_id', buildingId!),
+        supabase
+          .from('units')
+          .select('id', { count: 'exact', head: true })
+          .eq('building_id', buildingId!),
       ]);
       for (const r of [charges, balances, pending, ann, units]) if (r.error) throw r.error;
       const rows = charges.data ?? [];

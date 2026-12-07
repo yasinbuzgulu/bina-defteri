@@ -1,5 +1,12 @@
 import { router, Stack } from 'expo-router';
-import { AlertCircle, Building2, CalendarPlus, Clock, Megaphone, type LucideIcon } from 'lucide-react-native';
+import {
+  AlertCircle,
+  Building2,
+  CalendarPlus,
+  Clock,
+  Megaphone,
+  type LucideIcon,
+} from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import {
@@ -34,7 +41,9 @@ export default function ManagerHome() {
   const d = q.data;
 
   const header = (
-    <Stack.Screen options={{ title: building?.ad ?? tr.tabs.home, headerRight: () => <BuildingSwitchButton /> }} />
+    <Stack.Screen
+      options={{ title: building?.ad ?? tr.tabs.home, headerRight: () => <BuildingSwitchButton /> }}
+    />
   );
 
   if (q.isPending) {
@@ -141,13 +150,20 @@ export default function ManagerHome() {
           label={tr.home.late}
           value={d.lateUnits}
           tone={d.lateUnits > 0 ? 'danger' : 'neutral'}
-          onPress={() => router.push({ pathname: '/yonetici/daireler', params: { filtre: 'borclu' } })}
+          onPress={() =>
+            router.push({ pathname: '/yonetici/daireler', params: { filtre: 'borclu' } })
+          }
         />
       </View>
 
       {d.lastAnnouncement ? (
         <View style={styles.section}>
-          <AppText variant="footnote" color="textSecondary" weight="600" style={styles.sectionTitle}>
+          <AppText
+            variant="footnote"
+            color="textSecondary"
+            weight="600"
+            style={styles.sectionTitle}
+          >
             {tr.home.lastAnnouncement.toLocaleUpperCase('tr-TR')}
           </AppText>
           <Card onPress={() => router.push('/yonetici/duyurular')}>
@@ -185,7 +201,12 @@ function StatTile({
 }) {
   const { colors } = useTheme();
   const fg = tone === 'warning' ? 'warning' : tone === 'danger' ? 'danger' : 'textTertiary';
-  const bg = tone === 'warning' ? colors.warningSoft : tone === 'danger' ? colors.dangerSoft : colors.surfaceMuted;
+  const bg =
+    tone === 'warning'
+      ? colors.warningSoft
+      : tone === 'danger'
+        ? colors.dangerSoft
+        : colors.surfaceMuted;
   return (
     <Card style={styles.tile} onPress={onPress} accessibilityLabel={`${label}: ${value}`}>
       <View style={[styles.tileIcon, { backgroundColor: bg }]}>
@@ -203,12 +224,34 @@ function StatTile({
 
 const styles = StyleSheet.create({
   amountRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm, flexWrap: 'wrap' },
-  heroFoot: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm, flexWrap: 'wrap' },
+  heroFoot: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+    flexWrap: 'wrap',
+  },
   heroAction: { marginTop: spacing.md },
-  tiles: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg, justifyContent: 'space-between' },
+  tiles: {
+    flexDirection: 'row',
+    gap: spacing.md,
+    marginTop: spacing.lg,
+    justifyContent: 'space-between',
+  },
   tile: { flex: 1, gap: spacing.xs },
-  tileIcon: { width: 32, height: 32, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.xs },
+  tileIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.xs,
+  },
   section: { marginTop: spacing.xxl },
   sectionTitle: { marginLeft: spacing.lg, marginBottom: spacing.sm, letterSpacing: 0.3 },
-  annHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs },
+  annHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginBottom: spacing.xs,
+  },
 });

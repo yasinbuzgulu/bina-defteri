@@ -100,11 +100,21 @@ export default function VerifyCode() {
       />
       <View style={styles.messages}>
         {error ? (
-          <AppText variant="footnote" color="danger" align="center" accessibilityLiveRegion="polite">
+          <AppText
+            variant="footnote"
+            color="danger"
+            align="center"
+            accessibilityLiveRegion="polite"
+          >
             {error}
           </AppText>
         ) : notice ? (
-          <AppText variant="footnote" color="success" align="center" accessibilityLiveRegion="polite">
+          <AppText
+            variant="footnote"
+            color="success"
+            align="center"
+            accessibilityLiveRegion="polite"
+          >
             {notice}
           </AppText>
         ) : null}
@@ -117,7 +127,12 @@ export default function VerifyCode() {
         ) : (
           <Button title={tr.auth.resend} variant="plain" size="medium" onPress={resend} />
         )}
-        <Button title={tr.auth.wrongEmail} variant="plain" size="medium" onPress={() => router.back()} />
+        <Button
+          title={tr.auth.wrongEmail}
+          variant="plain"
+          size="medium"
+          onPress={() => router.back()}
+        />
       </View>
     </KeyboardScreen>
   );

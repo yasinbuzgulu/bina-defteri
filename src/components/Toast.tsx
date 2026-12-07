@@ -25,7 +25,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={show}>
       {children}
-      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { paddingTop: insets.top + spacing.sm }]}>
+      <View
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, { paddingTop: insets.top + spacing.sm }]}
+      >
         {message ? (
           <Animated.View
             entering={FadeInUp.duration(180)}

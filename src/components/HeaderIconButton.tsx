@@ -16,12 +16,23 @@ export function HeaderIconButton({
   onPress: () => void;
 }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={hitSlop} style={styles.btn}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      hitSlop={hitSlop}
+      style={styles.btn}
+    >
       <Icon icon={icon} size={22} color="primary" />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  btn: { minWidth: minTouch - 8, minHeight: minTouch - 8, alignItems: 'center', justifyContent: 'center' },
+  btn: {
+    minWidth: minTouch - 8,
+    minHeight: minTouch - 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

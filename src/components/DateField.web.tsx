@@ -11,14 +11,22 @@ type Props = { label: string; value: string; onChange: (iso: string) => void; st
 export function DateField({ label, value, onChange, style }: Props) {
   const { colors } = useTheme();
   return (
-    <View style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }, style]}>
+    <View
+      style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }, style]}
+    >
       <AppText variant="body">{label}</AppText>
       {createElement('input', {
         type: 'date',
         value,
         'aria-label': label,
         onChange: (e: { target: { value: string } }) => e.target.value && onChange(e.target.value),
-        style: { border: 'none', fontSize: 17, color: colors.primary, background: 'transparent', fontFamily: 'inherit' },
+        style: {
+          border: 'none',
+          fontSize: 17,
+          color: colors.primary,
+          background: 'transparent',
+          fontFamily: 'inherit',
+        },
       })}
     </View>
   );

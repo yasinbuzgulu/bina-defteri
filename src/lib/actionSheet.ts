@@ -35,7 +35,11 @@ export function showActions(title: string, actions: SheetAction[], message?: str
     return;
   }
   Alert.alert(title, message, [
-    ...actions.map((a) => ({ text: a.label, onPress: a.onPress, style: a.destructive ? ('destructive' as const) : undefined })),
+    ...actions.map((a) => ({
+      text: a.label,
+      onPress: a.onPress,
+      style: a.destructive ? ('destructive' as const) : undefined,
+    })),
     { text: tr.common.cancel, style: 'cancel' as const },
   ]);
 }
@@ -59,14 +63,24 @@ export function confirm(
 }
 
 /** Kısa metin sor (ör. ret nedeni). Android'de Alert.prompt olmadığından varsayılan metin kullanılır. */
-export function askText(title: string, message: string, confirmLabel: string, fallback: string, onSubmit: (t: string) => void) {
+export function askText(
+  title: string,
+  message: string,
+  confirmLabel: string,
+  fallback: string,
+  onSubmit: (t: string) => void,
+) {
   if (Platform.OS === 'ios') {
     Alert.prompt(
       title,
       message,
       [
         { text: tr.common.cancel, style: 'cancel' },
-        { text: confirmLabel, style: 'destructive', onPress: (t?: string) => onSubmit((t ?? '').trim() || fallback) },
+        {
+          text: confirmLabel,
+          style: 'destructive',
+          onPress: (t?: string) => onSubmit((t ?? '').trim() || fallback),
+        },
       ],
       'plain-text',
     );

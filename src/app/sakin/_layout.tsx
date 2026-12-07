@@ -10,11 +10,19 @@ export default function ResidentTabs() {
   const { session } = useAuth();
   const { building, isManager, isLoading } = useBuilding();
   if (session === null) return <Redirect href="/" />;
-  if (!isLoading && (!building || isManager)) return <Redirect href="/" />;
+  if (isLoading) return null;
+  if (!building || isManager) return <Redirect href="/" />;
   return (
     <AppTabs
       tabs={[
-        { name: 'ana', href: '/sakin/ana', label: tr.tabs.home, sf: 'house', sfSelected: 'house.fill', icon: Home },
+        {
+          name: 'ana',
+          href: '/sakin/ana',
+          label: tr.tabs.home,
+          sf: 'house',
+          sfSelected: 'house.fill',
+          icon: Home,
+        },
         {
           name: 'gecmis',
           href: '/sakin/gecmis',

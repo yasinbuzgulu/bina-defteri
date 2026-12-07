@@ -59,7 +59,15 @@ function done(toast: (m: string) => void, n: number) {
   router.back();
 }
 
-function BulkForm({ buildingId, mode, setMode }: { buildingId: string; mode: Mode; setMode: (m: Mode) => void }) {
+function BulkForm({
+  buildingId,
+  mode,
+  setMode,
+}: {
+  buildingId: string;
+  mode: Mode;
+  setMode: (m: Mode) => void;
+}) {
   const [from, setFrom] = useState('1');
   const [to, setTo] = useState('');
   const [prefix, setPrefix] = useState('');
@@ -68,7 +76,8 @@ function BulkForm({ buildingId, mode, setMode }: { buildingId: string; mode: Mod
   const toast = useToast();
   const f = Number(from);
   const t = Number(to);
-  const valid = Number.isInteger(f) && Number.isInteger(t) && f >= 0 && t >= f && t - f < 500 && to !== '';
+  const valid =
+    Number.isInteger(f) && Number.isInteger(t) && f >= 0 && t >= f && t - f < 500 && to !== '';
   const count = valid ? t - f + 1 : 0;
 
   const submit = () => {
@@ -147,7 +156,15 @@ function BulkForm({ buildingId, mode, setMode }: { buildingId: string; mode: Mod
   );
 }
 
-function SingleForm({ buildingId, mode, setMode }: { buildingId: string; mode: Mode; setMode: (m: Mode) => void }) {
+function SingleForm({
+  buildingId,
+  mode,
+  setMode,
+}: {
+  buildingId: string;
+  mode: Mode;
+  setMode: (m: Mode) => void;
+}) {
   const [ad, setAd] = useState('');
   const [kat, setKat] = useState('');
   const [aidat, setAidat] = useState('');
@@ -169,7 +186,12 @@ function SingleForm({ buildingId, mode, setMode }: { buildingId: string; mode: M
     <KeyboardScreen
       headerOffset={60}
       footer={
-        <Button title={tr.units.addOne} onPress={submit} disabled={!ad.trim()} loading={add.isPending} />
+        <Button
+          title={tr.units.addOne}
+          onPress={submit}
+          disabled={!ad.trim()}
+          loading={add.isPending}
+        />
       }
     >
       <ModeSwitch mode={mode} setMode={setMode} />

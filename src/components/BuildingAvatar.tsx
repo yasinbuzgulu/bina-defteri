@@ -6,7 +6,15 @@ import { radius, useTheme } from '@/theme';
 import { AppText } from './AppText';
 
 /** Apartman logosu; yoksa baş harfler. */
-export function BuildingAvatar({ name, uri, size = 36 }: { name: string; uri?: string | null; size?: number }) {
+export function BuildingAvatar({
+  name,
+  uri,
+  size = 36,
+}: {
+  name: string;
+  uri?: string | null;
+  size?: number;
+}) {
   const { colors } = useTheme();
   const initials = name
     .split(/\s+/)
@@ -16,7 +24,10 @@ export function BuildingAvatar({ name, uri, size = 36 }: { name: string; uri?: s
     .join('');
   return (
     <View
-      style={[styles.box, { width: size, height: size, backgroundColor: colors.primary, borderRadius: radius.sm + 2 }]}
+      style={[
+        styles.box,
+        { width: size, height: size, backgroundColor: colors.primary, borderRadius: radius.sm + 2 },
+      ]}
       accessible={false}
     >
       {uri ? (
@@ -30,4 +41,6 @@ export function BuildingAvatar({ name, uri, size = 36 }: { name: string; uri?: s
   );
 }
 
-const styles = StyleSheet.create({ box: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' } });
+const styles = StyleSheet.create({
+  box: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+});

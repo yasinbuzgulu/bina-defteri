@@ -10,7 +10,14 @@ export function ModalCancel({ title }: { title?: string }) {
     <Stack.Screen
       options={{
         ...(title ? { title } : {}),
-        headerLeft: () => <Button title={tr.common.cancel} variant="plain" size="small" onPress={() => router.back()} />,
+        headerLeft: () => (
+          <Button
+            title={tr.common.cancel}
+            variant="plain"
+            size="small"
+            onPress={() => router.back()}
+          />
+        ),
       }}
     />
   );

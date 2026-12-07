@@ -15,22 +15,35 @@ import {
   useToast,
   type PickedImage,
 } from '@/components';
-import { formatIban, isValidTrIban, normalizeIban, uploadLogo, useUpdateBuilding } from '@/features/building/api';
+import {
+  formatIban,
+  isValidTrIban,
+  normalizeIban,
+  uploadLogo,
+  useUpdateBuilding,
+} from '@/features/building/api';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { tr } from '@/i18n/tr';
 import { errorMessage } from '@/lib/errors';
 import { formatMoney, parseMoney } from '@/lib/money';
+import type { Tables } from '@/lib/supabase';
 import { spacing } from '@/theme';
 
 /** AP-03: apartman bilgileri, aidat ve şeffaflık ayarları. */
 export default function BuildingSettings() {
   const { building } = useBuilding();
-  const b = building!;
+  if (!building) return <ModalCancel />;
+  return <SettingsForm b={building} />;
+}
+
+function SettingsForm({ b }: { b: Tables<'buildings'> }) {
   const [ad, setAd] = useState(b.ad);
   const [adres, setAdres] = useState(b.adres ?? '');
   const [iban, setIban] = useState(b.iban ? formatIban(b.iban) : '');
   const [ibanAlici, setIbanAlici] = useState(b.iban_alici ?? '');
-  const [aidat, setAidat] = useState(b.varsayilan_aidat ? formatMoney(b.varsayilan_aidat, { symbol: false, decimals: false }) : '');
+  const [aidat, setAidat] = useState(
+    b.varsayilan_aidat ? formatMoney(b.varsayilan_aidat, { symbol: false, decimals: false }) : '',
+  );
   const [gun, setGun] = useState(b.son_odeme_gunu);
   const [kasa, setKasa] = useState(b.sakin_kasa_gorur);
   const [hatirlatma, setHatirlatma] = useState(b.hatirlatma_acik);
@@ -50,7 +63,8 @@ export default function BuildingSettings() {
     setSaving(true);
     try {
       let logo_url = b.logo_url;
-      if (logo && typeof logo !== 'string') logo_url = await uploadLogo(b.id, logo.uri, logo.mimeType);
+      if (logo && typeof logo !== 'string')
+        logo_url = await uploadLogo(b.id, logo.uri, logo.mimeType);
       await update.mutateAsync({
         ad: ad.trim(),
         adres: adres.trim() || null,
@@ -75,9 +89,18 @@ export default function BuildingSettings() {
   return (
     <>
       <ModalCancel />
-      <KeyboardScreen headerOffset={60} footer={<Button title={tr.common.save} onPress={save} loading={saving} />}>
+      <KeyboardScreen
+        headerOffset={60}
+        footer={<Button title={tr.common.save} onPress={save} loading={saving} />}
+      >
         <LogoPicker value={logo} onChange={setLogo} size={80} />
-        <TextField label={tr.building.nameLabel} value={ad} onChangeText={setAd} error={errors.ad} maxLength={80} />
+        <TextField
+          label={tr.building.nameLabel}
+          value={ad}
+          onChangeText={setAd}
+          error={errors.ad}
+          maxLength={80}
+        />
         <TextField
           label={tr.building.addressLabel}
           optional
@@ -98,7 +121,12 @@ export default function BuildingSettings() {
           autoCapitalize="characters"
           autoCorrect={false}
         />
-        <TextField label={tr.building.ibanOwnerLabel} optional value={ibanAlici} onChangeText={setIbanAlici} />
+        <TextField
+          label={tr.building.ibanOwnerLabel}
+          optional
+          value={ibanAlici}
+          onChangeText={setIbanAlici}
+        />
         <TextField
           label={tr.building.duesLabel}
           value={aidat}

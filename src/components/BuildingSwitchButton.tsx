@@ -11,6 +11,10 @@ export function BuildingSwitchButton() {
   const { memberships } = useBuilding();
   if (!memberships || memberships.length < 2) return null;
   return (
-    <HeaderIconButton icon={ArrowLeftRight} label={tr.building.switcherTitle} onPress={() => router.push('/apartmanlar')} />
+    <HeaderIconButton
+      icon={ArrowLeftRight}
+      label={tr.building.switcherTitle}
+      onPress={() => router.push('/apartmanlar')}
+    />
   );
 }

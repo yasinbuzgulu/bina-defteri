@@ -37,7 +37,9 @@ export default function ResidentHome() {
   const d = q.data;
 
   const header = (
-    <Stack.Screen options={{ title: building?.ad ?? tr.tabs.home, headerRight: () => <BuildingSwitchButton /> }} />
+    <Stack.Screen
+      options={{ title: building?.ad ?? tr.tabs.home, headerRight: () => <BuildingSwitchButton /> }}
+    />
   );
 
   if (q.isPending) {
@@ -95,13 +97,20 @@ export default function ResidentHome() {
         </AppText>
         {borc > 0 ? (
           <>
-            <AppText variant="amount" color="onHero" tabular accessibilityLabel={formatMoney(borc).replace('₺', 'lira')}>
+            <AppText
+              variant="amount"
+              color="onHero"
+              tabular
+              accessibilityLabel={formatMoney(borc).replace('₺', 'lira')}
+            >
               {formatMoney(borc)}
             </AppText>
             {next ? (
               <AppText variant="subhead" color="onHeroMuted">
                 {late
-                  ? tr.home.overdueSince(formatDate(d.balance?.en_eski_son_odeme ?? next.son_odeme ?? today))
+                  ? tr.home.overdueSince(
+                      formatDate(d.balance?.en_eski_son_odeme ?? next.son_odeme ?? today),
+                    )
                   : tr.home.dueOn(formatDate(next.son_odeme ?? today))}
               </AppText>
             ) : null}
@@ -126,7 +135,12 @@ export default function ResidentHome() {
 
       {d.openCharges.length > 0 ? (
         <View style={styles.section}>
-          <AppText variant="footnote" color="textSecondary" weight="600" style={styles.sectionTitle}>
+          <AppText
+            variant="footnote"
+            color="textSecondary"
+            weight="600"
+            style={styles.sectionTitle}
+          >
             {tr.home.openItems.toLocaleUpperCase('tr-TR')}
           </AppText>
           <Card padded={false}>
@@ -135,7 +149,10 @@ export default function ResidentHome() {
                 key={c.id}
                 style={[
                   styles.item,
-                  i < arr.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+                  i < arr.length - 1 && {
+                    borderBottomWidth: StyleSheet.hairlineWidth,
+                    borderBottomColor: colors.border,
+                  },
                 ]}
               >
                 <View style={styles.itemText}>
@@ -144,7 +161,12 @@ export default function ResidentHome() {
                     {tr.home.dueOn(formatDate(c.son_odeme ?? today))}
                   </AppText>
                 </View>
-                <AppText variant="subhead" weight="600" tabular color={(c.son_odeme ?? '') < today ? 'danger' : 'text'}>
+                <AppText
+                  variant="subhead"
+                  weight="600"
+                  tabular
+                  color={(c.son_odeme ?? '') < today ? 'danger' : 'text'}
+                >
                   {formatMoney(c.kalan ?? 0)}
                 </AppText>
               </View>
@@ -155,7 +177,12 @@ export default function ResidentHome() {
 
       {building?.iban ? (
         <View style={styles.section}>
-          <AppText variant="footnote" color="textSecondary" weight="600" style={styles.sectionTitle}>
+          <AppText
+            variant="footnote"
+            color="textSecondary"
+            weight="600"
+            style={styles.sectionTitle}
+          >
             {tr.home.ibanTitle.toLocaleUpperCase('tr-TR')}
           </AppText>
           <Card>
@@ -186,7 +213,12 @@ export default function ResidentHome() {
 
       {d.lastAnnouncement ? (
         <View style={styles.section}>
-          <AppText variant="footnote" color="textSecondary" weight="600" style={styles.sectionTitle}>
+          <AppText
+            variant="footnote"
+            color="textSecondary"
+            weight="600"
+            style={styles.sectionTitle}
+          >
             {tr.home.lastAnnouncement.toLocaleUpperCase('tr-TR')}
           </AppText>
           <Card onPress={() => router.push('/sakin/duyurular')}>
@@ -195,7 +227,9 @@ export default function ResidentHome() {
               <AppText variant="footnote" color="textTertiary">
                 {formatDate(d.lastAnnouncement.created_at)}
               </AppText>
-              {d.lastAnnouncement.onemli ? <Badge status="gecikti" label={tr.announcements.important} /> : null}
+              {d.lastAnnouncement.onemli ? (
+                <Badge status="gecikti" label={tr.announcements.important} />
+              ) : null}
             </View>
             <AppText variant="headline" numberOfLines={2}>
               {d.lastAnnouncement.baslik}
@@ -228,5 +262,10 @@ const styles = StyleSheet.create({
     minHeight: minTouch,
     borderRadius: radius.sm + 2,
   },
-  annHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs },
+  annHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginBottom: spacing.xs,
+  },
 });

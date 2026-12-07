@@ -20,7 +20,13 @@ import {
 } from '@/components';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { inviteLink, useCancelInvite } from '@/features/invites/api';
-import { buildLedger, isInviteOpen, useUnit, type Invite, type Occupancy } from '@/features/units/api';
+import {
+  buildLedger,
+  isInviteOpen,
+  useUnit,
+  type Invite,
+  type Occupancy,
+} from '@/features/units/api';
 import { tr } from '@/i18n/tr';
 import { showActions, confirm } from '@/lib/actionSheet';
 import { formatDate } from '@/lib/date';
@@ -69,8 +75,12 @@ export default function UnitDetail() {
     );
   }
 
-  const current = u.occupancies.filter((o) => !o.bitis).sort((a, b) => a.baslangic.localeCompare(b.baslangic));
-  const past = u.occupancies.filter((o) => o.bitis).sort((a, b) => (b.bitis ?? '').localeCompare(a.bitis ?? ''));
+  const current = u.occupancies
+    .filter((o) => !o.bitis)
+    .sort((a, b) => a.baslangic.localeCompare(b.baslangic));
+  const past = u.occupancies
+    .filter((o) => o.bitis)
+    .sort((a, b) => (b.bitis ?? '').localeCompare(a.bitis ?? ''));
   const openInvites = u.invites.filter((i) => isInviteOpen(i));
   const inviteFor = (o: Occupancy) => openInvites.find((i) => i.occupancy_id === o.id);
   const newInvites = openInvites.filter((i) => !i.occupancy_id);
@@ -91,7 +101,9 @@ export default function UnitDetail() {
         label: tr.invite.copyCode,
         onPress: async () => {
           await Clipboard.setStringAsync(i.kod);
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+            () => undefined,
+          );
           toast(tr.common.copied);
         },
       },
@@ -125,7 +137,11 @@ export default function UnitDetail() {
       {
         label: tr.units.moveOut,
         destructive: true,
-        onPress: () => router.push({ pathname: '/tasindi', params: { occupancy: o.id, name: `${o.ad} ${o.soyad}`.trim() } }),
+        onPress: () =>
+          router.push({
+            pathname: '/tasindi',
+            params: { occupancy: o.id, name: `${o.ad} ${o.soyad}`.trim() },
+          }),
       },
     ]);
   };
@@ -143,7 +159,11 @@ export default function UnitDetail() {
           <AppText variant="title2">{tr.units.noDebt}</AppText>
         )}
         <View style={styles.balanceFoot}>
-          <Badge status={gecikmis > 0 ? 'gecikti' : borc > 0 ? 'bekliyor' : alacak > 0 ? 'alacakli' : 'odendi'} />
+          <Badge
+            status={
+              gecikmis > 0 ? 'gecikti' : borc > 0 ? 'bekliyor' : alacak > 0 ? 'alacakli' : 'odendi'
+            }
+          />
           {alacak > 0 ? (
             <AppText variant="footnote" color="success" tabular>
               {`${tr.units.credit}: `}
@@ -153,7 +173,12 @@ export default function UnitDetail() {
           {u.aidat_tutari != null ? (
             <AppText variant="footnote" color="textSecondary">
               {`${tr.units.dues}: `}
-              <MoneyText kurus={u.aidat_tutari} variant="footnote" color="textSecondary" decimals={false} />
+              <MoneyText
+                kurus={u.aidat_tutari}
+                variant="footnote"
+                color="textSecondary"
+                decimals={false}
+              />
             </AppText>
           ) : null}
         </View>
@@ -169,7 +194,11 @@ export default function UnitDetail() {
               title={`${o.ad} ${o.soyad}`.trim()}
               subtitle={[
                 tr.occupancyType[o.tip],
-                o.user_id ? tr.units.appUser : inv ? tr.units.pendingInvite(inv.kod) : tr.units.offlineUser,
+                o.user_id
+                  ? tr.units.appUser
+                  : inv
+                    ? tr.units.pendingInvite(inv.kod)
+                    : tr.units.offlineUser,
                 tr.units.since(formatDate(o.baslangic)),
               ].join(' · ')}
               onPress={() => occupantActions(o)}
@@ -223,5 +252,11 @@ export default function UnitDetail() {
 
 const styles = StyleSheet.create({
   balance: { marginBottom: spacing.xxl, gap: spacing.xs },
-  balanceFoot: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, flexWrap: 'wrap', marginTop: spacing.xs },
+  balanceFoot: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    flexWrap: 'wrap',
+    marginTop: spacing.xs,
+  },
 });

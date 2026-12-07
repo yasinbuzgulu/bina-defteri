@@ -14,17 +14,25 @@ export function isValidTrIban(input: string): boolean {
 
 /** "TR12 0006 4000 ..." biçiminde 4'lü gruplar. */
 export function formatIban(input: string): string {
-  return normalizeIban(input).replace(/(.{4})/g, '$1 ').trim();
+  return normalizeIban(input)
+    .replace(/(.{4})/g, '$1 ')
+    .trim();
 }
 
 /** Seçilen görseli `logos/<building>/logo-<zaman>.<uzantı>` yoluna yükler ve herkese açık URL döner. */
-export async function uploadLogo(buildingId: string, uri: string, mimeType?: string | null): Promise<string> {
+export async function uploadLogo(
+  buildingId: string,
+  uri: string,
+  mimeType?: string | null,
+): Promise<string> {
   const res = await fetch(uri);
   const body = await res.arrayBuffer();
   const type = mimeType ?? 'image/jpeg';
   const ext = type.includes('png') ? 'png' : type.includes('webp') ? 'webp' : 'jpg';
   const path = `${buildingId}/logo-${Date.now()}.${ext}`;
-  const { error } = await supabase.storage.from('logos').upload(path, body, { contentType: type, upsert: true });
+  const { error } = await supabase.storage
+    .from('logos')
+    .upload(path, body, { contentType: type, upsert: true });
   if (error) throw error;
   return supabase.storage.from('logos').getPublicUrl(path).data.publicUrl;
 }

@@ -12,12 +12,20 @@ export default function ManagerTabs() {
   const { building, isManager, isLoading } = useBuilding();
   const dash = useManagerDashboard(isManager ? building?.id : undefined);
   if (session === null) return <Redirect href="/" />;
-  if (!isLoading && (!building || !isManager)) return <Redirect href="/" />;
+  if (isLoading) return null;
+  if (!building || !isManager) return <Redirect href="/" />;
   const pending = dash.data?.pendingPayments ?? 0;
   return (
     <AppTabs
       tabs={[
-        { name: 'ana', href: '/yonetici/ana', label: tr.tabs.home, sf: 'house', sfSelected: 'house.fill', icon: Home },
+        {
+          name: 'ana',
+          href: '/yonetici/ana',
+          label: tr.tabs.home,
+          sf: 'house',
+          sfSelected: 'house.fill',
+          icon: Home,
+        },
         {
           name: 'daireler',
           href: '/yonetici/daireler',

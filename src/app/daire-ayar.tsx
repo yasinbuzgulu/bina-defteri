@@ -26,7 +26,9 @@ function UnitSettingsForm({ unit, buildingId }: { unit: UnitRow; buildingId: str
   const [ad, setAd] = useState(unit.ad);
   const [kat, setKat] = useState(unit.kat ?? '');
   const [aidat, setAidat] = useState(
-    unit.aidat_tutari != null ? formatMoney(unit.aidat_tutari, { symbol: false, decimals: false }) : '',
+    unit.aidat_tutari != null
+      ? formatMoney(unit.aidat_tutari, { symbol: false, decimals: false })
+      : '',
   );
   const [error, setError] = useState<string | null>(null);
   const update = useUpdateUnit(buildingId);
@@ -68,7 +70,13 @@ function UnitSettingsForm({ unit, buildingId }: { unit: UnitRow; buildingId: str
         footer={<Button title={tr.common.save} onPress={save} loading={update.isPending} />}
       >
         <TextField label={tr.units.unitName} value={ad} onChangeText={setAd} maxLength={20} />
-        <TextField label={tr.units.floor} optional value={kat} onChangeText={setKat} maxLength={10} />
+        <TextField
+          label={tr.units.floor}
+          optional
+          value={kat}
+          onChangeText={setKat}
+          maxLength={10}
+        />
         <TextField
           label={tr.units.customDues}
           optional
@@ -79,7 +87,12 @@ function UnitSettingsForm({ unit, buildingId }: { unit: UnitRow; buildingId: str
           suffix="₺"
         />
         {error ? (
-          <AppText variant="footnote" color="danger" accessibilityLiveRegion="polite" style={styles.error}>
+          <AppText
+            variant="footnote"
+            color="danger"
+            accessibilityLiveRegion="polite"
+            style={styles.error}
+          >
             {error}
           </AppText>
         ) : null}

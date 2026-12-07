@@ -12,7 +12,12 @@ export function UnitTile({ name, size = 40 }: { name: string; size?: number }) {
     <View
       style={[
         styles.tile,
-        { width: size, height: size, backgroundColor: colors.surfaceMuted, borderColor: colors.border },
+        {
+          width: size,
+          height: size,
+          backgroundColor: colors.surfaceMuted,
+          borderColor: colors.border,
+        },
       ]}
       accessible={false}
     >

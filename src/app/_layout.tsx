@@ -1,4 +1,9 @@
-import { QueryClient, QueryClientProvider, focusManager, onlineManager } from '@tanstack/react-query';
+import {
+  QueryClient,
+  QueryClientProvider,
+  focusManager,
+  onlineManager,
+} from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -67,7 +72,10 @@ function RootStack() {
         <Stack.Screen name="index" options={{ headerShown: false, animation: 'none' }} />
         <Stack.Screen name="giris" options={{ headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="kod" options={{ title: '', headerBackTitle: tr.common.back }} />
-        <Stack.Screen name="profil-tamamla" options={{ title: '', headerBackVisible: false, gestureEnabled: false }} />
+        <Stack.Screen
+          name="profil-tamamla"
+          options={{ title: '', headerBackVisible: false, gestureEnabled: false }}
+        />
         <Stack.Screen name="baslangic" options={{ headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="apartman-yeni" options={{ title: tr.building.wizardTitle, ...sheet }} />
         <Stack.Screen name="davet-kodu" options={{ title: tr.invite.joinTitle, ...sheet }} />
