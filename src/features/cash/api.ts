@@ -238,3 +238,33 @@ export function useCreateExtraCharge(buildingId: string) {
     onSuccess: invalidate,
   });
 }
+
+/** AD-04: sakinin "Ödedim" bildirimi; yönetici onaylayınca borca sayılır. */
+export function useSubmitPayment(buildingId: string) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (v: {
+      unitId: string;
+      tutar: number;
+      tarih: string;
+      yontem: 'nakit' | 'havale';
+      dekont?: { uri: string; mimeType?: string | null } | null;
+      not?: string;
+    }) => {
+      const dekontPath = v.dekont
+        ? await uploadReceipt(`${buildingId}/${v.unitId}`, v.dekont.uri, v.dekont.mimeType)
+        : undefined;
+      const { data, error } = await supabase.rpc('submit_payment', {
+        p_unit: v.unitId,
+        p_tutar: v.tutar,
+        p_tarih: v.tarih,
+        p_yontem: v.yontem,
+        p_dekont_url: dekontPath,
+        p_not: v.not,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: invalidate,
+  });
+}

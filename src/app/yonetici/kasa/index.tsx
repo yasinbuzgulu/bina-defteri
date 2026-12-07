@@ -157,6 +157,18 @@ function PendingRow({
         isLast
       />
       <View style={styles.actions}>
+        {p.dekont_url ? (
+          <Button
+            title={tr.iPaid.viewReceipt}
+            variant="tinted"
+            size="small"
+            style={styles.action}
+            onPress={async () => {
+              const url = await receiptUrl(p.dekont_url!);
+              if (url) WebBrowser.openBrowserAsync(url).catch(() => undefined);
+            }}
+          />
+        ) : null}
         <Button
           title={tr.cash.reject}
           variant="destructive"

@@ -8,6 +8,7 @@ import {
   AppText,
   Badge,
   BuildingSwitchButton,
+  Button,
   Card,
   EmptyState,
   ErrorState,
@@ -116,6 +117,13 @@ export default function ResidentHome() {
             ) : null}
             <View style={styles.heroBadge}>
               <Badge status={late ? 'gecikti' : 'bekliyor'} />
+            </View>
+            <View style={styles.heroAction}>
+              <Button
+                title={tr.home.iPaid}
+                onPress={() => router.push('/odedim')}
+                testID="i-paid"
+              />
             </View>
           </>
         ) : (
@@ -247,6 +255,7 @@ export default function ResidentHome() {
 const styles = StyleSheet.create({
   greeting: { marginBottom: spacing.md, marginLeft: spacing.xs },
   heroBadge: { flexDirection: 'row', marginTop: spacing.xs },
+  heroAction: { marginTop: spacing.md },
   notice: { marginTop: spacing.lg },
   section: { marginTop: spacing.xxl },
   sectionTitle: { marginLeft: spacing.lg, marginBottom: spacing.sm, letterSpacing: 0.3 },
