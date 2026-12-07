@@ -2,3 +2,15 @@
 
 Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uygular.
 
+
+## 2026-12-08 — Faz 1 varsayımları
+
+1. **Bundle ID / şema:** `com.binadefteri.app`, URL şeması `binadefteri://`. · Store hesabınızdaki kimlikle değiştirmek isterseniz `app.json` tek yer.
+2. **Davet bağlantısı alan adı:** Paylaşım metninde `https://binadefteri.app/davet/KOD` kullanıldı (statik site Faz 3). Alan adı farklıysa `src/features/invites/api.ts > inviteLink`. Şimdilik uygulama içinde çalışan bağlantı `binadefteri://davet/KOD`; ayrıca kod elle girilebiliyor.
+3. **Demo girişi:** Supabase OTP'si sabit kod kabul etmediği için demo e-postası (`demo@binadefteri.app`) kod ekranında `246810` girilince şifreyle (`signInWithPassword`) giriyor; e-posta gönderilmiyor. Diğer herkes gerçek e-posta kodu kullanır.
+4. **Kehribar yalnız birincil butonda:** Ana ekran kartındaki ilerleme çubuğu bu yüzden beyaz; kehribar yalnız "Devam et / Giriş kodu gönder / Kaydet" gibi tek birincil butonda.
+5. **Kasa sekmesi Faz 1'de boş kalmasın diye** bakiye, bu ayın gelir/gideri, "Ödedim" bildirimlerini **onayla/reddet** ve son giderler şimdiden çalışıyor (Faz 2'deki AD-04/GD-02'nin yönetici tarafının iskeleti). Ret nedeni iOS'ta sorulur; boş bırakılırsa "Ödeme hesaba ulaşmadı".
+6. **"Aidatı oluştur" butonu** ana ekranda, ay için aidat yoksa görünüyor (AD-01'in RPC'si hazırdı). Otomatik aidat anahtarı ayarlarda var; zamanlanmış çalıştırma Faz 2'de.
+7. **Uygulamasız sakini uygulamaya bağlama:** Daire detayında kişiye dokunup "Uygulamaya davet et" → davet aynı kayda bağlanır (geçmişi korunur).
+8. **Profil düzenleme** ilk giriş ekranını tekrar kullanıyor (ad, soyad, telefon). Hesap silme Faz 3 (GR-02).
+9. **Hukuki satırlar** (Gizlilik, KVKK) Profil'de görünüyor ama metinler Faz 3'te bağlanacak.

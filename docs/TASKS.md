@@ -12,25 +12,25 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 ## Faz 1 — Temel ve davet sistemi
 
-- [~] Expo projesi (TypeScript strict, Expo Router), ESLint + Prettier, Jest + RNTL, `npm run lint/test/typecheck` script'leri
-- [ ] Tema: `src/theme/tokens.ts` (açık/koyu), temel bileşenler: Button, Card, Badge (durum), MoneyText, ListRow, EmptyState, Skeleton, Screen, TextField, Sheet
+- [x] Expo projesi (TypeScript strict, Expo Router), ESLint + Prettier, Jest + RNTL, `npm run lint/test/typecheck` script'leri — SDK 58, rotalar `src/app/`, app.json Bina Defteri / com.binadefteri.app
+- [x] Tema: `src/theme/tokens.ts` (açık/koyu), temel bileşenler: Button, Card, Badge (durum), MoneyText, ListRow, EmptyState, Skeleton, Screen, TextField, Sheet
 - [x] `src/lib/money.ts` ve `src/lib/date.ts` + birim testleri — 25 test; float yok, ayrıştırma metin üzerinden
 - [x] Migration 001: tablolar (profiles, buildings, memberships, units, occupancies, invites, charges, payments, payment_allocations, expenses, announcements, announcement_reads, reports, blocks, audit_log) — + charge_runs (dönem tekrar engeli), para tablolarında audit tetikleyicisi
 - [x] Migration 002: RLS politikaları + yardımcı fonksiyonlar (is_manager, is_member, unit_visible_periods) — yardımcılar `private` şemasında; kolon düzeyi UPDATE yetkileri
 - [x] Migration 003: RPC fonksiyonları — create_building, add_units_bulk, create_invite, accept_invite, move_out, create_monthly_charges, record_payment (en eski borçtan dağıtım, kısmi/fazla ödeme), approve/reject_payment, cancel_payment — + add_unit, delete_unit, add_resident, preview_invite, cancel_invite, create_extra_charge, cancel_charge, submit_payment; bakiye görünümleri charge_balances/unit_balances
 - [x] RLS ve RPC testleri (`supabase/tests/`): başka apartman, eski kiracı, yeni kiracı, sakin yazma denemesi — `rls_rpc_test.sql` ~50 kontrol, uzak projede TUM_TESTLER_GECTI
 - [x] Storage bucket'ları (logos, receipts) ve politikaları — migration 004, yol: building_id/unit_id/…; + FK indeksleri
-- [ ] GR-01 e-posta OTP girişi + ilk girişte profil (ad, soyad, telefon)
-- [ ] GR-03 demo hesap (sabit kod) + demo apartman seed verisi (12 daire, 3 ay geçmiş, birkaç duyuru, bir taşınma örneği)
-- [ ] AP-01 apartman oluşturma sihirbazı (≤ 3 adım, logo yükleme)
-- [ ] AP-02 daire ekleme (toplu "1'den 12'ye" + tek tek, daireye özel aidat)
-- [ ] AP-03 apartman ayarları, AP-04 apartman seçici
-- [ ] DV-01 davet oluşturma + paylaşım menüsü
-- [ ] DV-02 davete katılma (deep link + "Davet kodum var" elle giriş)
-- [ ] DV-03 taşınma / sakini çıkarma (geçmiş korunur)
-- [ ] DV-04 uygulamasız sakin kaydı
-- [ ] Yönetici sekmeleri (Ana sayfa, Daireler, Kasa, Duyurular, Profil) ve sakin sekmeleri (Ana sayfa, Geçmiş, Duyurular, Profil) iskeleti, role göre yönlendirme
-- [ ] Faz 1 sonu: MORNING.md güncelle
+- [x] GR-01 e-posta OTP girişi + ilk girişte profil (ad, soyad, telefon) — 6 kutulu kod, 60 sn tekrar gönder, KVKK onayı; gerçek e-posta için SMTP/şablon BLOCKERS'ta
+- [x] GR-03 demo hesap (sabit kod) + demo apartman seed verisi (12 daire, 3 ay geçmiş, birkaç duyuru, bir taşınma örneği) — demo@binadefteri.app / 246810 (signInWithPassword), Lale Apartmanı
+- [x] AP-01 apartman oluşturma sihirbazı (≤ 3 adım, logo yükleme) — ad+logo / adres+IBAN / aidat+son gün
+- [x] AP-02 daire ekleme (toplu "1'den 12'ye" + tek tek, daireye özel aidat) — + daire ayarı (ad, kat, aidat, kayıtsızsa sil)
+- [x] AP-03 apartman ayarları, AP-04 apartman seçici — seçici yalnız 2+ apartmanda başlıkta
+- [x] DV-01 davet oluşturma + paylaşım menüsü — kod kopyala (haptik), iptal
+- [x] DV-02 davete katılma (deep link + "Davet kodum var" elle giriş) — binadefteri://davet/KOD; girişsiz açılırsa kod saklanır
+- [x] DV-03 taşınma / sakini çıkarma (geçmiş korunur)
+- [x] DV-04 uygulamasız sakin kaydı — sonra "Uygulamaya davet et" ile bağlanır
+- [x] Yönetici sekmeleri (Ana sayfa, Daireler, Kasa, Duyurular, Profil) ve sakin sekmeleri (Ana sayfa, Geçmiş, Duyurular, Profil) iskeleti, role göre yönlendirme — NativeTabs (SF Symbols); ana ekranlar, kasa (onay/ret) ve geçmiş veriyle dolu
+- [x] Faz 1 sonu: MORNING.md güncelle
 
 ## Faz 2 — Para
 
