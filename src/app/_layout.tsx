@@ -1,0 +1,87 @@
+import { QueryClient, QueryClientProvider, focusManager, onlineManager } from '@tanstack/react-query';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+import { AppState, Platform } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { ToastProvider } from '@/components';
+import { AuthProvider } from '@/features/auth/AuthProvider';
+import { BuildingProvider } from '@/features/building/BuildingProvider';
+import { tr } from '@/i18n/tr';
+import { ThemeProvider, useTheme } from '@/theme';
+import { stackScreenOptions } from '@/theme/navigation';
+
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
+
+if (Platform.OS !== 'web') {
+  AppState.addEventListener('change', (s) => focusManager.setFocused(s === 'active'));
+}
+onlineManager.setOnline(true);
+
+export default function RootLayout() {
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: { staleTime: 30_000, retry: 1 },
+          mutations: { retry: 0 },
+        },
+      }),
+  );
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <ThemeProvider>
+          <QueryClientProvider client={queryClient}>
+            <AuthProvider>
+              <BuildingProvider>
+                <ToastProvider>
+                  <RootStack />
+                </ToastProvider>
+              </BuildingProvider>
+            </AuthProvider>
+          </QueryClientProvider>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+function RootStack() {
+  const theme = useTheme();
+  useEffect(() => {
+    const t = setTimeout(() => SplashScreen.hideAsync().catch(() => undefined), 300);
+    return () => clearTimeout(t);
+  }, []);
+  const sheet = {
+    presentation: 'modal' as const,
+    headerLargeTitle: false,
+  };
+  return (
+    <>
+      <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
+      <Stack screenOptions={stackScreenOptions(theme)}>
+        <Stack.Screen name="index" options={{ headerShown: false, animation: 'none' }} />
+        <Stack.Screen name="giris" options={{ headerShown: false, animation: 'fade' }} />
+        <Stack.Screen name="kod" options={{ title: '', headerBackTitle: tr.common.back }} />
+        <Stack.Screen name="profil-tamamla" options={{ title: '', headerBackVisible: false, gestureEnabled: false }} />
+        <Stack.Screen name="baslangic" options={{ headerShown: false, animation: 'fade' }} />
+        <Stack.Screen name="apartman-yeni" options={{ title: tr.building.wizardTitle, ...sheet }} />
+        <Stack.Screen name="davet-kodu" options={{ title: tr.invite.joinTitle, ...sheet }} />
+        <Stack.Screen name="davet/[kod]" options={{ title: tr.invite.confirmTitle }} />
+        <Stack.Screen name="yonetici" options={{ headerShown: false, animation: 'fade' }} />
+        <Stack.Screen name="sakin" options={{ headerShown: false, animation: 'fade' }} />
+        <Stack.Screen name="daire-ekle" options={{ title: tr.units.addTitle, ...sheet }} />
+        <Stack.Screen name="davet-olustur" options={{ title: tr.invite.title, ...sheet }} />
+        <Stack.Screen name="sakin-ekle" options={{ title: tr.offline.title, ...sheet }} />
+        <Stack.Screen name="tasindi" options={{ title: tr.moveOut.title, ...sheet }} />
+        <Stack.Screen name="daire-ayar" options={{ title: tr.units.settings, ...sheet }} />
+        <Stack.Screen name="ayarlar" options={{ title: tr.settings.title, ...sheet }} />
+        <Stack.Screen name="apartmanlar" options={{ title: tr.building.switcherTitle, ...sheet }} />
+      </Stack>
+    </>
+  );
+}
