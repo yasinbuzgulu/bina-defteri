@@ -5,6 +5,7 @@ import {
   Building2,
   CalendarPlus,
   Clock,
+  FilePlus2,
   Megaphone,
   type LucideIcon,
 } from 'lucide-react-native';
@@ -157,13 +158,24 @@ export default function ManagerHome() {
         />
       </View>
 
-      <Button
-        title={tr.home.recordPayment}
-        icon={Banknote}
-        variant="tinted"
-        onPress={() => router.push('/odeme-kaydet')}
-        style={styles.quick}
-      />
+      <View style={styles.quickRow}>
+        <Button
+          title={tr.home.recordPayment}
+          icon={Banknote}
+          variant="tinted"
+          size="medium"
+          onPress={() => router.push('/odeme-kaydet')}
+          style={styles.quick}
+        />
+        <Button
+          title={tr.home.addExtra}
+          icon={FilePlus2}
+          variant="tinted"
+          size="medium"
+          onPress={() => router.push('/ek-borc')}
+          style={styles.quick}
+        />
+      </View>
 
       {d.lastAnnouncement ? (
         <View style={styles.section}>
@@ -255,7 +267,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: spacing.xs,
   },
-  quick: { marginTop: spacing.lg },
+  quickRow: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg },
+  quick: { flex: 1 },
   section: { marginTop: spacing.xxl },
   sectionTitle: { marginLeft: spacing.lg, marginBottom: spacing.sm, letterSpacing: 0.3 },
   annHead: {

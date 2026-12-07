@@ -212,3 +212,29 @@ export function useAddExpense(buildingId: string, userId: string | null) {
     onSuccess: invalidate,
   });
 }
+
+/** AD-02: ek borç. `esitBol`: toplam tutar daireler arasında kuruşu kuruşuna bölünür. */
+export function useCreateExtraCharge(buildingId: string) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (v: {
+      aciklama: string;
+      tutar: number;
+      sonOdeme: string;
+      unitIds: string[] | null;
+      esitBol: boolean;
+    }) => {
+      const { data, error } = await supabase.rpc('create_extra_charge', {
+        p_building: buildingId,
+        p_aciklama: v.aciklama,
+        p_tutar: v.tutar,
+        p_son_odeme: v.sonOdeme,
+        p_unit_ids: v.unitIds ?? undefined,
+        p_esit_bol: v.esitBol,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: invalidate,
+  });
+}

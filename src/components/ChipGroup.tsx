@@ -67,3 +67,58 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+
+/** Çok seçimli hap düğmeler (ek borç için daire seçimi). */
+export function MultiChipGroup<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label?: string;
+  options: { value: T; label: string }[];
+  value: T[];
+  onChange: (v: T[]) => void;
+}) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.wrap}>
+      {label ? (
+        <AppText variant="subhead" weight="600">
+          {label}
+        </AppText>
+      ) : null}
+      <View style={styles.row}>
+        {options.map((o) => {
+          const selected = value.includes(o.value);
+          return (
+            <Pressable
+              key={o.value}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: selected }}
+              accessibilityLabel={o.label}
+              onPress={() =>
+                onChange(selected ? value.filter((v) => v !== o.value) : [...value, o.value])
+              }
+              style={[
+                styles.chip,
+                {
+                  backgroundColor: selected ? colors.primary : colors.surface,
+                  borderColor: selected ? colors.primary : colors.border,
+                },
+              ]}
+            >
+              <AppText
+                variant="subhead"
+                weight={selected ? '600' : '400'}
+                color={selected ? 'onPrimary' : 'text'}
+              >
+                {o.label}
+              </AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}

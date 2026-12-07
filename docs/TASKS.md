@@ -35,7 +35,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 ## Faz 2 — Para
 
 - [ ] AD-01 aylık aidat oluşturma (tekrar engeli, isteğe bağlı otomatik)
-- [~] AD-02 ek borç (tümüne eşit / seçili daireler)
+- [x] AD-02 ek borç (tümüne eşit / seçili daireler) — `ek-borc`: daire başı ya da toplamı kuruşuna kadar böl, önizleme; ana ekranda Tahsilat/Ek borç kısayolları
 - [x] AD-03 ödeme kaydetme (yöntem, tarih, ödeyen kişi; iptal) — `odeme-kaydet` sayfası, daire defterinde ödemeye dokun → iptal; dağıtım RPC'de
 - [ ] AD-04 "Ödedim" + dekont yükleme, yönetici onay/ret akışı
 - [x] GD-01 gider kaydı (kategori, fiş fotoğrafı) — `gider-ekle` (Kasa sağ üst +), fiş özel `receipts` kovasında, imzalı URL ile açılır
