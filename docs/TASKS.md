@@ -5,10 +5,10 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 ## Faz 0 — Kurulum kontrolü (ilk oturum)
 
-- [ ] Ortamı doğrula: node/npm çalışıyor, ağ erişimi var (`npm view expo version`), GitHub push yetkisi var, Supabase MCP bağlı
-- [ ] Supabase: `bina-defteri` adlı yeni proje oluştur (bölge eu-central-1, ücretsiz plan). Yasin'in eski "yasinbuzgulu's Project" projesine dokunma. Proje oluşturma maliyet onayı isterse BLOCKERS'a yaz ve yerel şema/test işleriyle devam et
-- [ ] Project URL ve publishable/anon key'i al; `.env` (commit edilmez) ve `.env.example` oluştur
-- [ ] Zamanlanmış devam görevleri: kullanım limiti dolduğunda işin sürmesi için, mümkünse bu oturumun başlangıcından ~5 saat 10 dk sonra ve ondan ~5 saat 10 dk sonra (yarın öğlene kadar) çalışacak, "CLAUDE.md'yi ve docs/TASKS.md'yi oku, kaldığın yerden devam et" diyen tek seferlik görevler kur. Kurulamazsa BLOCKERS'a yaz
+- [!] Ortamı doğrula: node/npm çalışıyor, ağ erişimi var (`npm view expo version`), GitHub push yetkisi var, Supabase MCP bağlı — node 22, npm ağı ve Supabase MCP tamam; **GitHub token geçersiz → BLOCKERS**
+- [x] Supabase: `bina-defteri` adlı yeni proje oluştur (bölge eu-central-1, ücretsiz plan). Yasin'in eski "yasinbuzgulu's Project" projesine dokunma. Proje oluşturma maliyet onayı isterse BLOCKERS'a yaz ve yerel şema/test işleriyle devam et — ref `ymsvhjrecyfnoibihmef`, eu-central-1, ücretsiz
+- [x] Project URL ve publishable/anon key'i al; `.env` (commit edilmez) ve `.env.example` oluştur — publishable key (`sb_publishable_…`) kullanıldı
+- [x] Zamanlanmış devam görevleri: kullanım limiti dolduğunda işin sürmesi için, mümkünse bu oturumun başlangıcından ~5 saat 10 dk sonra ve ondan ~5 saat 10 dk sonra (yarın öğlene kadar) çalışacak, "CLAUDE.md'yi ve docs/TASKS.md'yi oku, kaldığın yerden devam et" diyen tek seferlik görevler kur. Kurulamazsa BLOCKERS'a yaz — 08 Ara 03:40Z ve 08:50Z, bu oturuma (repo push edilemediği için yeni oturum değil)
 
 ## Faz 1 — Temel ve davet sistemi
 
