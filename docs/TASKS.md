@@ -19,7 +19,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] Migration 002: RLS politikaları + yardımcı fonksiyonlar (is_manager, is_member, unit_visible_periods) — yardımcılar `private` şemasında; kolon düzeyi UPDATE yetkileri
 - [x] Migration 003: RPC fonksiyonları — create_building, add_units_bulk, create_invite, accept_invite, move_out, create_monthly_charges, record_payment (en eski borçtan dağıtım, kısmi/fazla ödeme), approve/reject_payment, cancel_payment — + add_unit, delete_unit, add_resident, preview_invite, cancel_invite, create_extra_charge, cancel_charge, submit_payment; bakiye görünümleri charge_balances/unit_balances
 - [x] RLS ve RPC testleri (`supabase/tests/`): başka apartman, eski kiracı, yeni kiracı, sakin yazma denemesi — `rls_rpc_test.sql` ~50 kontrol, uzak projede TUM_TESTLER_GECTI
-- [ ] Storage bucket'ları (logos, receipts) ve politikaları
+- [x] Storage bucket'ları (logos, receipts) ve politikaları — migration 004, yol: building_id/unit_id/…; + FK indeksleri
 - [ ] GR-01 e-posta OTP girişi + ilk girişte profil (ad, soyad, telefon)
 - [ ] GR-03 demo hesap (sabit kod) + demo apartman seed verisi (12 daire, 3 ay geçmiş, birkaç duyuru, bir taşınma örneği)
 - [ ] AP-01 apartman oluşturma sihirbazı (≤ 3 adım, logo yükleme)

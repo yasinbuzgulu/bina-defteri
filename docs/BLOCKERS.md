@@ -12,3 +12,15 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
 ## 2026-12-07 — İkon ve logo dosya olarak gelmedi (çözüldü, geçici)
 - Görseller sohbete resim olarak geldi ama dosyaya kaydedilmedi. Tasarımınız birebir SVG olarak yeniden çizildi (`assets/brand/*.svg`) ve `assets/icon.png` (1024, şeffaflıksız), `assets/logo.png`, splash ve favicon bundan üretildi.
 - İsterseniz ChatGPT'deki orijinal PNG'leri `assets/icon.png` ve `assets/logo.png` üzerine koyun; uygulama içindeki marka işareti SVG'den çizilir (`src/components/BrandMark.tsx`).
+
+## 2026-12-07 — E-posta ile kod girişi için Supabase ayarı (GR-01)
+- Uygulama `signInWithOtp` + `verifyOtp` (6 haneli kod) kullanıyor. Supabase'in varsayılan e-postası **yalnız link** içerir, kod içermez.
+- **Yasin'den (5 dk):** Supabase Dashboard > Authentication > Emails > Templates > **Magic Link** ve **Confirm signup** şablonlarına kodu ekleyin, ör.:
+  `<h2>Bina Defteri giriş kodunuz</h2><p style="font-size:28px;letter-spacing:6px"><b>{{ .Token }}</b></p><p>Kod 10 dakika geçerlidir.</p>`
+- Authentication > Providers > Email: "Email OTP Expiration" = 600 sn, OTP uzunluğu 6.
+- **Önemli:** Supabase'in yerleşik e-posta servisi saatte ~2 e-posta ve yalnız proje ekibindeki adreslere gönderir. Gerçek sakinler için Authentication > SMTP Settings'ten kendi SMTP'nizi (Resend, Brevo, Amazon SES vb.) bağlayın. O zamana kadar kendi e-postanız ve demo hesap çalışır.
+- Demo hesap (`demo@binadefteri.app` / `246810`) e-posta göndermeden şifreyle girer; bu ayardan etkilenmez.
+
+## 2026-12-07 — Konteynerden Supabase API'sine ağ erişimi yok
+- `ymsvhjrecyfnoibihmef.supabase.co` bu bulut oturumunun ağ izin listesinde değil (403). Veritabanı işleri MCP ile yapıldı ve test edildi; ancak uygulamayı bu konteynerde canlı backend ile çalıştıramıyorum. Web önizleme ekran görüntüleri örnek (mock) veriyle alındı.
+- İsterseniz ortam ayarlarında bu host'a izin verin; sonraki oturumlar uçtan uca deneyebilir.
