@@ -154,6 +154,8 @@ export const tr = {
     title: 'Davet oluştur',
     body: 'Davet tek kullanımlıktır ve 14 gün geçerlidir.',
     typeLabel: 'Bu kişi',
+    firstName: 'Adı',
+    lastName: 'Soyadı',
     create: 'Davet oluştur',
     readyTitle: 'Davet hazır',
     readyBody: (name: string, unit: string) => `${name}, Daire ${unit} için bu kodla katılabilir.`,
@@ -182,6 +184,7 @@ export const tr = {
     body: 'Uygulamayı kullanmayan bir kişiyi yalnız adıyla kaydedin. İsterse sonra davetle hesabını bağlar.',
     startDate: 'Taşınma tarihi',
     add: 'Sakini ekle',
+    added: 'Sakin eklendi',
   },
   moveOut: {
     title: 'Taşındı olarak işaretle',

@@ -19,6 +19,7 @@ type Props = {
   onPress?: () => void;
   chevron?: boolean;
   destructive?: boolean;
+  titleColor?: keyof ThemeColors;
   isLast?: boolean;
   accessibilityLabel?: string;
   testID?: string;
@@ -37,6 +38,7 @@ export function ListRow({
   onPress,
   chevron = !!onPress,
   destructive,
+  titleColor = 'text',
   isLast,
   accessibilityLabel,
   testID,
@@ -44,7 +46,7 @@ export function ListRow({
   const { colors } = useTheme();
   const content = (
     <View style={styles.row}>
-      {left}
+      {left ? <View style={styles.left}>{left}</View> : null}
       {icon && (
         <View style={[styles.iconWrap, { backgroundColor: colors[iconBg] }]}>
           <Icon icon={icon} size={18} color={destructive ? 'danger' : iconColor} />
@@ -57,7 +59,7 @@ export function ListRow({
         ]}
       >
         <View style={styles.texts}>
-          <AppText variant="body" color={destructive ? 'danger' : 'text'} numberOfLines={2}>
+          <AppText variant="body" color={destructive ? 'danger' : titleColor} numberOfLines={2}>
             {title}
           </AppText>
           {subtitle ? (
@@ -100,6 +102,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: spacing.md,
   },
+  left: { marginRight: spacing.md },
   main: {
     flex: 1,
     flexDirection: 'row',

@@ -45,7 +45,8 @@
           "photosPermission": "Apartman logosu, dekont ya da fiş seçebilmeniz için fotoğraflarınıza erişilir.",
           "cameraPermission": "Dekont ve fiş fotoğrafı çekebilmeniz için kameranıza erişilir."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

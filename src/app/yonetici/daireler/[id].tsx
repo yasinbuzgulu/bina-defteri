@@ -1,0 +1,227 @@
+import * as Clipboard from 'expo-clipboard';
+import * as Haptics from 'expo-haptics';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Settings2, Smartphone, UserPlus, UserRound, UserRoundX } from 'lucide-react-native';
+import { Share, StyleSheet, View } from 'react-native';
+
+import {
+  AppText,
+  Badge,
+  Card,
+  ErrorState,
+  HeaderIconButton,
+  LedgerList,
+  ListRow,
+  ListSection,
+  MoneyText,
+  Screen,
+  SkeletonList,
+  useToast,
+} from '@/components';
+import { useBuilding } from '@/features/building/BuildingProvider';
+import { inviteLink, useCancelInvite } from '@/features/invites/api';
+import { buildLedger, isInviteOpen, useUnit, type Invite, type Occupancy } from '@/features/units/api';
+import { tr } from '@/i18n/tr';
+import { showActions, confirm } from '@/lib/actionSheet';
+import { formatDate } from '@/lib/date';
+import { errorMessage } from '@/lib/errors';
+import { spacing } from '@/theme';
+
+/** Daire detayı: güncel borç, sakinler (geçmiş dahil), borç/ödeme defteri. */
+export default function UnitDetail() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { building } = useBuilding();
+  const q = useUnit(id);
+  const cancelInvite = useCancelInvite(building?.id ?? '');
+  const toast = useToast();
+  const u = q.data;
+
+  const header = (
+    <Stack.Screen
+      options={{
+        title: u ? `${tr.common.unit} ${u.ad}` : '',
+        headerRight: () =>
+          u ? (
+            <HeaderIconButton
+              icon={Settings2}
+              label={tr.units.settings}
+              onPress={() => router.push({ pathname: '/daire-ayar', params: { id: u.id } })}
+            />
+          ) : null,
+      }}
+    />
+  );
+
+  if (q.isPending) {
+    return (
+      <Screen>
+        {header}
+        <SkeletonList rows={6} />
+      </Screen>
+    );
+  }
+  if (q.error || !u) {
+    return (
+      <Screen>
+        {header}
+        <ErrorState error={q.error} onRetry={() => q.refetch()} />
+      </Screen>
+    );
+  }
+
+  const current = u.occupancies.filter((o) => !o.bitis).sort((a, b) => a.baslangic.localeCompare(b.baslangic));
+  const past = u.occupancies.filter((o) => o.bitis).sort((a, b) => (b.bitis ?? '').localeCompare(a.bitis ?? ''));
+  const openInvites = u.invites.filter((i) => isInviteOpen(i));
+  const inviteFor = (o: Occupancy) => openInvites.find((i) => i.occupancy_id === o.id);
+  const newInvites = openInvites.filter((i) => !i.occupancy_id);
+  const borc = u.balance?.borc ?? 0;
+  const alacak = u.balance?.alacak ?? 0;
+  const gecikmis = u.balance?.gecikmis ?? 0;
+
+  const shareInvite = async (i: Invite) => {
+    await Share.share({
+      message: tr.invite.shareMessage(building?.ad ?? '', u.ad, i.kod, inviteLink(i.kod)),
+    }).catch(() => undefined);
+  };
+
+  const inviteActions = (i: Invite) =>
+    showActions(`${i.ad} ${i.soyad}`.trim() || i.kod, [
+      { label: tr.common.share, onPress: () => shareInvite(i) },
+      {
+        label: tr.invite.copyCode,
+        onPress: async () => {
+          await Clipboard.setStringAsync(i.kod);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+          toast(tr.common.copied);
+        },
+      },
+      {
+        label: tr.invite.cancelInvite,
+        destructive: true,
+        onPress: () =>
+          confirm(tr.invite.cancelInvite, i.kod, tr.invite.cancelInvite, () =>
+            cancelInvite.mutate(i.kod, { onError: (e) => toast(errorMessage(e)) }),
+          ),
+      },
+    ]);
+
+  const occupantActions = (o: Occupancy) => {
+    const inv = inviteFor(o);
+    showActions(`${o.ad} ${o.soyad}`.trim(), [
+      ...(o.user_id
+        ? []
+        : inv
+          ? [{ label: tr.common.share, onPress: () => shareInvite(inv) }]
+          : [
+              {
+                label: tr.units.connectApp,
+                onPress: () =>
+                  router.push({
+                    pathname: '/davet-olustur',
+                    params: { unit: u.id, occupancy: o.id, ad: o.ad, soyad: o.soyad, tip: o.tip },
+                  }),
+              },
+            ]),
+      {
+        label: tr.units.moveOut,
+        destructive: true,
+        onPress: () => router.push({ pathname: '/tasindi', params: { occupancy: o.id, name: `${o.ad} ${o.soyad}`.trim() } }),
+      },
+    ]);
+  };
+
+  return (
+    <Screen refreshing={q.isRefetching} onRefresh={() => q.refetch()}>
+      {header}
+      <Card style={styles.balance}>
+        <AppText variant="footnote" color="textSecondary" weight="600">
+          {tr.units.balance.toLocaleUpperCase('tr-TR')}
+        </AppText>
+        {borc > 0 ? (
+          <MoneyText kurus={borc} variant="amount" color={gecikmis > 0 ? 'danger' : 'text'} />
+        ) : (
+          <AppText variant="title2">{tr.units.noDebt}</AppText>
+        )}
+        <View style={styles.balanceFoot}>
+          <Badge status={gecikmis > 0 ? 'gecikti' : borc > 0 ? 'bekliyor' : alacak > 0 ? 'alacakli' : 'odendi'} />
+          {alacak > 0 ? (
+            <AppText variant="footnote" color="success" tabular>
+              {`${tr.units.credit}: `}
+              <MoneyText kurus={alacak} variant="footnote" color="success" />
+            </AppText>
+          ) : null}
+          {u.aidat_tutari != null ? (
+            <AppText variant="footnote" color="textSecondary">
+              {`${tr.units.dues}: `}
+              <MoneyText kurus={u.aidat_tutari} variant="footnote" color="textSecondary" decimals={false} />
+            </AppText>
+          ) : null}
+        </View>
+      </Card>
+
+      <ListSection header={tr.units.residents}>
+        {current.map((o) => {
+          const inv = inviteFor(o);
+          return (
+            <ListRow
+              key={o.id}
+              icon={UserRound}
+              title={`${o.ad} ${o.soyad}`.trim()}
+              subtitle={[
+                tr.occupancyType[o.tip],
+                o.user_id ? tr.units.appUser : inv ? tr.units.pendingInvite(inv.kod) : tr.units.offlineUser,
+                tr.units.since(formatDate(o.baslangic)),
+              ].join(' · ')}
+              onPress={() => occupantActions(o)}
+            />
+          );
+        })}
+        {newInvites.map((i) => (
+          <ListRow
+            key={i.kod}
+            icon={Smartphone}
+            iconColor="warning"
+            iconBg="warningSoft"
+            title={`${i.ad} ${i.soyad}`.trim()}
+            subtitle={`${tr.occupancyType[i.tip]} · ${tr.units.pendingInvite(i.kod)}`}
+            onPress={() => inviteActions(i)}
+          />
+        ))}
+        <ListRow
+          icon={UserPlus}
+          title={current.length ? tr.units.inviteNewResident : tr.units.inviteResident}
+          titleColor="link"
+          onPress={() => router.push({ pathname: '/davet-olustur', params: { unit: u.id } })}
+          chevron={false}
+          testID="invite-resident"
+        />
+        <ListRow
+          icon={UserRoundX}
+          title={tr.units.addOffline}
+          titleColor="link"
+          onPress={() => router.push({ pathname: '/sakin-ekle', params: { unit: u.id } })}
+          chevron={false}
+        />
+      </ListSection>
+
+      <LedgerList header={tr.units.ledger} entries={buildLedger(u)} />
+
+      {past.length ? (
+        <ListSection header={tr.units.pastResidents}>
+          {past.map((o) => (
+            <ListRow
+              key={o.id}
+              title={`${o.ad} ${o.soyad}`.trim()}
+              subtitle={`${tr.occupancyType[o.tip]} · ${tr.units.range(formatDate(o.baslangic), formatDate(o.bitis ?? ''))}`}
+            />
+          ))}
+        </ListSection>
+      ) : null}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  balance: { marginBottom: spacing.xxl, gap: spacing.xs },
+  balanceFoot: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, flexWrap: 'wrap', marginTop: spacing.xs },
+});
