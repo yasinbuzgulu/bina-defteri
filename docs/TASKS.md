@@ -1,0 +1,63 @@
+# Bina Defteri — Görev listesi
+
+İşaretler: `[ ]` yapılacak · `[~]` devam ediyor · `[x]` bitti · `[!]` engelli (BLOCKERS.md'ye bak)
+Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
+
+## Faz 0 — Kurulum kontrolü (ilk oturum)
+
+- [ ] Ortamı doğrula: node/npm çalışıyor, ağ erişimi var (`npm view expo version`), GitHub push yetkisi var, Supabase MCP bağlı
+- [ ] Supabase: `bina-defteri` adlı yeni proje oluştur (bölge eu-central-1, ücretsiz plan). Yasin'in eski "yasinbuzgulu's Project" projesine dokunma. Proje oluşturma maliyet onayı isterse BLOCKERS'a yaz ve yerel şema/test işleriyle devam et
+- [ ] Project URL ve publishable/anon key'i al; `.env` (commit edilmez) ve `.env.example` oluştur
+- [ ] Zamanlanmış devam görevleri: kullanım limiti dolduğunda işin sürmesi için, mümkünse bu oturumun başlangıcından ~5 saat 10 dk sonra ve ondan ~5 saat 10 dk sonra (yarın öğlene kadar) çalışacak, "CLAUDE.md'yi ve docs/TASKS.md'yi oku, kaldığın yerden devam et" diyen tek seferlik görevler kur. Kurulamazsa BLOCKERS'a yaz
+
+## Faz 1 — Temel ve davet sistemi
+
+- [ ] Expo projesi (TypeScript strict, Expo Router), ESLint + Prettier, Jest + RNTL, `npm run lint/test/typecheck` script'leri
+- [ ] Tema: `src/theme/tokens.ts` (açık/koyu), temel bileşenler: Button, Card, Badge (durum), MoneyText, ListRow, EmptyState, Skeleton, Screen, TextField, Sheet
+- [ ] `src/lib/money.ts` ve `src/lib/date.ts` + birim testleri
+- [ ] Migration 001: tablolar (profiles, buildings, memberships, units, occupancies, invites, charges, payments, payment_allocations, expenses, announcements, announcement_reads, reports, blocks, audit_log)
+- [ ] Migration 002: RLS politikaları + yardımcı fonksiyonlar (is_manager, is_member, unit_visible_periods)
+- [ ] Migration 003: RPC fonksiyonları — create_building, add_units_bulk, create_invite, accept_invite, move_out, create_monthly_charges, record_payment (en eski borçtan dağıtım, kısmi/fazla ödeme), approve/reject_payment, cancel_payment
+- [ ] RLS ve RPC testleri (`supabase/tests/`): başka apartman, eski kiracı, yeni kiracı, sakin yazma denemesi
+- [ ] Storage bucket'ları (logos, receipts) ve politikaları
+- [ ] GR-01 e-posta OTP girişi + ilk girişte profil (ad, soyad, telefon)
+- [ ] GR-03 demo hesap (sabit kod) + demo apartman seed verisi (12 daire, 3 ay geçmiş, birkaç duyuru, bir taşınma örneği)
+- [ ] AP-01 apartman oluşturma sihirbazı (≤ 3 adım, logo yükleme)
+- [ ] AP-02 daire ekleme (toplu "1'den 12'ye" + tek tek, daireye özel aidat)
+- [ ] AP-03 apartman ayarları, AP-04 apartman seçici
+- [ ] DV-01 davet oluşturma + paylaşım menüsü
+- [ ] DV-02 davete katılma (deep link + "Davet kodum var" elle giriş)
+- [ ] DV-03 taşınma / sakini çıkarma (geçmiş korunur)
+- [ ] DV-04 uygulamasız sakin kaydı
+- [ ] Yönetici sekmeleri (Ana sayfa, Daireler, Kasa, Duyurular, Profil) ve sakin sekmeleri (Ana sayfa, Geçmiş, Duyurular, Profil) iskeleti, role göre yönlendirme
+- [ ] Faz 1 sonu: MORNING.md güncelle
+
+## Faz 2 — Para
+
+- [ ] AD-01 aylık aidat oluşturma (tekrar engeli, isteğe bağlı otomatik)
+- [ ] AD-02 ek borç (tümüne eşit / seçili daireler)
+- [ ] AD-03 ödeme kaydetme (yöntem, tarih, ödeyen kişi; iptal)
+- [ ] AD-04 "Ödedim" + dekont yükleme, yönetici onay/ret akışı
+- [ ] GD-01 gider kaydı (kategori, fiş fotoğrafı)
+- [ ] GD-02 gelir-gider özeti (ay seçimi, kasa bakiyesi, kategori dağılımı)
+- [ ] DB-01 yönetici ana ekranı + Daireler listesi filtreleri (Tümü / Borçlu / Boş)
+- [ ] DB-02 sakin ana ekranı (borç kartı, IBAN kopyala) + Geçmiş sekmesi
+- [ ] Daire detay ekranı: sakinler (geçmiş dahil), borç/ödeme defteri
+- [ ] Faz 2 sonu: MORNING.md güncelle
+
+## Faz 3 — Duyurular ve yayın hazırlığı
+
+- [ ] DY-01 duyuru yayınlama (hedef, önemli/sabitle, fotoğraf)
+- [ ] Push: expo-notifications, token kaydı, `send-push` Edge Function; izin isteği ilk duyuru ekranında gerekçesiyle
+- [ ] DY-02 duyuru akışı, okundu, rozet, okunma sayısı
+- [ ] DY-03 şikâyet et + kişiyi gizle, yöneticinin duyuru kaldırması
+- [ ] DY-04 duyuru yetkisi ver/al
+- [ ] AD-05 borç hatırlatma (pg_cron ya da zamanlanmış Edge Function, ayda en fazla 2)
+- [ ] GR-02 hesap silme (yöneticilik devri kontrolü dahil)
+- [ ] Profil > Hukuki: gizlilik politikası, kullanım şartları, KVKK aydınlatma metni; kayıtta onay
+- [ ] Statik site (`web/`): gizlilik, destek, `/davet/KOD` sayfası (store'a yönlendirme)
+- [ ] `app.json`/`app.config.ts`: bundle ID, izin açıklama metinleri (Türkçe), `ITSAppUsesNonExemptEncryption=false`, yalnız iPhone, ikon ve splash
+- [ ] `eas.json` (preview, production); EXPO_TOKEN varsa preview build dene, yoksa BLOCKERS'a yaz
+- [ ] `docs/store/`: App Store metinleri (TR + EN), anahtar kelimeler, review notları (demo hesap), gizlilik etiketi cevapları, ekran görüntüsü senaryosu
+- [ ] SPEC'teki "Apple ve Google uyumluluk kontrol listesi"ni tek tek kontrol et, sonucu `docs/COMPLIANCE.md`'ye yaz
+- [ ] Son MORNING.md
