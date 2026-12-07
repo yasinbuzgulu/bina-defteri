@@ -5,7 +5,7 @@ import type { LedgerEntry } from '@/features/units/api';
 import { tr } from '@/i18n/tr';
 import { formatDate, formatPeriod, toISODate } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
-import type { Views } from '@/lib/supabase';
+import type { Tables, Views } from '@/lib/supabase';
 import { spacing } from '@/theme';
 
 import { AppText } from './AppText';
@@ -26,7 +26,15 @@ export function chargeTitle(c: Views<'charge_balances'>): string {
 }
 
 /** Borç ve ödemelerin tek listede, yeniden eskiye gösterimi. */
-export function LedgerList({ entries, header }: { entries: LedgerEntry[]; header?: string }) {
+export function LedgerList({
+  entries,
+  header,
+  onPaymentPress,
+}: {
+  entries: LedgerEntry[];
+  header?: string;
+  onPaymentPress?: (p: Tables<'payments'>) => void;
+}) {
   if (entries.length === 0) {
     return (
       <ListSection header={header}>
@@ -40,7 +48,7 @@ export function LedgerList({ entries, header }: { entries: LedgerEntry[]; header
         e.kind === 'charge' ? (
           <ChargeRow key={`c-${e.id}`} c={e.charge} />
         ) : (
-          <PaymentRow key={`p-${e.id}`} e={e} />
+          <PaymentRow key={`p-${e.id}`} e={e} onPress={onPaymentPress} />
         ),
       )}
     </ListSection>
@@ -82,9 +90,11 @@ function ChargeRow({ c, isLast }: { c: Views<'charge_balances'>; isLast?: boolea
 function PaymentRow({
   e,
   isLast,
+  onPress,
 }: {
   e: Extract<LedgerEntry, { kind: 'payment' }>;
   isLast?: boolean;
+  onPress?: (p: Tables<'payments'>) => void;
 }) {
   const p = e.payment;
   const status: BadgeStatus | null =
@@ -102,6 +112,8 @@ function PaymentRow({
       icon={ArrowDownLeft}
       iconColor="success"
       iconBg="successSoft"
+      onPress={onPress && p.durum === 'onaylandi' ? () => onPress(p) : undefined}
+      chevron={false}
       title={`Ödeme · ${tr.units.paymentMethod[p.yontem]}`}
       subtitle={`${formatDate(p.tarih)}${who}${p.ret_nedeni ? ` · ${p.ret_nedeni}` : ''}`}
       right={

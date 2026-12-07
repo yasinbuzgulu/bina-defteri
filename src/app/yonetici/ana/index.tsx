@@ -1,6 +1,7 @@
 import { router, Stack } from 'expo-router';
 import {
   AlertCircle,
+  Banknote,
   Building2,
   CalendarPlus,
   Clock,
@@ -156,6 +157,14 @@ export default function ManagerHome() {
         />
       </View>
 
+      <Button
+        title={tr.home.recordPayment}
+        icon={Banknote}
+        variant="tinted"
+        onPress={() => router.push('/odeme-kaydet')}
+        style={styles.quick}
+      />
+
       {d.lastAnnouncement ? (
         <View style={styles.section}>
           <AppText
@@ -246,6 +255,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: spacing.xs,
   },
+  quick: { marginTop: spacing.lg },
   section: { marginTop: spacing.xxl },
   sectionTitle: { marginLeft: spacing.lg, marginBottom: spacing.sm, letterSpacing: 0.3 },
   annHead: {

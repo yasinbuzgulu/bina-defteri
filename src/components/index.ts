@@ -33,3 +33,4 @@ export * from './ModalCancel';
 export * from './DateField';
 export * from './SwitchRow';
 export * from './BuildingAvatar';
+export * from './ChipGroup';

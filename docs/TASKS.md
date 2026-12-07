@@ -36,9 +36,9 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 - [ ] AD-01 aylık aidat oluşturma (tekrar engeli, isteğe bağlı otomatik)
 - [ ] AD-02 ek borç (tümüne eşit / seçili daireler)
-- [~] AD-03 ödeme kaydetme (yöntem, tarih, ödeyen kişi; iptal)
+- [x] AD-03 ödeme kaydetme (yöntem, tarih, ödeyen kişi; iptal) — `odeme-kaydet` sayfası, daire defterinde ödemeye dokun → iptal; dağıtım RPC'de
 - [ ] AD-04 "Ödedim" + dekont yükleme, yönetici onay/ret akışı
-- [ ] GD-01 gider kaydı (kategori, fiş fotoğrafı)
+- [~] GD-01 gider kaydı (kategori, fiş fotoğrafı)
 - [ ] GD-02 gelir-gider özeti (ay seçimi, kasa bakiyesi, kategori dağılımı)
 - [ ] DB-01 yönetici ana ekranı + Daireler listesi filtreleri (Tümü / Borçlu / Boş)
 - [ ] DB-02 sakin ana ekranı (borç kartı, IBAN kopyala) + Geçmiş sekmesi

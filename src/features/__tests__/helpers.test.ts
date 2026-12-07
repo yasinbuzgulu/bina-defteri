@@ -1,6 +1,12 @@
 import { formatIban, isValidTrIban, normalizeIban } from '@/features/building/api';
 import { INVITE_CODE_RE, normalizeInviteCode } from '@/features/invites/api';
-import { buildLedger, formatFloor, isInviteOpen, unitStatus, type UnitRow } from '@/features/units/api';
+import {
+  buildLedger,
+  formatFloor,
+  isInviteOpen,
+  unitStatus,
+  type UnitRow,
+} from '@/features/units/api';
 
 jest.mock('@/lib/supabase', () => ({ supabase: {} }));
 
@@ -13,16 +19,34 @@ const unit = (over: Partial<UnitRow> = {}): UnitRow => ({
   kat: null,
   sira: 1,
   occupancies: [
-    { id: 'o1', ad: 'A', soyad: 'B', tip: 'ev_sahibi', user_id: null, baslangic: '2026-01-01', bitis: null, unit_id: 'u1' },
+    {
+      id: 'o1',
+      ad: 'A',
+      soyad: 'B',
+      tip: 'ev_sahibi',
+      user_id: null,
+      baslangic: '2026-01-01',
+      bitis: null,
+      unit_id: 'u1',
+    },
   ],
   invites: [],
-  balance: { unit_id: 'u1', building_id: 'b1', borc: 0, gecikmis: 0, alacak: 0, en_eski_son_odeme: null },
+  balance: {
+    unit_id: 'u1',
+    building_id: 'b1',
+    borc: 0,
+    gecikmis: 0,
+    alacak: 0,
+    en_eski_son_odeme: null,
+  },
   ...over,
 });
 
 describe('unitStatus', () => {
   it('gecikmiş borç her şeyden önce gelir', () => {
-    expect(unitStatus(unit({ balance: { ...unit().balance!, borc: 300000, gecikmis: 150000 } }))).toBe('gecikti');
+    expect(
+      unitStatus(unit({ balance: { ...unit().balance!, borc: 300000, gecikmis: 150000 } })),
+    ).toBe('gecikti');
   });
   it('vadesi gelmemiş borç bekliyor', () => {
     expect(unitStatus(unit({ balance: { ...unit().balance!, borc: 150000 } }))).toBe('bekliyor');
@@ -96,7 +120,10 @@ describe('formatFloor', () => {
 describe('buildLedger', () => {
   it('borç ve ödemeleri yeniden eskiye sıralar', () => {
     const l = buildLedger({
-      charges: [{ id: 'c1', son_odeme: '2026-11-10' } as never, { id: 'c2', son_odeme: '2026-12-10' } as never],
+      charges: [
+        { id: 'c1', son_odeme: '2026-11-10' } as never,
+        { id: 'c2', son_odeme: '2026-12-10' } as never,
+      ],
       payments: [{ id: 'p1', tarih: '2026-12-01' } as never],
     });
     expect(l.map((e) => e.id)).toEqual(['c2', 'p1', 'c1']);

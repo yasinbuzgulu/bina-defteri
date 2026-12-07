@@ -1,12 +1,20 @@
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Settings2, Smartphone, UserPlus, UserRound, UserRoundX } from 'lucide-react-native';
+import {
+  Banknote,
+  Settings2,
+  Smartphone,
+  UserPlus,
+  UserRound,
+  UserRoundX,
+} from 'lucide-react-native';
 import { Share, StyleSheet, View } from 'react-native';
 
 import {
   AppText,
   Badge,
+  Button,
   Card,
   ErrorState,
   HeaderIconButton,
@@ -19,6 +27,7 @@ import {
   useToast,
 } from '@/components';
 import { useBuilding } from '@/features/building/BuildingProvider';
+import { useCancelPayment } from '@/features/cash/api';
 import { inviteLink, useCancelInvite } from '@/features/invites/api';
 import {
   buildLedger,
@@ -31,6 +40,7 @@ import { tr } from '@/i18n/tr';
 import { showActions, confirm } from '@/lib/actionSheet';
 import { formatDate } from '@/lib/date';
 import { errorMessage } from '@/lib/errors';
+import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
 
 /** Daire detayı: güncel borç, sakinler (geçmiş dahil), borç/ödeme defteri. */
@@ -39,6 +49,7 @@ export default function UnitDetail() {
   const { building } = useBuilding();
   const q = useUnit(id);
   const cancelInvite = useCancelInvite(building?.id ?? '');
+  const cancelPayment = useCancelPayment(building?.id ?? '');
   const toast = useToast();
   const u = q.data;
 
@@ -233,7 +244,31 @@ export default function UnitDetail() {
         />
       </ListSection>
 
-      <LedgerList header={tr.units.ledger} entries={buildLedger(u)} />
+      <Button
+        title={tr.payment.title}
+        icon={Banknote}
+        onPress={() => router.push({ pathname: '/odeme-kaydet', params: { unit: u.id } })}
+        style={styles.payBtn}
+      />
+      <LedgerList
+        header={tr.units.ledger}
+        entries={buildLedger(u)}
+        onPaymentPress={(p) =>
+          showActions(`${formatMoney(p.tutar)} · ${formatDate(p.tarih)}`, [
+            {
+              label: tr.payment.cancel,
+              destructive: true,
+              onPress: () =>
+                confirm(tr.payment.cancel, tr.payment.cancelBody, tr.payment.cancel, () =>
+                  cancelPayment.mutate(p.id, {
+                    onSuccess: () => toast(tr.payment.cancelled),
+                    onError: (e) => toast(errorMessage(e)),
+                  }),
+                ),
+            },
+          ])
+        }
+      />
 
       {past.length ? (
         <ListSection header={tr.units.pastResidents}>
@@ -252,6 +287,7 @@ export default function UnitDetail() {
 
 const styles = StyleSheet.create({
   balance: { marginBottom: spacing.xxl, gap: spacing.xs },
+  payBtn: { marginBottom: spacing.xxl },
   balanceFoot: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -116,3 +116,45 @@ export function useRejectPayment(buildingId: string) {
     onSuccess: invalidate,
   });
 }
+
+export type NewPayment = {
+  unitId: string;
+  tutar: number;
+  yontem: 'nakit' | 'havale';
+  tarih: string;
+  odeyenOccupancy?: string;
+  odeyenAd?: string;
+  not?: string;
+};
+
+/** AD-03: yöneticinin ödeme kaydı; sunucu en eski borçtan başlayarak dağıtır, fazlası alacak olur. */
+export function useRecordPayment(buildingId: string) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (v: NewPayment) => {
+      const { data, error } = await supabase.rpc('record_payment', {
+        p_unit: v.unitId,
+        p_tutar: v.tutar,
+        p_yontem: v.yontem,
+        p_tarih: v.tarih,
+        p_odeyen_occupancy: v.odeyenOccupancy,
+        p_odeyen_ad: v.odeyenAd,
+        p_not: v.not,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export function useCancelPayment(buildingId: string) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (paymentId: string) => {
+      const { error } = await supabase.rpc('cancel_payment', { p_payment: paymentId });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
