@@ -12,13 +12,13 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 ## Faz 1 — Temel ve davet sistemi
 
-- [ ] Expo projesi (TypeScript strict, Expo Router), ESLint + Prettier, Jest + RNTL, `npm run lint/test/typecheck` script'leri
+- [~] Expo projesi (TypeScript strict, Expo Router), ESLint + Prettier, Jest + RNTL, `npm run lint/test/typecheck` script'leri
 - [ ] Tema: `src/theme/tokens.ts` (açık/koyu), temel bileşenler: Button, Card, Badge (durum), MoneyText, ListRow, EmptyState, Skeleton, Screen, TextField, Sheet
-- [ ] `src/lib/money.ts` ve `src/lib/date.ts` + birim testleri
-- [ ] Migration 001: tablolar (profiles, buildings, memberships, units, occupancies, invites, charges, payments, payment_allocations, expenses, announcements, announcement_reads, reports, blocks, audit_log)
-- [ ] Migration 002: RLS politikaları + yardımcı fonksiyonlar (is_manager, is_member, unit_visible_periods)
-- [ ] Migration 003: RPC fonksiyonları — create_building, add_units_bulk, create_invite, accept_invite, move_out, create_monthly_charges, record_payment (en eski borçtan dağıtım, kısmi/fazla ödeme), approve/reject_payment, cancel_payment
-- [ ] RLS ve RPC testleri (`supabase/tests/`): başka apartman, eski kiracı, yeni kiracı, sakin yazma denemesi
+- [x] `src/lib/money.ts` ve `src/lib/date.ts` + birim testleri — 25 test; float yok, ayrıştırma metin üzerinden
+- [x] Migration 001: tablolar (profiles, buildings, memberships, units, occupancies, invites, charges, payments, payment_allocations, expenses, announcements, announcement_reads, reports, blocks, audit_log) — + charge_runs (dönem tekrar engeli), para tablolarında audit tetikleyicisi
+- [x] Migration 002: RLS politikaları + yardımcı fonksiyonlar (is_manager, is_member, unit_visible_periods) — yardımcılar `private` şemasında; kolon düzeyi UPDATE yetkileri
+- [x] Migration 003: RPC fonksiyonları — create_building, add_units_bulk, create_invite, accept_invite, move_out, create_monthly_charges, record_payment (en eski borçtan dağıtım, kısmi/fazla ödeme), approve/reject_payment, cancel_payment — + add_unit, delete_unit, add_resident, preview_invite, cancel_invite, create_extra_charge, cancel_charge, submit_payment; bakiye görünümleri charge_balances/unit_balances
+- [x] RLS ve RPC testleri (`supabase/tests/`): başka apartman, eski kiracı, yeni kiracı, sakin yazma denemesi — `rls_rpc_test.sql` ~50 kontrol, uzak projede TUM_TESTLER_GECTI
 - [ ] Storage bucket'ları (logos, receipts) ve politikaları
 - [ ] GR-01 e-posta OTP girişi + ilk girişte profil (ad, soyad, telefon)
 - [ ] GR-03 demo hesap (sabit kod) + demo apartman seed verisi (12 daire, 3 ay geçmiş, birkaç duyuru, bir taşınma örneği)
