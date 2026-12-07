@@ -1,26 +1,31 @@
 {
   "expo": {
-    "name": "scaffold",
-    "slug": "scaffold",
+    "name": "Bina Defteri",
+    "slug": "bina-defteri",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "scaffold",
+    "icon": "./assets/icon.png",
+    "scheme": "binadefteri",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "supportsTablet": false,
+      "bundleIdentifier": "com.binadefteri.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Dekont ve fiş fotoğrafı çekebilmeniz için kameranıza erişilir.",
+        "NSPhotoLibraryUsageDescription": "Apartman logosu, dekont ya da fiş seçebilmeniz için fotoğraflarınıza erişilir."
+      }
     },
     "android": {
+      "package": "com.binadefteri.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#1B355C",
+        "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -28,12 +33,19 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#1B355C",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 200
         }
       ],
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Apartman logosu, dekont ya da fiş seçebilmeniz için fotoğraflarınıza erişilir.",
+          "cameraPermission": "Dekont ve fiş fotoğrafı çekebilmeniz için kameranıza erişilir."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
