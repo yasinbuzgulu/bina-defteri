@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { router } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { StyleSheet, TextInput, View } from 'react-native';
@@ -22,7 +22,8 @@ type Form = z.infer<typeof schema>;
 
 /** GR-01: ilk girişte ad, soyad (zorunlu), telefon (isteğe bağlı) ve KVKK açık rıza. */
 export default function CompleteProfile() {
-  const { userId, profile, refetchProfile } = useAuth();
+  const { userId, profile, profileComplete, refetchProfile } = useAuth();
+  const [editing] = useState(profileComplete);
   const [saving, setSaving] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const soyadRef = useRef<ComponentRef<typeof TextInput>>(null);
@@ -57,18 +58,22 @@ export default function CompleteProfile() {
     }
     await refetchProfile();
     setSaving(false);
-    router.replace('/');
+    if (editing) router.back();
+    else router.replace('/');
   });
 
   const e = formState.errors;
   return (
     <KeyboardScreen
       headerOffset={100}
-      footer={<Button title={tr.auth.finish} onPress={() => onSubmit()} loading={saving} testID="finish" />}
+      footer={<Button title={editing ? tr.common.save : tr.auth.finish} onPress={() => onSubmit()} loading={saving} testID="finish" />}
     >
+      {editing ? (
+        <Stack.Screen options={{ title: tr.profile.editProfile, headerBackVisible: true, gestureEnabled: true }} />
+      ) : null}
       <View style={styles.head}>
         <AppText variant="title1" accessibilityRole="header">
-          {tr.auth.profileTitle}
+          {editing ? tr.profile.editProfile : tr.auth.profileTitle}
         </AppText>
         <AppText variant="body" color="textSecondary">
           {tr.auth.profileBody}

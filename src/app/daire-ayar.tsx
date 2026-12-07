@@ -1,10 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { AppText, Button, KeyboardScreen, ModalCancel, TextField, useToast } from '@/components';
 import { useBuilding } from '@/features/building/BuildingProvider';
-import { useDeleteUnit, useUnits, useUpdateUnit } from '@/features/units/api';
+import { useDeleteUnit, useUnits, useUpdateUnit, type UnitRow } from '@/features/units/api';
 import { tr } from '@/i18n/tr';
 import { confirm } from '@/lib/actionSheet';
 import { errorMessage } from '@/lib/errors';
@@ -17,20 +17,21 @@ export default function UnitSettings() {
   const { building } = useBuilding();
   const units = useUnits(building?.id);
   const unit = units.data?.find((u) => u.id === id);
-  const [ad, setAd] = useState('');
-  const [kat, setKat] = useState('');
-  const [aidat, setAidat] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const update = useUpdateUnit(building?.id ?? '');
-  const del = useDeleteUnit(building?.id ?? '');
-  const toast = useToast();
+  if (!unit) return <ModalCancel />;
+  return <UnitSettingsForm unit={unit} buildingId={building?.id ?? ''} />;
+}
 
-  useEffect(() => {
-    if (!unit) return;
-    setAd(unit.ad);
-    setKat(unit.kat ?? '');
-    setAidat(unit.aidat_tutari != null ? formatMoney(unit.aidat_tutari, { symbol: false, decimals: false }) : '');
-  }, [unit]);
+function UnitSettingsForm({ unit, buildingId }: { unit: UnitRow; buildingId: string }) {
+  const id = unit.id;
+  const [ad, setAd] = useState(unit.ad);
+  const [kat, setKat] = useState(unit.kat ?? '');
+  const [aidat, setAidat] = useState(
+    unit.aidat_tutari != null ? formatMoney(unit.aidat_tutari, { symbol: false, decimals: false }) : '',
+  );
+  const [error, setError] = useState<string | null>(null);
+  const update = useUpdateUnit(buildingId);
+  const del = useDeleteUnit(buildingId);
+  const toast = useToast();
 
   const save = () => {
     if (!ad.trim()) return setError(tr.units.unitName);
@@ -49,7 +50,7 @@ export default function UnitSettings() {
   };
 
   const remove = () =>
-    confirm(tr.units.deleteUnit, `${tr.common.unit} ${unit?.ad ?? ''}`, tr.units.deleteUnit, () =>
+    confirm(tr.units.deleteUnit, `${tr.common.unit} ${unit.ad}`, tr.units.deleteUnit, () =>
       del.mutate(id, {
         onSuccess: () => {
           router.dismissAll();

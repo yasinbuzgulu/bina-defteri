@@ -1,0 +1,232 @@
+import * as Clipboard from 'expo-clipboard';
+import * as Haptics from 'expo-haptics';
+import { router, Stack } from 'expo-router';
+import { Copy, DoorClosed, Megaphone } from 'lucide-react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import {
+  AppText,
+  Badge,
+  BuildingSwitchButton,
+  Card,
+  EmptyState,
+  ErrorState,
+  HeroCard,
+  Icon,
+  Screen,
+  Skeleton,
+  chargeTitle,
+  useToast,
+} from '@/components';
+import { formatIban } from '@/features/building/api';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { useBuilding } from '@/features/building/BuildingProvider';
+import { useResidentHome } from '@/features/home/api';
+import { tr } from '@/i18n/tr';
+import { formatDate, toISODate } from '@/lib/date';
+import { formatMoney } from '@/lib/money';
+import { minTouch, radius, spacing, useTheme } from '@/theme';
+
+/** DB-02 (iskelet): sakinin borcu, IBAN ve son duyuru. */
+export default function ResidentHome() {
+  const { userId, profile } = useAuth();
+  const { building } = useBuilding();
+  const q = useResidentHome(building?.id, userId);
+  const toast = useToast();
+  const { colors } = useTheme();
+  const d = q.data;
+
+  const header = (
+    <Stack.Screen options={{ title: building?.ad ?? tr.tabs.home, headerRight: () => <BuildingSwitchButton /> }} />
+  );
+
+  if (q.isPending) {
+    return (
+      <Screen>
+        {header}
+        <Skeleton height={180} rounded={radius.lg} />
+        <View style={{ height: spacing.lg }} />
+        <Skeleton height={96} rounded={radius.lg} />
+      </Screen>
+    );
+  }
+  if (q.error) {
+    return (
+      <Screen>
+        {header}
+        <ErrorState error={q.error} onRetry={() => q.refetch()} />
+      </Screen>
+    );
+  }
+  if (!d) {
+    return (
+      <Screen>
+        {header}
+        <EmptyState icon={DoorClosed} title={tr.home.noUnitTitle} body={tr.home.noUnitBody} />
+      </Screen>
+    );
+  }
+
+  const borc = d.balance?.borc ?? 0;
+  const gecikmis = d.balance?.gecikmis ?? 0;
+  const next = d.openCharges[0];
+  const today = toISODate();
+  const late = gecikmis > 0;
+  const pendingTotal = d.pendingPayments.reduce((s, p) => s + p.tutar, 0);
+  const hour = new Date().getHours();
+
+  const copyIban = async () => {
+    if (!building?.iban) return;
+    await Clipboard.setStringAsync(building.iban);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+    toast(tr.home.ibanCopied);
+  };
+
+  return (
+    <Screen refreshing={q.isRefetching} onRefresh={() => q.refetch()}>
+      {header}
+      <AppText variant="subhead" color="textSecondary" style={styles.greeting}>
+        {`${tr.home.greeting(hour)}${profile?.ad ? `, ${profile.ad}` : ''} · ${tr.home.myUnit(d.occupancy.unit.ad)}`}
+      </AppText>
+
+      <HeroCard>
+        <AppText variant="overline" color="onHeroMuted">
+          {(borc > 0 ? tr.home.myDebt : tr.home.noDebtTitle).toLocaleUpperCase('tr-TR')}
+        </AppText>
+        {borc > 0 ? (
+          <>
+            <AppText variant="amount" color="onHero" tabular accessibilityLabel={formatMoney(borc).replace('₺', 'lira')}>
+              {formatMoney(borc)}
+            </AppText>
+            {next ? (
+              <AppText variant="subhead" color="onHeroMuted">
+                {late
+                  ? tr.home.overdueSince(formatDate(d.balance?.en_eski_son_odeme ?? next.son_odeme ?? today))
+                  : tr.home.dueOn(formatDate(next.son_odeme ?? today))}
+              </AppText>
+            ) : null}
+            <View style={styles.heroBadge}>
+              <Badge status={late ? 'gecikti' : 'bekliyor'} />
+            </View>
+          </>
+        ) : (
+          <AppText variant="title3" color="onHero">
+            {tr.home.noDebtBody}
+          </AppText>
+        )}
+      </HeroCard>
+
+      {pendingTotal > 0 ? (
+        <Card style={[styles.notice, { backgroundColor: colors.warningSoft }]}>
+          <AppText variant="subhead" color="warning">
+            {tr.home.waitingApproval(formatMoney(pendingTotal))}
+          </AppText>
+        </Card>
+      ) : null}
+
+      {d.openCharges.length > 0 ? (
+        <View style={styles.section}>
+          <AppText variant="footnote" color="textSecondary" weight="600" style={styles.sectionTitle}>
+            {tr.home.openItems.toLocaleUpperCase('tr-TR')}
+          </AppText>
+          <Card padded={false}>
+            {d.openCharges.slice(0, 4).map((c, i, arr) => (
+              <View
+                key={c.id}
+                style={[
+                  styles.item,
+                  i < arr.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+                ]}
+              >
+                <View style={styles.itemText}>
+                  <AppText variant="body">{chargeTitle(c)}</AppText>
+                  <AppText variant="footnote" color="textSecondary">
+                    {tr.home.dueOn(formatDate(c.son_odeme ?? today))}
+                  </AppText>
+                </View>
+                <AppText variant="subhead" weight="600" tabular color={(c.son_odeme ?? '') < today ? 'danger' : 'text'}>
+                  {formatMoney(c.kalan ?? 0)}
+                </AppText>
+              </View>
+            ))}
+          </Card>
+        </View>
+      ) : null}
+
+      {building?.iban ? (
+        <View style={styles.section}>
+          <AppText variant="footnote" color="textSecondary" weight="600" style={styles.sectionTitle}>
+            {tr.home.ibanTitle.toLocaleUpperCase('tr-TR')}
+          </AppText>
+          <Card>
+            {building.iban_alici ? (
+              <AppText variant="footnote" color="textSecondary">
+                {building.iban_alici}
+              </AppText>
+            ) : null}
+            <View style={styles.ibanRow}>
+              <AppText variant="callout" tabular selectable style={styles.iban}>
+                {formatIban(building.iban)}
+              </AppText>
+              <Pressable
+                onPress={copyIban}
+                accessibilityRole="button"
+                accessibilityLabel={tr.home.copyIban}
+                style={[styles.copy, { backgroundColor: colors.surfaceMuted }]}
+              >
+                <Icon icon={Copy} size={18} color="primary" />
+                <AppText variant="subhead" weight="600" color="primary">
+                  {tr.common.copy}
+                </AppText>
+              </Pressable>
+            </View>
+          </Card>
+        </View>
+      ) : null}
+
+      {d.lastAnnouncement ? (
+        <View style={styles.section}>
+          <AppText variant="footnote" color="textSecondary" weight="600" style={styles.sectionTitle}>
+            {tr.home.lastAnnouncement.toLocaleUpperCase('tr-TR')}
+          </AppText>
+          <Card onPress={() => router.push('/sakin/duyurular')}>
+            <View style={styles.annHead}>
+              <Icon icon={Megaphone} size={18} color="primary" />
+              <AppText variant="footnote" color="textTertiary">
+                {formatDate(d.lastAnnouncement.created_at)}
+              </AppText>
+              {d.lastAnnouncement.onemli ? <Badge status="gecikti" label={tr.announcements.important} /> : null}
+            </View>
+            <AppText variant="headline" numberOfLines={2}>
+              {d.lastAnnouncement.baslik}
+            </AppText>
+            <AppText variant="subhead" color="textSecondary" numberOfLines={3}>
+              {d.lastAnnouncement.metin}
+            </AppText>
+          </Card>
+        </View>
+      ) : null}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  greeting: { marginBottom: spacing.md, marginLeft: spacing.xs },
+  heroBadge: { flexDirection: 'row', marginTop: spacing.xs },
+  notice: { marginTop: spacing.lg },
+  section: { marginTop: spacing.xxl },
+  sectionTitle: { marginLeft: spacing.lg, marginBottom: spacing.sm, letterSpacing: 0.3 },
+  item: { flexDirection: 'row', alignItems: 'center', padding: spacing.lg, gap: spacing.md },
+  itemText: { flex: 1, gap: 2 },
+  ibanRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.xs },
+  iban: { flex: 1 },
+  copy: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingHorizontal: spacing.md,
+    minHeight: minTouch,
+    borderRadius: radius.sm + 2,
+  },
+  annHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs },
+});

@@ -57,3 +57,25 @@ export function confirm(
     { text: confirmLabel, style: destructive ? 'destructive' : 'default', onPress: onConfirm },
   ]);
 }
+
+/** Kısa metin sor (ör. ret nedeni). Android'de Alert.prompt olmadığından varsayılan metin kullanılır. */
+export function askText(title: string, message: string, confirmLabel: string, fallback: string, onSubmit: (t: string) => void) {
+  if (Platform.OS === 'ios') {
+    Alert.prompt(
+      title,
+      message,
+      [
+        { text: tr.common.cancel, style: 'cancel' },
+        { text: confirmLabel, style: 'destructive', onPress: (t?: string) => onSubmit((t ?? '').trim() || fallback) },
+      ],
+      'plain-text',
+    );
+    return;
+  }
+  if (Platform.OS === 'web') {
+    const t = window.prompt(`${title}\n${message}`, fallback);
+    if (t !== null) onSubmit(t.trim() || fallback);
+    return;
+  }
+  confirm(title, `${message}\n\n${fallback}`, confirmLabel, () => onSubmit(fallback));
+}

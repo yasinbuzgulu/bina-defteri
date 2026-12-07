@@ -1,6 +1,7 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { supabase } from '@/lib/supabase';
+import { currentPeriod, periodOf } from '@/lib/date';
+import { supabase, type Tables } from '@/lib/supabase';
 
 /** AD-01: dönemin aidatını tüm dairelere yazar (aynı dönem ikinci kez oluşturulamaz). */
 export function useCreateMonthlyCharges(buildingId: string) {
@@ -20,5 +21,87 @@ export function useCreateMonthlyCharges(buildingId: string) {
         qc.invalidateQueries({ queryKey: ['units', buildingId] }),
         qc.invalidateQueries({ queryKey: ['unit'] }),
       ]),
+  });
+}
+
+export type PendingPayment = Tables<'payments'> & { unit: { ad: string } | null };
+
+export type CashSummary = {
+  donem: string;
+  monthIncome: number;
+  monthExpense: number;
+  balance: number;
+  pending: PendingPayment[];
+  recentExpenses: Tables<'expenses'>[];
+};
+
+export function useCashSummary(buildingId: string | undefined) {
+  return useQuery({
+    queryKey: ['dashboard', buildingId, 'cash'],
+    enabled: !!buildingId,
+    queryFn: async (): Promise<CashSummary> => {
+      const donem = currentPeriod();
+      const [payments, expenses, pending] = await Promise.all([
+        supabase.from('payments').select('tutar, tarih').eq('building_id', buildingId!).eq('durum', 'onaylandi'),
+        supabase
+          .from('expenses')
+          .select('*')
+          .eq('building_id', buildingId!)
+          .is('iptal_at', null)
+          .order('tarih', { ascending: false }),
+        supabase
+          .from('payments')
+          .select('*, unit:units(ad)')
+          .eq('building_id', buildingId!)
+          .eq('durum', 'onay_bekliyor')
+          .order('created_at'),
+      ]);
+      for (const r of [payments, expenses, pending]) if (r.error) throw r.error;
+      const pays = payments.data ?? [];
+      const exps = expenses.data ?? [];
+      const income = pays.reduce((s, p) => s + p.tutar, 0);
+      const spent = exps.reduce((s, e) => s + e.tutar, 0);
+      return {
+        donem,
+        monthIncome: pays.filter((p) => periodOf(p.tarih) === donem).reduce((s, p) => s + p.tutar, 0),
+        monthExpense: exps.filter((e) => periodOf(e.tarih) === donem).reduce((s, e) => s + e.tutar, 0),
+        balance: income - spent,
+        pending: (pending.data ?? []) as PendingPayment[],
+        recentExpenses: exps.slice(0, 5),
+      };
+    },
+  });
+}
+
+function useInvalidateMoney(buildingId: string) {
+  const qc = useQueryClient();
+  return () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: ['dashboard', buildingId] }),
+      qc.invalidateQueries({ queryKey: ['units', buildingId] }),
+      qc.invalidateQueries({ queryKey: ['unit'] }),
+    ]);
+}
+
+/** AD-04 (yönetici tarafı): "Ödedim" bildirimini onayla. */
+export function useApprovePayment(buildingId: string) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (paymentId: string) => {
+      const { error } = await supabase.rpc('approve_payment', { p_payment: paymentId });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export function useRejectPayment(buildingId: string) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (v: { paymentId: string; neden: string }) => {
+      const { error } = await supabase.rpc('reject_payment', { p_payment: v.paymentId, p_neden: v.neden });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
   });
 }
