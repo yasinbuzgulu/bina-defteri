@@ -4,7 +4,7 @@ _Son güncelleme: 8 Aralık 2026, gece oturumu_
 
 ## ⚠️ Önce bu: kod henüz GitHub'da değil
 
-Oturumun GitHub token'ı geçersiz olduğu için repo oluşturulamadı ve push yapılamadı. **Tüm iş bu bulut oturumunun içinde, yerel git reposunda commit'li duruyor** (`main`, 14+ commit). Konteyner kapanırsa kaybolabilir.
+Oturumun GitHub token'ı geçersiz olduğu için repo oluşturulamadı ve push yapılamadı. **Tüm iş bu bulut oturumunun içinde, yerel git reposunda commit'li duruyor** (`main` dalı, 13+ commit). Konteyner kapanırsa kaybolabilir.
 
 1. https://claude.ai/connect-github → GitHub'ı yeniden bağlayın (Claude GitHub App kurulu olsun).
 2. GitHub'da boş, özel `bina-defteri` reposunu oluşturun.
