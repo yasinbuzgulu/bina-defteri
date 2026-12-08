@@ -15,6 +15,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ToastProvider } from '@/components';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { BuildingProvider } from '@/features/building/BuildingProvider';
+import { PushBootstrap } from '@/features/push/PushBootstrap';
 import { tr } from '@/i18n/tr';
 import { ThemeProvider, useTheme } from '@/theme';
 import { stackScreenOptions } from '@/theme/navigation';
@@ -44,6 +45,7 @@ export default function RootLayout() {
             <AuthProvider>
               <BuildingProvider>
                 <ToastProvider>
+                  <PushBootstrap />
                   <RootStack />
                 </ToastProvider>
               </BuildingProvider>

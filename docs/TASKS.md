@@ -48,7 +48,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 ## Faz 3 — Duyurular ve yayın hazırlığı
 
 - [x] DY-01 duyuru yayınlama (hedef, önemli/sabitle, fotoğraf) — `duyuru-yaz` modalı, özel foto bucket, yazar adı/hedef sunucuda; push sıradaki görevde
-- [ ] Push: expo-notifications, token kaydı, `send-push` Edge Function; izin isteği ilk duyuru ekranında gerekçesiyle
+- [x] Push: expo-notifications, token kaydı, `send-push` Edge Function; izin isteği ilk duyuru ekranında gerekçesiyle — push_tokens + send-push deploy edildi; token için `eas init` gerekiyor (BLOCKERS)
 - [ ] DY-02 duyuru akışı, okundu, rozet, okunma sayısı
 - [ ] DY-03 şikâyet et + kişiyi gizle, yöneticinin duyuru kaldırması
 - [ ] DY-04 duyuru yetkisi ver/al

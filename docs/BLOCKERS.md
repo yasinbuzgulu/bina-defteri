@@ -26,3 +26,10 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
 ## 2026-12-07 — Konteynerden Supabase API'sine ağ erişimi yok
 - `ymsvhjrecyfnoibihmef.supabase.co` bu bulut oturumunun ağ izin listesinde değil (403). Veritabanı işleri MCP ile yapıldı ve test edildi; ancak uygulamayı bu konteynerde canlı backend ile çalıştıramıyorum. Web önizleme ekran görüntüleri örnek (mock) veriyle alındı.
 - İsterseniz ortam ayarlarında bu host'a izin verin; sonraki oturumlar uçtan uca deneyebilir.
+
+## 2026-12-08 — Push bildirimleri için EAS projectId (Push görevi)
+- Push altyapısı hazır: `push_tokens` tablosu (yalnız sahibi görür), `register_push_token` RPC'si, `send-push` Edge Function (deploy edildi; yalnız duyurunun yazarı, duyuru başına bir kez tetikler; engelleyenlere gitmez).
+- Expo push token almak için `app.json` içinde `extra.eas.projectId` gerekiyor. Bu konteynerde Expo hesabı yok (EXPO_TOKEN yok), `eas init` çalıştıramadım.
+- **Yasin'den (2 dk):** bilgisayarınızda proje klasöründe `npx eas-cli@latest init` çalıştırın (projectId `app.json`'a yazılır), commit edin. O zamana kadar uygulama izin kartını gösterir ama token kaydetmez; hiçbir şey bozulmaz.
+- İsteğe bağlı: Expo hesabında "Enhanced push security" açarsanız bir Access Token üretip Supabase > Edge Functions > Secrets'a `EXPO_ACCESS_TOKEN` olarak ekleyin.
+- Not: Expo Go'da iOS push çalışır; Android'de SDK 53'ten beri yalnız development build ile.

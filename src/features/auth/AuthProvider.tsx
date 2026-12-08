@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
+import { unregisterPushToken } from '@/features/push/push';
 import { supabase, type Tables } from '@/lib/supabase';
 
 type AuthState = {
@@ -67,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profileComplete: !!profile && !!profile.ad.trim() && !!profile.kvkk_onay_at,
       refetchProfile: () => profileQuery.refetch(),
       signOut: async () => {
+        await unregisterPushToken().catch(() => undefined);
         await supabase.auth.signOut();
       },
     };

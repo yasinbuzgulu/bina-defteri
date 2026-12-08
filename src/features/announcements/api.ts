@@ -46,16 +46,24 @@ export function usePublishAnnouncement(buildingId: string, userId: string | null
           .upload(foto_url, body, { contentType: type });
         if (up.error) throw up.error;
       }
-      const { error } = await supabase.from('announcements').insert({
-        building_id: buildingId,
-        yazar: userId,
-        baslik: v.baslik,
-        metin: v.metin,
-        onemli: v.onemli,
-        hedef_unit_ids: v.hedefUnitIds,
-        foto_url,
-      });
+      const { data, error } = await supabase
+        .from('announcements')
+        .insert({
+          building_id: buildingId,
+          yazar: userId,
+          baslik: v.baslik,
+          metin: v.metin,
+          onemli: v.onemli,
+          hedef_unit_ids: v.hedefUnitIds,
+          foto_url,
+        })
+        .select('id')
+        .single();
       if (error) throw error;
+      // Push başarısız olsa da duyuru yayınlanmıştır; sessizce devam.
+      await supabase.functions
+        .invoke('send-push', { body: { announcement_id: data.id } })
+        .catch(() => undefined);
     },
     onSuccess: () =>
       Promise.all([

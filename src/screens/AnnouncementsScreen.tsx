@@ -17,6 +17,7 @@ import {
 import { useAnnouncementPhoto, useAnnouncements } from '@/features/announcements/api';
 import { useUnits } from '@/features/units/api';
 import { useBuilding } from '@/features/building/BuildingProvider';
+import { PushPrompt } from '@/features/push/PushPrompt';
 import { tr } from '@/i18n/tr';
 import { formatDate } from '@/lib/date';
 import { radius, spacing, useTheme } from '@/theme';
@@ -71,6 +72,7 @@ export function AnnouncementsScreen() {
   return (
     <Screen refreshing={q.isRefetching} onRefresh={() => q.refetch()}>
       {header}
+      <PushPrompt />
       <View style={styles.list}>
         {q.data.map((a) => (
           <Card key={a.id} style={styles.card}>

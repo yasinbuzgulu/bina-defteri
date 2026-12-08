@@ -53,6 +53,7 @@ export type Database = {
           kaldirildi_at: string | null;
           metin: string;
           onemli: boolean;
+          push_gonderildi_at: string | null;
           yazar: string | null;
           yazar_ad: string;
         };
@@ -67,6 +68,7 @@ export type Database = {
           kaldirildi_at?: string | null;
           metin?: string;
           onemli?: boolean;
+          push_gonderildi_at?: string | null;
           yazar?: string | null;
           yazar_ad?: string;
         };
@@ -80,6 +82,7 @@ export type Database = {
           kaldirildi_at?: string | null;
           metin?: string;
           onemli?: boolean;
+          push_gonderildi_at?: string | null;
           yazar?: string | null;
           yazar_ad?: string;
         };
@@ -812,6 +815,13 @@ export type Database = {
         };
         Relationships: [];
       };
+      push_tokens: {
+        Row: { platform: string; token: string; updated_at: string; user_id: string };
+        ComputedFields: never;
+        Insert: { platform?: string; token: string; updated_at?: string; user_id: string };
+        Update: { platform?: string; token?: string; updated_at?: string; user_id?: string };
+        Relationships: [];
+      };
       reports: {
         Row: {
           announcement_id: string;
@@ -1053,6 +1063,7 @@ export type Database = {
         };
         Returns: string;
       };
+      register_push_token: { Args: { p_platform: string; p_token: string }; Returns: undefined };
       reject_payment: {
         Args: { p_neden: string; p_payment: string };
         Returns: undefined;

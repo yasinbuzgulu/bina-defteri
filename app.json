@@ -46,7 +46,13 @@
           "cameraPermission": "Dekont ve fiş fotoğrafı çekebilmeniz için kameranıza erişilir."
         }
       ],
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      [
+        "expo-notifications",
+        {
+          "color": "#1F3A5F"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

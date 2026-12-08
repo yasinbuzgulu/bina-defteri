@@ -321,6 +321,12 @@ export const tr = {
     titleRequired: 'Bir başlık yazın.',
     targetUnits: (n: number) => `${n} daire görecek`,
     forUnits: (s: string) => `Daire ${s}`,
+    pushTitle: 'Duyurulardan anında haberdar olun',
+    pushBody: 'Su kesintisi, toplantı gibi duyurular yayınlandığında telefonunuza bildirim gelsin.',
+    pushEnable: 'Bildirimleri aç',
+    pushLater: 'Şimdi değil',
+    pushDenied: 'Bildirim izni kapalı. Ayarlar > Bina Defteri > Bildirimler’den açabilirsiniz.',
+    pushOpenSettings: 'Ayarları aç',
   },
   profile: {
     title: 'Profil',
