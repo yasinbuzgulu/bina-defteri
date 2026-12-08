@@ -11,6 +11,6 @@ afterEach(() => {
   // renderRouter sahte zamanlayıcı açar; bir sonraki teste sızmasın.
   jest.useRealTimers();
   cleanupScreens();
+  jest.restoreAllMocks();
   setBackend(null);
 });
-
