@@ -16,7 +16,7 @@ import { BuildingProvider } from '@/features/building/BuildingProvider';
 import { supabase } from '@/lib/supabase';
 import { ThemeProvider } from '@/theme';
 
-import { setBackend } from './backend';
+import { onTestCleanup, setBackend } from './backend';
 import {
   createFakeBackend,
   type Db,
@@ -54,13 +54,6 @@ async function seedSession(user: FakeUser | null) {
   );
 }
 
-const activeClients: QueryClient[] = [];
-
-/** Testten sonra önbellekleri ve bekleyen işleri temizler (setupAfterEnv çağırır). */
-export function cleanupScreens() {
-  for (const c of activeClients.splice(0)) c.clear();
-}
-
 export async function renderScreen(
   initialUrl: string,
   routes: Record<string, ComponentType>,
@@ -73,7 +66,7 @@ export async function renderScreen(
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false, gcTime: Infinity }, mutations: { retry: false } },
   });
-  activeClients.push(queryClient);
+  onTestCleanup(() => queryClient.clear());
 
   function RootLayout() {
     return (

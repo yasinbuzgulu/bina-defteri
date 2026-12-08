@@ -18,3 +18,18 @@ export function backendFetch(input: RequestInfo | URL, init?: RequestInit): Prom
   }
   return current.fetch(input, init);
 }
+
+/** Testten sonra temizlenecek işler (ör. QueryClient önbelleği). renderScreen kaydeder. */
+const cleanups: (() => void)[] = [];
+
+export function onTestCleanup(fn: () => void) {
+  cleanups.push(fn);
+}
+
+/**
+ * setupAfterEnv her testten sonra çağırır. Bu dosya bilerek hafif tutulur: buradan uygulama
+ * modülü import edilirse test dosyalarındaki jest.mock'lardan önce yüklenir ve taklitler devreye girmez.
+ */
+export function runTestCleanups() {
+  for (const fn of cleanups.splice(0)) fn();
+}

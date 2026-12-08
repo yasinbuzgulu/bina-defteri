@@ -52,10 +52,13 @@ it('seçilen ayları submit_payment ile iletir', async () => {
 - Metinleri `tr` sözlüğünden alın (`tr.iPaid.send`); metin değişince test kırılmaz.
 - Yerel modüller (haptik, paylaşım, tarayıcı, paylaşım eklentisi) `src/test/setup.ts`'de sahte; çağrıları `jest.mocked(...)` ile doğrulanabilir.
 
-### Test altyapısındaki iki tuzak (çözüldü, bozmayın)
+### Test altyapısındaki tuzaklar (çözüldü, bozmayın)
 
 - `renderRouter` kendi içinde `jest.useFakeTimers()` açıyor. `renderScreen` çizimden sonra gerçek zamana döner. Sahte sunucu Node'un `Response`'u yerine yalnız Promise kullanan sade bir yanıt döner; aksi hâlde çizim sırasında başlayan istekler asılı kalır.
 - react-query bildirimleri testte mikro görevle yapılır (`notifyManager.setScheduler`), zamanlayıcıyla değil.
+- `src/test/setup*.ts` ve `src/test/backend.ts` hiçbir uygulama modülünü (`@/...`, `render.tsx`) import etmez. Ederse modül, test dosyasındaki `jest.mock(...)`'tan önce yüklenir ve taklit sessizce devreye girmez.
+- Yerel diyaloglar (eylem menüsü, metin sorusu, uyarı) `captureDialogs()` ile yakalanır (`src/test/dialogs.ts`); `src/lib/actionSheet.ts` gerçekten çalışır.
+- `jest.mock` fabrikasında değişen dönüş değeri için `mock` önekli bir değişken kullanın (ör. `mockPicked`); `jest.fn()` taklitleri her testten sonra `restoreAllMocks` ile sıfırlanır.
 
 ## Veritabanı testleri
 
