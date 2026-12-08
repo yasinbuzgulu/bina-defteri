@@ -23,7 +23,7 @@ SPEC "Apple ve Google uyumluluk kontrol listesi"nin madde madde sonucu (8 Aralı
 
 | Madde | Durum | Hazırlanan |
 | --- | --- | --- |
-| Uygulama kaydı: ad, alt başlık, bundle ID | 🟡 | `com.binadefteri.app`; metinler `docs/store/app-store-tr.md` |
+| Uygulama kaydı: ad, alt başlık, bundle ID | 🟡 | `com.yasinbuzgulu.binadefteri`; metinler `docs/store/app-store-tr.md` |
 | Gizlilik etiketleri | 🟡 | `docs/store/privacy-labels.md` (tracking yok) |
 | Gizlilik ve destek URL'si | 🟡 | `npm run build:web` → `web/`; yayın yeri QUESTIONS #12 |
 | Yaş sınırı (4+, kullanıcı içeriği) | 🟡 | `docs/store/app-store-tr.md` |

@@ -46,7 +46,7 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
 ## 2026-12-08 — "Paylaş → Bina Defteri" (DK-03) yalnız EAS build'de denenebilir
 - Kod ve ayar hazır: `expo-share-intent` + `plugins/withShareExtensionDisplayName.js`. `expo prebuild` iOS'ta `ShareExtension` hedefini ("Bina Defteri" adıyla) ve Android'de görsel/PDF filtrelerini üretiyor; bunu kontrol ettim.
 - Expo Go ve web önizlemesinde çalışmaz, çünkü yerel kod gerekiyor.
-- **Sizden:** EAS build sırasında Apple hesabınızda App Group `group.com.binadefteri.app` ve `com.binadefteri.app.share-extension` kimliği oluşturulacak; EAS bunu genelde kendisi yapar, sorarsa onaylayın. Sonra iPhone'da: banka uygulaması → dekont → Paylaş → Bina Defteri. Açılan "Ödedim" ekranında dosya seçili gelir.
+- **Sizden:** EAS build sırasında Apple hesabınızda App Group `group.com.yasinbuzgulu.binadefteri` ve `com.yasinbuzgulu.binadefteri.share-extension` kimliği oluşturulacak; EAS bunu genelde kendisi yapar, sorarsa onaylayın. Sonra iPhone'da: banka uygulaması → dekont → Paylaş → Bina Defteri. Açılan "Ödedim" ekranında dosya seçili gelir.
 - Bilinen sınır: giriş yapılmamışsa paylaşılan dosya tutulmaz; giriş yapıp yeniden paylaşmanız istenir.
 
 ## 2026-12-08 — Aylık rapor e-postası için e-posta servisi anahtarı (RP-02) — KISMEN ÇÖZÜLDÜ (8 Ara: Resend anahtarı Vault'a kondu, `resend_api_key` + `rapor_eposta_from`; anahtar geçerli ve yalnız gönderim yetkili. Alan adı doğrulanana kadar Resend yalnız hesap sahibinin adresine gönderir)

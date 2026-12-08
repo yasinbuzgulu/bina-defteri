@@ -5,7 +5,7 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 
 ## 2026-12-08 — Faz 1 varsayımları
 
-1. **Bundle ID / şema:** `com.binadefteri.app`, URL şeması `binadefteri://`. · Store hesabınızdaki kimlikle değiştirmek isterseniz `app.json` tek yer.
+1. **Bundle ID / şema:** `com.yasinbuzgulu.binadefteri` (`com.binadefteri.app` Apple'da başka hesaba ayrılmış çıktı, 8 Aralık), URL şeması `binadefteri://`.
 2. **Davet bağlantısı alan adı:** Paylaşım metninde `https://binadefteri.app/davet/KOD` kullanıldı (statik site Faz 3). Alan adı farklıysa `src/features/invites/api.ts > inviteLink`. Şimdilik uygulama içinde çalışan bağlantı `binadefteri://davet/KOD`; ayrıca kod elle girilebiliyor.
 3. **Demo girişi:** Supabase OTP'si sabit kod kabul etmediği için demo e-postası (`demo@binadefteri.app`) kod ekranında `246810` girilince şifreyle (`signInWithPassword`) giriyor; e-posta gönderilmiyor. Diğer herkes gerçek e-posta kodu kullanır.
 4. **Kehribar yalnız birincil butonda:** Ana ekran kartındaki ilerleme çubuğu bu yüzden beyaz; kehribar yalnız "Devam et / Giriş kodu gönder / Kaydet" gibi tek birincil butonda.

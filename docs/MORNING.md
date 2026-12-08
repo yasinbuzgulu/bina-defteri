@@ -36,7 +36,7 @@ git clone https://github.com/yasinbuzgulu/bina-defteri
 | GR-02 | Profil > Hesabı sil: kişisel bilgiler silinir, defterde "Silinmiş kullanıcı" kalır; başka üyesi olan apartmanın yöneticisi önce devretmeli (QUESTIONS #10); test uzak projede geçti |
 | Hukuki | Gizlilik politikası, KVKK aydınlatma, kullanım şartları (uygulamada Profil > Hukuki, kayıtta bağlantılar) — taslak, hukukçuya okutun (QUESTIONS #11) |
 | Statik site | `npm run build:web` → `web/`: ana sayfa, gizlilik, KVKK, şartlar, destek (web'den hesap silme yolu), `/davet/KOD` sayfası (uygulamayı açar, yoksa App Store) |
-| Yayın | `app.json` (bundle `com.binadefteri.app`, TR izin metinleri, mikrofon kapalı, yalnız iPhone), `eas.json` (preview, production), `docs/store/` (TR/EN metinler, review notları, gizlilik etiketi, ekran görüntüsü senaryosu), `docs/COMPLIANCE.md` |
+| Yayın | `app.json` (bundle `com.yasinbuzgulu.binadefteri`, TR izin metinleri, mikrofon kapalı, yalnız iPhone), `eas.json` (preview, production), `docs/store/` (TR/EN metinler, review notları, gizlilik etiketi, ekran görüntüsü senaryosu), `docs/COMPLIANCE.md` |
 | Bonus | Yönetici ana ekranı (ay tahsilatı, gecikenler), daire defteri, Kasa'da "Ödedim" onay/ret, sakin ana ekranı (borç, IBAN kopyala), Geçmiş |
 
 Ekran görüntüleri (web önizleme, gerçek demo verisi): `docs/screenshots/combo1.png`, `combo2.png`, `combo3.png`, `yonetici-ana.png`, `combo4-kasa.png` (Kasa ve sakin kasa özeti), `combo5-duyuru.png` (duyuru akışı ve yazma), `combo7-hukuki.png` (hukuki metinler, hesap silme).
