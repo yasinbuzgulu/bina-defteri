@@ -60,3 +60,17 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - **Uygulanan:** Resend + Supabase Vault. E-posta paylaşım raporuyla aynı içerikte, kişi adı yok: kasa, gelir, gider, kategoriler, "x/y daire ödedi". PDF eklenmedi; sunucuda PDF üretmek ek servis gerektiriyor. Bunun yerine e-posta ve push "uygulamada Kasa > Aylık rapor'dan PDF'i paylaşın" diyor.
 - Varsayılan **açık**: her yönetici ayda bir bildirim alır, Ayarlar'dan kapatabilir.
 - **Sizden:** PDF ekli e-posta isterseniz söyleyin; bir PDF servisi gerekir. Varsayılanın kapalı olmasını tercih ederseniz de söyleyin.
+
+## 19. Yeni rapor türleri ve KVKK (RP-03..07)
+- İsteğiniz: daire daire, ay ay ödeyen yeşil / ödemeyen kırmızı tablo; farklı rapor çıktıları.
+- **Uygulanan:** Kasa > Raporlar'da beş tür var:
+  - Aylık rapor (paylaşım / yönetici).
+  - Aidat çizelgesi: yıllık daire × ay; ✓ ödendi, ½ kısmi, ✕ gecikti, ○ vadesi gelmedi; renk ve işaret birlikte, siyah-beyaz baskıda da okunur.
+  - Borçlu listesi.
+  - Daire ekstresi: yürüyen bakiyeyle, sakine bire bir verilir.
+  - Yıllık faaliyet raporu: genel kurul için.
+- Çizelge, borçlu listesi ve ekstre **kişisel veri** sayılır. Ekranda "Kişisel veri" etiketi, PDF'te kırmızı "Gizli" şeridi var. Daire numarası tek başına kişiyi belli ettiği için çizelgenin "adsız" paylaşım sürümünü yapmadım. Grupla paylaşılacak sürümler aylık paylaşım raporu ve yıllık rapor; ikisinde de yalnız toplamlar var.
+- Sakinin kendi ekstresini uygulamadan indirmesi henüz yok; şimdilik yalnız yönetici oluşturuyor.
+- **Sizden:**
+  - Çizelgenin binada asılması ya da grupta paylaşılması isteniyorsa hukukçunuza sorun.
+  - Sakin kendi ekstresini indirebilsin mi?

@@ -82,11 +82,11 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 ## Faz 7 — Raporlar 2 ve canlıya alma (Yasin'in 8 Aralık isteği: "daire daire ay ay tablo", farklı rapor çıktıları, TestFlight)
 
-- [~] RP-03 Rapor şablonu yenilendi (ortak düzen, tipografi, renk; web'de ekran değil rapor yazdırılır) + rapor türü seçimi
-- [ ] RP-04 Aidat çizelgesi (yıllık, daire × ay): ödendi yeşil ✓ / kısmi kehribar ◐ / gecikti kırmızı ✕ / vadesi gelmedi ○; ay ay tahsilat oranı. Kişisel veri: yalnız yönetim (QUESTIONS)
-- [ ] RP-05 Borçlu listesi: açık dönemler, en eski vade, gecikmiş/toplam borç (yalnız yönetim)
-- [ ] RP-06 Daire ekstresi: seçilen dairenin borç-ödeme hareketleri ve yürüyen bakiye (sakinle bire bir paylaşmak için)
-- [ ] RP-07 Yıllık faaliyet raporu (genel kurul): ay ay giren/çıkan/kasa, kategori toplamları, tahsilat oranı; kişisel veri yok
+- [x] RP-03 Rapor şablonu yenilendi (ortak düzen, tipografi, renk; web'de ekran değil rapor yazdırılır) + rapor türü seçimi — layout.ts ortak kabuk; webPrint.ts (expo-print web'de window.print ile ekranı basıyordu); Kasa > Raporlar'da 5 tür
+- [x] RP-04 Aidat çizelgesi (yıllık, daire × ay): ödendi yeşil ✓ / kısmi kehribar ◐ / gecikti kırmızı ✕ / vadesi gelmedi ○; ay ay tahsilat oranı. Kişisel veri: yalnız yönetim (QUESTIONS #19) — matrix.ts + 14 test, yatay A4, uygulamada küçük önizleme
+- [x] RP-05 Borçlu listesi: açık dönemler, en eski vade, gecikmiş/toplam borç (yalnız yönetim)
+- [x] RP-06 Daire ekstresi: seçilen dairenin borç-ödeme hareketleri ve yürüyen bakiye (sakinle bire bir paylaşmak için)
+- [x] RP-07 Yıllık faaliyet raporu (genel kurul): ay ay giren/çıkan/kasa, kategori toplamları, tahsilat oranı; kişisel veri yok
 - [ ] YY-01 TestFlight: EAS projesi, iOS derlemesi, TestFlight'a yükleme (Apple girişi Yasin'de; gönderim Yasin'in onayıyla)
 
 ## Faz 6 — Güvenlik denetimi (Yasin'in 8 Aralık isteği: yayından önce son adım, açık kalmasın)

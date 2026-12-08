@@ -106,10 +106,10 @@
     ],
     "coverageThreshold": {
       "global": {
-        "statements": 30,
-        "branches": 30,
-        "functions": 25,
-        "lines": 32
+        "statements": 34,
+        "branches": 33,
+        "functions": 29,
+        "lines": 36
       },
       "./src/lib/money.ts": {
         "statements": 100,
@@ -127,6 +127,21 @@
         "lines": 100
       },
       "./src/features/share/sharedFile.ts": {
+        "lines": 100
+      },
+      "./src/features/report/matrix.ts": {
+        "lines": 100
+      },
+      "./src/features/report/debtors.ts": {
+        "lines": 100
+      },
+      "./src/features/report/statement.ts": {
+        "lines": 100
+      },
+      "./src/features/report/annual.ts": {
+        "lines": 100
+      },
+      "./src/features/report/layout.ts": {
         "lines": 100
       }
     }
