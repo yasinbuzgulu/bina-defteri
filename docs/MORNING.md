@@ -70,6 +70,19 @@ Referans: Behance'teki "property management app" ve "fintech mobile app" aramala
 - **DK-03 Banka uygulamasından paylaş:** banka uygulaması → dekont → Paylaş → **Bina Defteri** → "Ödedim" dekont seçili açılır. Yerel kod gerektirdiği için yalnız EAS build'de denenebilir; prebuild çıktısını doğruladım (BLOCKERS).
 - Ekranlar: `docs/screenshots/dk-odedim.png`, `dk-gecmis.png`.
 
+## Faz 5: test güvencesi (isteğiniz üzerine)
+
+Amaç: yeni özellik ya da refactor eski bir özelliği bozarsa push'tan dakikalar sonra kırmızı yansın.
+
+- **Kurallar (TS-01):** `docs/TESTING.md` ve CLAUDE.md "Test kuralları". Önce test (TDD); test silinmez, atlanmaz, gevşetilmez; kapsam eşiği yalnız yükselir; her yeni ekran bir ekran testi, her RPC/RLS kuralı bir "görmemeli" SQL testi ile gelir.
+- **Veritabanı (TS-02):** `npm run test:db` yerel Supabase'te 17 migration'ı sıfırdan kurar ve 8 SQL test dosyasını (RLS, RPC, dekont, rapor) koşturur.
+- **CI (TS-03, TS-07):** GitHub Actions her push/PR'da üç iş koşturur: tip+lint+testler (kapsam eşiğiyle), veritabanı testleri, web duman testi.
+- **Ekran testleri (TS-04, TS-05):** fetch düzeyinde bellek içi sahte Supabase, gerçek sağlayıcılar ve expo-router ile. Ödedim, Ayarlar, Kasa onay kartı, Sakin Geçmiş dekont menüsü, Rapor, dekont paylaşımı, LedgerList. Toplam 107 test. Her yeni testin, kod bilerek bozulduğunda kırmızı yandığını kontrol ettim.
+- **Kapsam (TS-06):** tüm `src/` ölçülüyor: satır %32 tabanı. Para ve ay seçimi mantığı %100 şartlı. Yeni testler ekledikçe eşik yükseltilecek.
+- **Duman testi (TS-07):** `npm run test:e2e` web derlemesini Chromium'da açar ve yönetici, sakin, oturumsuz olarak 14 ekranı gezer. Konsol hatası ya da "Yüklenemedi" testi kırar.
+
+Tek komutlar: `npm run check` (her şey), `npm run test:db` (Docker gerekir), `npm run test:e2e`.
+
 ## Nasıl denenir
 
 Kod bilgisayarınıza geldikten sonra:
@@ -113,4 +126,4 @@ Uygulama içi maddelerin hepsi tamam (hesap silme, demo hesap, şikâyet/gizleme
 
 ## Sırada
 
-TASKS.md'deki Faz 0–4 görevleri bitti. Sonraki adayları ben önermiyorum, siz seçin: yöneticilik devri ekranı (QUESTIONS #10), Universal Links (site yayına girince), şikâyet e-posta bildirimi, v1.1 abonelik.
+TASKS.md'deki Faz 0–5 görevleri bitti. Kapsam oranı (%32) özellikle ana ekranlarda artırılabilir; isterseniz bir sonraki adım bu olsun. Sonraki adayları ben önermiyorum, siz seçin: yöneticilik devri ekranı (QUESTIONS #10), Universal Links (site yayına girince), şikâyet e-posta bildirimi, v1.1 abonelik.
