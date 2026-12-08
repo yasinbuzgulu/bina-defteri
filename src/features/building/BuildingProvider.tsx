@@ -23,6 +23,8 @@ type BuildingState = {
   building: Tables<'buildings'> | null;
   role: Enums<'member_role'> | null;
   isManager: boolean;
+  /** Duyuru yazabilir: yönetim ya da duyuru yetkisi verilmiş sakin (DY-04). */
+  canPost: boolean;
   setActive: (buildingId: string) => void;
   refetch: () => Promise<unknown>;
 };
@@ -72,6 +74,7 @@ export function BuildingProvider({ children }: { children: ReactNode }) {
       building: active?.building ?? null,
       role,
       isManager: role === 'yonetici' || role === 'yardimci',
+      canPost: role === 'yonetici' || role === 'yardimci' || !!active?.duyuru_yetkisi,
       setActive,
       refetch: () => query.refetch(),
     };
