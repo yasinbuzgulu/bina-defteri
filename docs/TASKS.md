@@ -52,7 +52,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] DY-02 duyuru akışı, okundu, rozet, okunma sayısı — ekran görülünce okundu, sekme rozeti, yönetimde "n/m kişi okudu"
 - [x] DY-03 şikâyet et + kişiyi gizle, yöneticinin duyuru kaldırması — "…" menüsü: bildir, kişiyi gizle (Profil > Gizlenen kişiler), kaldır; migration 010 RLS düzeltmesi
 - [x] DY-04 duyuru yetkisi ver/al — daire detayında sakin satırından ver/al (`set_post_permission` RPC + test)
-- [ ] AD-05 borç hatırlatma (pg_cron ya da zamanlanmış Edge Function, ayda en fazla 2)
+- [x] AD-05 borç hatırlatma (pg_cron ya da zamanlanmış Edge Function, ayda en fazla 2) — pg_cron 09:10 TR, son ödemeden 3 gün önce/5 gün sonra, kişi başı ayda ≤2, pg_net ile Expo push; ayar: Apartman ayarları
 - [ ] GR-02 hesap silme (yöneticilik devri kontrolü dahil)
 - [ ] Profil > Hukuki: gizlilik politikası, kullanım şartları, KVKK aydınlatma metni; kayıtta onay
 - [ ] Statik site (`web/`): gizlilik, destek, `/davet/KOD` sayfası (store'a yönlendirme)
