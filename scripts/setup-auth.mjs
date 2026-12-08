@@ -58,9 +58,10 @@ async function api(method, token, body) {
       res.status === 401
         ? 'Supabase anahtarı geçersiz. Yeni bir anahtar üretip tekrar deneyin.'
         : res.status === 403 || res.status === 404
-          ? 'Bu anahtarın Bina Defteri projesine erişimi yok. Projenin bulunduğu hesapla anahtar üretin.'
-          : text.slice(0, 300);
-    throw new Error(`Supabase ${res.status}: ${hint}`);
+          ? 'Anahtarın bu projede "Auth config: Read and write" izni yok ya da proje seçilmemiş.'
+          : '';
+    // Supabase'in kendi mesajı (anahtar ya da şifre içermez) sebebi gösterir.
+    throw new Error(`Supabase ${method} ${res.status}: ${hint}\nSunucu: ${text.slice(0, 400)}`);
   }
   return text ? JSON.parse(text) : null;
 }
