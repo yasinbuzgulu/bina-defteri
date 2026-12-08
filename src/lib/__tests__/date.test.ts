@@ -1,6 +1,7 @@
 import {
   addMonths,
   currentPeriod,
+  formatPeriodList,
   formatDate,
   formatDateLong,
   formatPeriod,
@@ -53,5 +54,13 @@ describe('tarih biçimleri', () => {
   });
   it('toISODate yerel güne göre', () => {
     expect(toISODate(new Date(2026, 0, 9))).toBe('2026-01-09');
+  });
+});
+
+describe('formatPeriodList', () => {
+  it('aynı yılı birleştirir, sıralar, yıl değişince ayırır', () => {
+    expect(formatPeriodList(['2026-12', '2026-11'])).toBe('Kas, Ara 2026');
+    expect(formatPeriodList(['2027-01', '2026-12'])).toBe('Ara 2026 · Oca 2027');
+    expect(formatPeriodList([])).toBe('');
   });
 });

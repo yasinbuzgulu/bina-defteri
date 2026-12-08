@@ -102,3 +102,13 @@ export function periodOf(isoDate: string): Period {
 export function monthName(m: number): string {
   return MONTHS[m - 1];
 }
+
+/** Ay listesini kısa yazar: ["2026-11","2026-12","2027-01"] → "Kas, Ara 2026 · Oca 2027". */
+export function formatPeriodList(periods: Period[]): string {
+  const byYear = new Map<number, string[]>();
+  for (const p of [...periods].sort()) {
+    const { y, m } = parsePeriod(p);
+    byYear.set(y, [...(byYear.get(y) ?? []), MONTHS_SHORT[m - 1]]);
+  }
+  return [...byYear.entries()].map(([y, ms]) => `${ms.join(', ')} ${y}`).join(' · ');
+}

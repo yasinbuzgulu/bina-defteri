@@ -65,7 +65,9 @@ export function ProfileScreen() {
           </View>
           <View style={[styles.contact, { borderTopColor: 'rgba(255,255,255,0.14)' }]}>
             {email ? <ContactLine icon={Mail} text={email} /> : null}
-            {profile?.telefon ? <ContactLine icon={Phone} text={formatPhone(profile.telefon)} /> : null}
+            {profile?.telefon ? (
+              <ContactLine icon={Phone} text={formatPhone(profile.telefon)} />
+            ) : null}
           </View>
           <Pressable
             accessibilityRole="button"

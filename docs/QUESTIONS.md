@@ -45,3 +45,13 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - Sorun: "kim ödemedi" listesinin ortak grupta paylaşılması borçluların teşhiri sayılabilir (KVKK); SPEC de "kim borçlu sakinlere gösterilmez" diyor.
 - **Uygulanan:** iki tür rapor. **Paylaşım için** (varsayılan): kasa, gelir-gider, kategori, gider listesi, "7/12 daire ödedi" — ad yok. **Yönetici için**: daire daire ad + borç, ekranda ve PDF'te "kişisel veri, grupta paylaşmayın" uyarısıyla.
 - **Sizden:** bu ayrım uygun mu? Hukukçunuza da sorun.
+
+## 16. Ödedim'de ay seçimi ve borç dağıtımı (DK-02)
+- İsteğiniz: sakin dekontu seçtiği ay ya da aylara yükleyebilsin.
+- SPEC: onaylanan ödeme borca **en eski kalemden başlayarak** dağıtılır (AD-03).
+- **Uygulanan:** sakin ayları seçer, tutar seçilen ayların kalanıyla otomatik dolar; aylar ödemeye etiket olarak kaydedilir (`ilgili_donemler`), geçmişte ve yöneticinin onay kartında "Aylar: Kas, Ara 2026" diye görünür. Dağıtım yine en eskiden yapılır; sakine ekranda bu söylenir. Böylece eski bir borç açık kalırken yeni ay "ödendi" görünmez.
+- **Sizden:** dağıtımın seçilen aylara yapılmasını isterseniz söyleyin. Bu, SPEC değişikliği olur: gecikme hesabı ve hatırlatmalar da etkilenir.
+
+## 17. Dekont sorumluluğu (DK-01)
+- **Uygulanan:** "Bina Defteri dekontları doğrulamaz" notu üç yerde var: Ödedim ekranı, dekont menüsü, yöneticinin onay listesi. Kullanım şartlarına da "Dekontlar" bölümü eklendi: belge doğrulanmaz, yalnız saklanır, görüntülenir, indirilir ve onaydan önce değiştirilir; sahte belgeden yükleyen sorumludur. Dekont değişince eski dosya silinmez, depoda kalır.
+- **Sizden:** metni hukukçunuza gösterin.

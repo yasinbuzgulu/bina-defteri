@@ -66,6 +66,6 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 - [x] RP-01 Anlık aylık rapor PDF'i: yönetici ay seçer → PDF (expo-print) → paylaşım menüsü (WhatsApp vb.). İki tür: "Paylaşım için" (yalnız toplamlar, varsayılan) ve "Yönetici için" (daire daire döküm, KVKK uyarısıyla) — QUESTIONS #15 — Kasa > "Aylık rapor (PDF)"; html.ts + 6 test; PDF iOS paylaşım menüsünde (WhatsApp, Mail, Dosyalar)
 - [ ] RP-02 Aylık otomatik rapor: ayarlardan aç/kapa; her ayın 1'inde önceki ayın raporu yöneticiye e-postayla (Edge Function + e-posta servisi; anahtar BLOCKERS) ve push ile "rapor hazır"
-- [~] DK-01 Dekont yönetimi: sakin kendi "Ödedim" kaydının dekontunu görüntüler/indirir/paylaşır; onaylanmadan önce değiştirebilir; PDF dekont desteği; "dekontlar doğrulanmaz" uyarısı (ekran + kullanım şartları)
-- [~] DK-02 "Ödedim"de ay seçimi: açık kalemlerden bir ya da birkaçını seç → tutar otomatik dolar (dağıtım SPEC gereği en eskiden; QUESTIONS #16)
+- [x] DK-01 Dekont yönetimi: sakin kendi "Ödedim" kaydının dekontunu görüntüler/indirir/paylaşır; onaylanmadan önce değiştirebilir; PDF dekont desteği; "dekontlar doğrulanmaz" uyarısı (ekran + kullanım şartları) — PDF/dosya seçimi, geçmişte görüntüle/indir-paylaş/değiştir, yönetici kartında menü, şartlarda "Dekontlar" bölümü; RPC testleri geçti
+- [x] DK-02 "Ödedim"de ay seçimi: açık kalemlerden bir ya da birkaçını seç → tutar otomatik dolar (dağıtım SPEC gereği en eskiden; QUESTIONS #16) — çoklu ay çipleri, tutar otomatik; aylar geçmişte ve onay kartında görünür
 - [ ] DK-03 iOS paylaşım menüsünde Bina Defteri (Share Extension, expo-share-intent): banka uygulamasından dekont → ay seçimi → "Ödedim". Yalnız EAS build'de test edilebilir; Android intent filter

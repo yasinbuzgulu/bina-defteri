@@ -100,7 +100,7 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
       {
         heading: 'Fotoğraflar',
         body: [
-          'Dekont, fiş ve duyuru fotoğrafları özel depolamada tutulur ve yalnız yetkili kişilere kısa süreli bağlantıyla gösterilir.',
+          'Dekont (fotoğraf ya da PDF), fiş ve duyuru fotoğrafları özel depolamada tutulur ve yalnız yetkili kişilere kısa süreli bağlantıyla gösterilir. Bir dekont değiştirildiğinde önceki dosya kayıt bütünlüğü için saklanır.',
         ],
       },
       {
@@ -142,6 +142,13 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
         heading: 'Yönetimin rolü',
         body: [
           'Apartman kayıtlarının doğruluğu apartman yönetiminin sorumluluğundadır. Bina Defteri, yönetim ile sakinler arasındaki uyuşmazlıklarda taraf değildir.',
+        ],
+      },
+      {
+        heading: 'Dekontlar',
+        body: [
+          'Bina Defteri, yüklenen dekont ve belgelerin gerçekliğini, tutarını veya ödemenin yapılıp yapılmadığını doğrulamaz. Uygulama yalnızca yüklenen belgeyi saklar; görüntülenmesini, indirilmesini, paylaşılmasını ve onaylanmadan önce değiştirilmesini sağlar.',
+          'Bir ödemenin hesaba geçtiğini kontrol etmek ve onaylamak apartman yönetiminin sorumluluğundadır. Gerçeğe aykırı belge yükleyen kişi bundan doğan hukuki sonuçlardan kendisi sorumludur.',
         ],
       },
       {

@@ -490,9 +490,29 @@ export const tr = {
     note: 'Not',
     send: 'Bildirimi gönder',
     sent: 'Bildiriminiz yöneticiye iletildi',
-    viewReceipt: 'Dekontu gör',
+    viewReceipt: 'Dekont',
+    monthsLabel: 'Hangi aylar için?',
+    monthsHelp:
+      'Seçtiğiniz ayların kalan tutarı otomatik yazılır. Onaylanınca ödeme yine en eski borcunuzdan başlayarak düşülür.',
+    monthsFor: (list: string) => `Aylar: ${list}`,
+  },
+  receipt: {
+    add: 'Dekont ekle',
+    change: 'Dekontu değiştir',
+    pickFile: 'Dosyalardan seç (PDF)',
+    tooLarge: 'Dosya 10 MB’tan büyük olamaz.',
+    view: 'Dekontu görüntüle',
+    share: 'Dekontu indir / paylaş',
+    replace: 'Dekontu değiştir',
+    replaced: 'Dekont güncellendi',
+    openFailed: 'Dekont açılamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+    disclaimerResident:
+      'Bina Defteri dekontları doğrulamaz; yalnızca yüklediğiniz belgeyi saklar. Yöneticiniz ödemeyi hesabında görünce onaylar.',
+    disclaimerManager:
+      'Dekontlar doğrulanmaz. Onaylamadan önce tutarın hesaba geçtiğini kontrol edin.',
   },
   errors: {
+    gecersiz_dekont: 'Dekont dosyası bu daireye ait değil. Lütfen yeniden yükleyin.',
     yetki_yok: 'Bu işlem için yetkiniz yok.',
     yonetici_devretmeli:
       'Apartmanınızda başka üyeler var. Hesabınızı silmeden önce yöneticiliği başka birine devredin (destek@binadefteri.app).',

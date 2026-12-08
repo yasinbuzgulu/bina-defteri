@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {
+  paymentMonths,
   Button,
   ErrorState,
   HeaderIconButton,
@@ -25,8 +26,9 @@ import {
   type PendingPayment,
 } from '@/features/cash/api';
 import { CashMonthCard, CategoryBars, MonthSwitcher } from '@/features/cash/CashMonthCard';
+import { openReceipt, shareReceipt } from '@/features/cash/receiptFile';
 import { tr } from '@/i18n/tr';
-import { askText } from '@/lib/actionSheet';
+import { askText, showActions } from '@/lib/actionSheet';
 import { currentPeriod, formatDate } from '@/lib/date';
 import { errorMessage } from '@/lib/errors';
 import { formatMoney } from '@/lib/money';
@@ -78,7 +80,11 @@ export default function Cash() {
         }}
       />
       {pending.data.pending.length ? (
-        <ListSection header={tr.cash.pendingTitle} headerStyle="title">
+        <ListSection
+          header={tr.cash.pendingTitle}
+          headerStyle="title"
+          footer={tr.receipt.disclaimerManager}
+        >
           {pending.data.pending.map((p) => (
             <PendingRow key={p.id} p={p} buildingId={building!.id} />
           ))}
@@ -137,6 +143,7 @@ function PendingRow({
   const reject = useRejectPayment(buildingId);
   const toast = useToast();
   const { colors } = useTheme();
+  const months = paymentMonths(p);
   return (
     <View
       style={[
@@ -152,7 +159,12 @@ function PendingRow({
         iconColor="warning"
         iconBg="warningSoft"
         title={[`${tr.common.unit} ${p.unit?.ad ?? ''}`, p.odeyen_ad].filter(Boolean).join(' · ')}
-        subtitle={`${tr.units.paymentMethod[p.yontem]} · ${formatDate(p.tarih)}${p.not_metni ? ` · ${p.not_metni}` : ''}`}
+        subtitle={[
+          `${tr.units.paymentMethod[p.yontem]} · ${formatDate(p.tarih)}${p.not_metni ? ` · ${p.not_metni}` : ''}`,
+          months ? tr.iPaid.monthsFor(months) : null,
+        ]
+          .filter(Boolean)
+          .join('\n')}
         value={formatMoney(p.tutar)}
         isLast
       />
@@ -163,9 +175,20 @@ function PendingRow({
             variant="tinted"
             size="small"
             style={styles.action}
-            onPress={async () => {
-              const url = await receiptUrl(p.dekont_url!);
-              if (url) WebBrowser.openBrowserAsync(url).catch(() => undefined);
+            onPress={() => {
+              const path = p.dekont_url!;
+              const guard = (fn: () => Promise<boolean>) => () =>
+                fn()
+                  .then((ok) => (ok ? undefined : toast(tr.receipt.openFailed)))
+                  .catch(() => toast(tr.receipt.openFailed));
+              showActions(
+                tr.iPaid.receipt,
+                [
+                  { label: tr.receipt.view, onPress: guard(() => openReceipt(path)) },
+                  { label: tr.receipt.share, onPress: guard(() => shareReceipt(path, p.tarih)) },
+                ],
+                tr.receipt.disclaimerManager,
+              );
             }}
           />
         ) : null}

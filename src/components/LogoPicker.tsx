@@ -9,7 +9,7 @@ import { radius, spacing, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
 
-export type PickedImage = { uri: string; mimeType?: string | null };
+export type PickedImage = { uri: string; mimeType?: string | null; name?: string | null };
 
 /** Kare logo/fotoğraf seçici. İzin, kullanıcı dokunduğunda sistem seçicisiyle istenir. */
 export function LogoPicker({

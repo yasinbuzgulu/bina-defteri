@@ -297,6 +297,7 @@ export function useSubmitPayment(buildingId: string) {
       yontem: 'nakit' | 'havale';
       dekont?: { uri: string; mimeType?: string | null } | null;
       not?: string;
+      donemler?: string[];
     }) => {
       const dekontPath = v.dekont
         ? await uploadReceipt(`${buildingId}/${v.unitId}`, v.dekont.uri, v.dekont.mimeType)
@@ -308,9 +309,34 @@ export function useSubmitPayment(buildingId: string) {
         p_yontem: v.yontem,
         p_dekont_url: dekontPath,
         p_not: v.not,
+        p_donemler: v.donemler?.length ? v.donemler : undefined,
       });
       if (error) throw error;
       return data;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** DK-01: onay bekleyen bildirimin dekontunu değiştirir (eski dosya kayıt için saklanır). */
+export function useUpdatePaymentReceipt(buildingId: string) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (v: {
+      paymentId: string;
+      unitId: string;
+      dekont: { uri: string; mimeType?: string | null };
+    }) => {
+      const path = await uploadReceipt(
+        `${buildingId}/${v.unitId}`,
+        v.dekont.uri,
+        v.dekont.mimeType,
+      );
+      const { error } = await supabase.rpc('update_payment_receipt', {
+        p_payment: v.paymentId,
+        p_dekont_url: path,
+      });
+      if (error) throw error;
     },
     onSuccess: invalidate,
   });
