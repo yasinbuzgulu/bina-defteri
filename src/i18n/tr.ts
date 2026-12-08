@@ -667,6 +667,7 @@ export const tr = {
     neden_gerekli: 'Ret nedenini yazın.',
     zaten_iptal: 'Bu ödeme zaten iptal edilmiş.',
     network: 'İnternet bağlantısı yok gibi görünüyor.',
+    notConfigured: 'Uygulama sunucuya bağlanacak şekilde derlenmemiş. Lütfen geliştiriciye bildirin.',
   },
 };
 

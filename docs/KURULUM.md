@@ -75,3 +75,10 @@ Expo, uygulamayı Apple'ın istediği biçimde derleyip (EAS Build, bulutta) iPh
 6. iPhone'da Ayarlar → Gizlilik ve Güvenlik → **Geliştirici Modu**'nu açmanız istenebilir.
 
 **c) Sonra** (isteğe bağlı): Bana bu adımları bulut oturumunda yaptırmak isterseniz expo.dev → Account settings → **Access tokens** → token oluşturun. Claude'da bulut ortamı menüsü → bina-defteri → Edit → Network secrets bölümüne host `api.expo.dev` ile ekleyin. Yeni oturumda güncelleme ve build'leri ben tetiklerim. İlk iOS build yine sizin bilgisayarınızdan yapılmalı, çünkü Apple girişi iki adımlı doğrulama istiyor.
+
+### EAS ortam değişkenleri (TestFlight / App Store derlemesi)
+`.env` repoda olmadığı için EAS sunucusuna gitmez. Supabase adresi ve publishable anahtar EAS'ta tanımlıdır (production ve preview):
+```bash
+npx eas-cli env:list --environment production
+```
+Değişirse: `npx eas-cli env:create --environment production --name EXPO_PUBLIC_SUPABASE_URL --value ... --visibility plaintext --force`. Eksikse uygulama "sunucuya bağlanacak şekilde derlenmemiş" der (ilk TestFlight derlemesinde bu yüzden "internet yok" görüldü).
