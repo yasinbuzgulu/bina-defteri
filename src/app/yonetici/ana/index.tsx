@@ -1,30 +1,38 @@
 import { router, Stack } from 'expo-router';
 import {
   AlertCircle,
+  ArrowDownLeft,
+  ArrowUpRight,
   Banknote,
   Building2,
   CalendarPlus,
+  ChevronRight,
   Clock,
   FilePlus2,
   Megaphone,
+  Receipt,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import {
   AppText,
   BuildingSwitchButton,
   Button,
   Card,
+  CountUpMoney,
   EmptyState,
   ErrorState,
   HeroCard,
-  HeroProgress,
   Icon,
+  QuickAction,
   Screen,
   Skeleton,
+  UnitStrip,
   useToast,
 } from '@/components';
+import { useAuth } from '@/features/auth/AuthProvider';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { useCreateMonthlyCharges } from '@/features/cash/api';
 import { useManagerDashboard } from '@/features/home/api';
@@ -40,7 +48,10 @@ export default function ManagerHome() {
   const q = useManagerDashboard(building?.id);
   const createDues = useCreateMonthlyCharges(building?.id ?? '');
   const toast = useToast();
+  const { profile } = useAuth();
+  const { colors, scheme } = useTheme();
   const d = q.data;
+  const greeting = `${tr.home.greeting(new Date().getHours())}${profile?.ad ? `, ${profile.ad}` : ''}`;
 
   const header = (
     <Stack.Screen
@@ -52,7 +63,13 @@ export default function ManagerHome() {
     return (
       <Screen>
         {header}
-        <Skeleton height={168} rounded={radius.lg} />
+        <Skeleton height={196} rounded={radius.xl} />
+        <View style={styles.tiles}>
+          <Skeleton height={80} rounded={radius.lg} width="22%" />
+          <Skeleton height={80} rounded={radius.lg} width="22%" />
+          <Skeleton height={80} rounded={radius.lg} width="22%" />
+          <Skeleton height={80} rounded={radius.lg} width="22%" />
+        </View>
         <View style={styles.tiles}>
           <Skeleton height={92} rounded={radius.lg} width="48%" />
           <Skeleton height={92} rounded={radius.lg} width="48%" />
@@ -85,11 +102,13 @@ export default function ManagerHome() {
   }
 
   const period = formatPeriod(d.donem);
-  const ratio = d.expected > 0 ? d.collected / d.expected : 0;
 
   return (
     <Screen refreshing={q.isRefetching} onRefresh={() => q.refetch()}>
       {header}
+      <AppText variant="subhead" color="textSecondary" style={styles.greeting}>
+        {greeting}
+      </AppText>
       <HeroCard>
         <AppText variant="overline" color="onHeroMuted">
           {tr.home.thisMonth(period).toLocaleUpperCase('tr-TR')}
@@ -97,16 +116,14 @@ export default function ManagerHome() {
         {d.hasDuesRun ? (
           <>
             <View style={styles.amountRow}>
-              <AppText variant="amount" color="onHero" tabular>
-                {formatMoney(d.collected, { decimals: false })}
-              </AppText>
-              <AppText variant="subhead" color="onHeroMuted">
-                {tr.home.collected}
+              <CountUpMoney value={d.collected} variant="amount" color="onHero" />
+              <AppText variant="subhead" color="onHeroMuted" tabular>
+                {`/ ${formatMoney(d.expected, { decimals: false })}`}
               </AppText>
             </View>
-            <HeroProgress value={ratio} />
+            <UnitStrip statuses={d.unitStatuses} />
             <View style={styles.heroFoot}>
-              <AppText variant="footnote" color="onHeroMuted" tabular>
+              <AppText variant="footnote" color="onHero" weight="600" tabular>
                 {`${d.paidUnits}/${d.unitCount} daire ödedi`}
               </AppText>
               <AppText variant="footnote" color="onHeroMuted" tabular>
@@ -118,7 +135,7 @@ export default function ManagerHome() {
           </>
         ) : (
           <>
-            <AppText variant="title3" color="onHero">
+            <AppText variant="title3" color="onHero" style={styles.noDues}>
               {tr.home.noDuesYet(period)}
             </AppText>
             <View style={styles.heroAction}>
@@ -139,71 +156,131 @@ export default function ManagerHome() {
         )}
       </HeroCard>
 
-      <View style={styles.tiles}>
-        <StatTile
-          icon={Clock}
-          label={tr.home.pending}
-          value={d.pendingPayments}
-          tone={d.pendingPayments > 0 ? 'warning' : 'neutral'}
-          onPress={() => router.push('/yonetici/kasa')}
+      <View style={styles.quickRow}>
+        <QuickAction
+          icon={Banknote}
+          label={tr.home.recordPayment}
+          onPress={() => router.push('/odeme-kaydet')}
         />
-        <StatTile
-          icon={AlertCircle}
-          label={tr.home.late}
-          value={d.lateUnits}
-          tone={d.lateUnits > 0 ? 'danger' : 'neutral'}
-          onPress={() =>
-            router.push({ pathname: '/yonetici/daireler', params: { filtre: 'borclu' } })
-          }
+        <QuickAction
+          icon={Receipt}
+          label={tr.home.addExpense}
+          onPress={() => router.push('/gider-ekle')}
+        />
+        <QuickAction
+          icon={Megaphone}
+          label={tr.home.writeAnnouncement}
+          onPress={() => router.push('/duyuru-yaz')}
+        />
+        <QuickAction
+          icon={FilePlus2}
+          label={tr.home.addExtra}
+          onPress={() => router.push('/ek-borc')}
         />
       </View>
 
-      <View style={styles.quickRow}>
-        <Button
-          title={tr.home.recordPayment}
-          icon={Banknote}
-          variant="tinted"
-          size="medium"
-          onPress={() => router.push('/odeme-kaydet')}
-          style={styles.quick}
-        />
-        <Button
-          title={tr.home.addExtra}
-          icon={FilePlus2}
-          variant="tinted"
-          size="medium"
-          onPress={() => router.push('/ek-borc')}
-          style={styles.quick}
-        />
+      <View style={styles.bento}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${tr.home.cash}: ${d.cashBalance != null ? formatMoney(d.cashBalance) : '—'}`}
+          onPress={() => router.push('/yonetici/kasa')}
+          style={({ pressed }) => [
+            styles.cashTile,
+            { backgroundColor: scheme === 'dark' ? colors.surfaceMuted : colors.text },
+            pressed && { opacity: 0.9 },
+          ]}
+        >
+          <View style={styles.cashIcon}>
+            <Icon icon={Wallet} size={18} rawColor="#FFFFFF" />
+          </View>
+          <View style={styles.flowRows}>
+            <FlowRow icon={ArrowDownLeft} label={tr.home.monthIn} value={d.monthIn} />
+            <FlowRow icon={ArrowUpRight} label={tr.home.monthOut} value={d.monthOut} />
+          </View>
+          <View style={styles.cashBottom}>
+            <AppText variant="footnote" rawColor="rgba(255,255,255,0.7)">
+              {tr.home.cash}
+            </AppText>
+            {d.cashBalance != null ? (
+              <CountUpMoney
+                value={d.cashBalance}
+                variant="title2"
+                rawColor="#FFFFFF"
+                adjustsFontSizeToFit
+                numberOfLines={1}
+              />
+            ) : (
+              <AppText variant="title2" rawColor="#FFFFFF">
+                —
+              </AppText>
+            )}
+            <View style={styles.cashLink}>
+              <AppText variant="caption" rawColor="rgba(255,255,255,0.7)">
+                {tr.home.openCash}
+              </AppText>
+              <Icon icon={ChevronRight} size={14} rawColor="rgba(255,255,255,0.7)" />
+            </View>
+          </View>
+        </Pressable>
+        <View style={styles.bentoCol}>
+          <StatTile
+            icon={Clock}
+            label={tr.home.pending}
+            value={d.pendingPayments}
+            tone={d.pendingPayments > 0 ? 'warning' : 'neutral'}
+            onPress={() => router.push('/yonetici/kasa')}
+          />
+          <StatTile
+            icon={AlertCircle}
+            label={tr.home.late}
+            value={d.lateUnits}
+            tone={d.lateUnits > 0 ? 'danger' : 'neutral'}
+            onPress={() =>
+              router.push({ pathname: '/yonetici/daireler', params: { filtre: 'borclu' } })
+            }
+          />
+        </View>
       </View>
 
       {d.lastAnnouncement ? (
         <View style={styles.section}>
-          <AppText
-            variant="footnote"
-            color="textSecondary"
-            weight="600"
-            style={styles.sectionTitle}
-          >
-            {tr.home.lastAnnouncement.toLocaleUpperCase('tr-TR')}
+          <AppText variant="headline" style={styles.sectionTitle}>
+            {tr.home.lastAnnouncement}
           </AppText>
-          <Card onPress={() => router.push('/yonetici/duyurular')}>
-            <View style={styles.annHead}>
-              <Icon icon={Megaphone} size={18} color="primary" />
-              <AppText variant="footnote" color="textTertiary">
-                {formatDate(d.lastAnnouncement.created_at)}
+          <Card onPress={() => router.push('/yonetici/duyurular')} style={styles.annCard}>
+            <View style={[styles.annBar, { backgroundColor: colors.primary }]} />
+            <View style={styles.annBody}>
+              <View style={styles.annHead}>
+                <Icon icon={Megaphone} size={16} color="primary" />
+                <AppText variant="footnote" color="textTertiary">
+                  {formatDate(d.lastAnnouncement.created_at)}
+                </AppText>
+              </View>
+              <AppText variant="headline" numberOfLines={2}>
+                {d.lastAnnouncement.baslik}
+              </AppText>
+              <AppText variant="subhead" color="textSecondary" numberOfLines={2}>
+                {d.lastAnnouncement.metin}
               </AppText>
             </View>
-            <AppText variant="headline" numberOfLines={2}>
-              {d.lastAnnouncement.baslik}
-            </AppText>
-            <AppText variant="subhead" color="textSecondary" numberOfLines={2}>
-              {d.lastAnnouncement.metin}
-            </AppText>
           </Card>
         </View>
       ) : null}
     </Screen>
+  );
+}
+
+function FlowRow({ icon, label, value }: { icon: LucideIcon; label: string; value: number }) {
+  return (
+    <View style={styles.flowRow}>
+      <Icon icon={icon} size={14} rawColor="rgba(255,255,255,0.7)" />
+      <AppText variant="caption" rawColor="rgba(255,255,255,0.7)" style={styles.flowLabel}>
+        {label}
+      </AppText>
+      <AppText variant="caption" rawColor="#FFFFFF" weight="600" tabular>
+        {formatMoney(value, { decimals: false })}
+      </AppText>
+    </View>
   );
 }
 
@@ -230,12 +307,14 @@ function StatTile({
         : colors.surfaceMuted;
   return (
     <Card style={styles.tile} onPress={onPress} accessibilityLabel={`${label}: ${value}`}>
-      <View style={[styles.tileIcon, { backgroundColor: bg }]}>
-        <Icon icon={icon} size={18} color={fg} />
+      <View style={styles.tileTop}>
+        <AppText variant="title1" tabular>
+          {value}
+        </AppText>
+        <View style={[styles.tileIcon, { backgroundColor: bg }]}>
+          <Icon icon={icon} size={16} color={fg} />
+        </View>
       </View>
-      <AppText variant="title1" tabular>
-        {value}
-      </AppText>
       <AppText variant="footnote" color="textSecondary" numberOfLines={2}>
         {label}
       </AppText>
@@ -244,33 +323,66 @@ function StatTile({
 }
 
 const styles = StyleSheet.create({
-  amountRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm, flexWrap: 'wrap' },
+  greeting: { marginBottom: spacing.md, marginLeft: spacing.xs },
+  amountRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: spacing.sm,
+    flexWrap: 'wrap',
+    marginTop: spacing.xs,
+  },
   heroFoot: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: spacing.sm,
     flexWrap: 'wrap',
+    marginTop: spacing.xs,
   },
-  heroAction: { marginTop: spacing.md },
+  noDues: { marginTop: spacing.xs, maxWidth: '75%' },
+  heroAction: { marginTop: spacing.md, alignSelf: 'flex-start' },
   tiles: {
     flexDirection: 'row',
     gap: spacing.md,
     marginTop: spacing.lg,
     justifyContent: 'space-between',
   },
-  tile: { flex: 1, gap: spacing.xs },
-  tileIcon: {
+  quickRow: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xl },
+  bento: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.xl },
+  cashTile: {
+    flex: 1.1,
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+    justifyContent: 'space-between',
+    minHeight: 172,
+  },
+  cashIcon: {
     width: 32,
     height: 32,
-    borderRadius: radius.sm,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.14)',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: spacing.xs,
   },
-  quickRow: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg },
-  quick: { flex: 1 },
+  cashBottom: { gap: 2 },
+  flowRows: { gap: 4, marginVertical: spacing.md },
+  flowRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  flowLabel: { flex: 1 },
+  cashLink: { flexDirection: 'row', alignItems: 'center', gap: 2, marginTop: spacing.xs },
+  bentoCol: { flex: 1, gap: spacing.md },
+  tile: { flex: 1, gap: spacing.xs, justifyContent: 'space-between', padding: spacing.md + 2 },
+  tileTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
+  tileIcon: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   section: { marginTop: spacing.xxl },
-  sectionTitle: { marginLeft: spacing.lg, marginBottom: spacing.sm, letterSpacing: 0.3 },
+  sectionTitle: { marginLeft: spacing.xs, marginBottom: spacing.sm },
+  annCard: { flexDirection: 'row', padding: 0, overflow: 'hidden' },
+  annBar: { width: 4 },
+  annBody: { flex: 1, padding: spacing.lg, gap: 2 },
   annHead: {
     flexDirection: 'row',
     alignItems: 'center',

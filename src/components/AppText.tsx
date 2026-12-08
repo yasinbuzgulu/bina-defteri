@@ -5,6 +5,8 @@ import { type ThemeColors, type TypeVariant, type as typeScale, useTheme } from 
 export type AppTextProps = TextProps & {
   variant?: TypeVariant;
   color?: keyof ThemeColors;
+  /** Tema dışı sabit renk (ör. koyu karo üstünde beyaz). */
+  rawColor?: string;
   tabular?: boolean;
   align?: TextStyle['textAlign'];
   weight?: TextStyle['fontWeight'];
@@ -13,6 +15,7 @@ export type AppTextProps = TextProps & {
 export function AppText({
   variant = 'body',
   color = 'text',
+  rawColor,
   tabular,
   align,
   weight,
@@ -26,7 +29,7 @@ export function AppText({
       {...rest}
       style={[
         typeScale[variant],
-        { color: colors[color] },
+        { color: rawColor ?? colors[color] },
         tabular && { fontVariant: ['tabular-nums'] },
         align && { textAlign: align },
         weight && { fontWeight: weight },

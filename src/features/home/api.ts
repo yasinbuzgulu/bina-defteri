@@ -13,6 +13,13 @@ export type ManagerDashboard = {
   lateUnits: number;
   pendingPayments: number;
   lastAnnouncement: Tables<'announcements'> | null;
+  /** Daire sırasına göre bu ayın aidat durumu (daire şeridi için). */
+  unitStatuses: ('paid' | 'partial' | 'open')[];
+  /** Kasa bakiyesi (kuruş); okunamazsa null. */
+  cashBalance: number | null;
+  /** Bu ay kasaya giren / çıkan (kuruş). */
+  monthIn: number;
+  monthOut: number;
 };
 
 export function useManagerDashboard(buildingId: string | undefined) {
@@ -21,7 +28,7 @@ export function useManagerDashboard(buildingId: string | undefined) {
     enabled: !!buildingId,
     queryFn: async (): Promise<ManagerDashboard> => {
       const donem = currentPeriod();
-      const [charges, run, balances, pending, ann, units] = await Promise.all([
+      const [charges, run, balances, pending, ann, units, cash] = await Promise.all([
         supabase
           .from('charge_balances')
           .select('unit_id, tutar, odenen, kalan')
@@ -55,21 +62,37 @@ export function useManagerDashboard(buildingId: string | undefined) {
           .maybeSingle(),
         supabase
           .from('units')
-          .select('id', { count: 'exact', head: true })
-          .eq('building_id', buildingId!),
+          .select('id')
+          .eq('building_id', buildingId!)
+          .order('sira')
+          .order('ad'),
+        supabase.rpc('cash_summary', { p_building: buildingId!, p_donem: donem }),
       ]);
       for (const r of [charges, balances, pending, ann, units]) if (r.error) throw r.error;
       const rows = charges.data ?? [];
+      const byUnit = new Map(rows.map((c) => [c.unit_id, c]));
+      const unitStatuses = (units.data ?? []).map((u) => {
+        const c = byUnit.get(u.id);
+        if (!c) return 'open' as const;
+        if ((c.kalan ?? 0) === 0) return 'paid' as const;
+        return (c.odenen ?? 0) > 0 ? ('partial' as const) : ('open' as const);
+      });
+      const cs = (cash.data ?? {}) as { bakiye?: unknown; gelir?: unknown; gider?: unknown };
+      const bakiye = cs.bakiye;
       return {
         donem,
         hasDuesRun: !!run.data || rows.length > 0,
         expected: rows.reduce((s, c) => s + (c.tutar ?? 0), 0),
         collected: rows.reduce((s, c) => s + (c.odenen ?? 0), 0),
-        unitCount: units.count ?? 0,
+        unitCount: units.data?.length ?? 0,
         paidUnits: rows.filter((c) => (c.kalan ?? 0) === 0).length,
         lateUnits: balances.data?.length ?? 0,
         pendingPayments: pending.count ?? 0,
         lastAnnouncement: ann.data ?? null,
+        unitStatuses,
+        cashBalance: typeof bakiye === 'number' ? bakiye : null,
+        monthIn: typeof cs.gelir === 'number' ? cs.gelir : 0,
+        monthOut: typeof cs.gider === 'number' ? cs.gider : 0,
       };
     },
   });

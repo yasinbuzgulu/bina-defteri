@@ -35,3 +35,5 @@ export * from './SwitchRow';
 export * from './BuildingAvatar';
 export * from './ChipGroup';
 export * from './ReceiptPicker';
+export * from './CountUpMoney';
+export * from './QuickAction';
