@@ -28,3 +28,9 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - `npm run build:web` → `web/` (index, gizlilik, kvkk, sartlar, destek, `davet/KOD`). Metinler uygulamadaki `src/legal/docs.ts` ile aynı kaynaktan.
 - **Varsayım:** alan adı `binadefteri.app`; Netlify ya da Cloudflare Pages'e `web/` klasörü olduğu gibi yüklenir (`_redirects` dosyası `/davet/*` yollarını davet sayfasına yönlendirir).
 - **Sizden:** alan adı ve barındırma seçimi; App Store'a çıkınca uygulama kimliği (şimdilik `id0000000000`, `scripts/build-web.mts` içindeki `APP_STORE_URL`). App Store Connect'te gizlilik ve destek URL'si olarak `https://binadefteri.app/gizlilik.html` ve `/destek.html` kullanılabilir.
+
+## 13. Mağaza metinleri ve gizlilik etiketi (`docs/store/`)
+- Alt başlık SPEC'teki gibi "Aidat ve Apartman Yönetimi"; İngilizce alt başlık "Building Dues & Expenses" önerildi.
+- **Varsayım:** kategori Verimlilik + Finans; yaş 4+.
+- Gizlilik etiketinde ödeme kayıtları SPEC'e göre "Other User Content". Apartman IBAN'ını Financial Info olarak da işaretlemek daha temkinli olur; karar sizin.
+- Destek sayfasına Google'ın istediği web üzerinden hesap silme yolu eklendi (`destek.html#hesap-silme`, e-postayla 30 gün içinde).

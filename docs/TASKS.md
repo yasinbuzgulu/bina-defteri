@@ -58,6 +58,6 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] Statik site (`web/`): gizlilik, destek, `/davet/KOD` sayfası (store'a yönlendirme) — `npm run build:web`; yayın yeri ve App Store ID QUESTIONS #12
 - [x] `app.json`/`app.config.ts`: bundle ID, izin açıklama metinleri (Türkçe), `ITSAppUsesNonExemptEncryption=false`, yalnız iPhone, ikon ve splash — com.binadefteri.app, kamera/fotoğraf metinleri TR, mikrofon kapalı, iPad yok, splash lacivert
 - [x] `eas.json` (preview, production); EXPO_TOKEN varsa preview build dene, yoksa BLOCKERS'a yaz — EXPO_TOKEN yok; kurulum adımları BLOCKERS
-- [ ] `docs/store/`: App Store metinleri (TR + EN), anahtar kelimeler, review notları (demo hesap), gizlilik etiketi cevapları, ekran görüntüsü senaryosu
+- [x] `docs/store/`: App Store metinleri (TR + EN), anahtar kelimeler, review notları (demo hesap), gizlilik etiketi cevapları, ekran görüntüsü senaryosu — app-store-tr/en, review-notes, privacy-labels, screenshots; QUESTIONS #13
 - [ ] SPEC'teki "Apple ve Google uyumluluk kontrol listesi"ni tek tek kontrol et, sonucu `docs/COMPLIANCE.md`'ye yaz
 - [ ] Son MORNING.md

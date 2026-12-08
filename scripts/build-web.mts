@@ -75,7 +75,7 @@ writeFileSync(
 <h2>Sık sorulanlar</h2>
 <p><b>Giriş kodu gelmedi.</b> Gereksiz/spam klasörüne bakın; 60 saniye sonra “Kodu tekrar gönder”e dokunun.</p>
 <p><b>Davet kodum çalışmıyor.</b> Kodlar 8 karakterdir ve bir kez kullanılır. Yöneticinizden yeni kod isteyin.</p>
-<p><b>Hesabımı nasıl silerim?</b> Uygulamada Profil &gt; Hesabı sil.</p>
+<p id="hesap-silme"><b>Hesabımı nasıl silerim?</b> Uygulamada Profil &gt; Hesabı sil. Uygulamaya erişemiyorsanız kayıtlı e-posta adresinizden destek adresimize “Hesabımı silin” diye yazın; hesabınız en geç 30 gün içinde silinir. Apartmanın ödeme kayıtlarında adınız “Silinmiş kullanıcı” olarak kalır.</p>
 <p><b>Uygulama ödeme alıyor mu?</b> Hayır. Ödemeyi apartmanın IBAN’ına yaparsınız; uygulamada “Ödedim” diyerek yöneticinize bildirirsiniz.</p>`,
   ),
 );

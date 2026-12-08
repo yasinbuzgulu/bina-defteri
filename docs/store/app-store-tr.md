@@ -1,0 +1,55 @@
+# App Store metinleri — Türkçe (birincil dil)
+
+| Alan | Metin | Sınır |
+| --- | --- | --- |
+| Ad | Bina Defteri | 30 |
+| Alt başlık | Aidat ve Apartman Yönetimi | 30 |
+| Kategori | Birincil: Verimlilik (Productivity) · İkincil: Finans (Finance) | |
+| Yaş sınırı | 4+ (kullanıcı içeriği var: şikâyet/gizleme/kaldırma mevcut) | |
+| Fiyat | Ücretsiz, uygulama içi satın alma yok | |
+| Gizlilik URL'si | https://binadefteri.app/gizlilik.html | |
+| Destek URL'si | https://binadefteri.app/destek.html | |
+
+## Tanıtım metni (170)
+
+Aidatı kim ödedi, kasada ne var, son duyuru ne? WhatsApp grubu ve Excel yerine apartmanınızın tek, düzenli defteri.
+
+## Anahtar kelimeler (100, virgülle, boşluksuz)
+
+aidat,apartman,site,yönetim,yönetici,kiracı,ödeme,gider,kasa,duyuru,komşu,daire,borç,bina,konut
+
+## Açıklama
+
+Bina Defteri, apartmanını gönüllü olarak yöneten komşular için yapıldı. Aidat takibini, ödeme geçmişini, giderleri ve duyuruları tek bir yerde toplar; sakinler de kendi borçlarını ve apartmanın kasasını şeffaf biçimde görür.
+
+YÖNETİCİ İÇİN
+• Apartmanınızı iki dakikada kurun: ad, aidat tutarı, son ödeme günü ve daireler.
+• Her daireye özel davet kodu gönderin; WhatsApp, SMS ya da e-postayla paylaşın.
+• Aylık aidatı tek dokunuşla tüm dairelere yazın; yakıt, tadilat gibi ek borçları ekleyin.
+• Ödemeyi kaydedin: en eski borçtan başlayarak kapanır, kısmi ödeme ve fazla ödeme otomatik hesaplanır.
+• Sakinlerin "Ödedim" bildirimlerini dekontuyla görün, onaylayın ya da nedenini yazarak reddedin.
+• Giderleri fiş fotoğrafıyla kaydedin; aylık gelir-gider özeti ve kasa bakiyesi hazır.
+• Duyuru yayınlayın; kimlerin okuduğunu görün.
+• İsterseniz borç hatırlatmalarını açın: son ödeme gününden önce ve sonra, ayda en fazla iki kez.
+
+SAKİN İÇİN
+• Güncel borcunuz ve son ödeme tarihiniz tek bakışta.
+• Ödeme yaptığınızda dekontu gönderin, onay durumunu uygulamadan izleyin.
+• Ay ay borç ve ödeme geçmişiniz her zaman elinizde.
+• Apartmanın gelir-gider özetini görün (yönetici açtıysa).
+• Duyuruları kaçırmayın.
+
+KİRACI DEĞİŞİNCE DEFTER BOZULMAZ
+Taşınan sakinin kaydı kapanır ama geçmiş ödemeleri dairenin defterinde kalır. Yeni gelen kiracı eski borçları görmez.
+
+GÜVENLİ VE SADE
+• Şifre yok: e-postanıza gelen tek kullanımlık kodla girersiniz.
+• Her apartmanın verisi yalnız o apartmanın üyelerine görünür.
+• Reklam yok, takip yok.
+• Hesabınızı uygulama içinden istediğiniz an silebilirsiniz.
+
+Bina Defteri ödeme almaz; aidat ödemeleri bugün olduğu gibi nakit ya da havale/EFT ile yapılır, uygulama yalnız kaydını tutar.
+
+## Bu sürümdeki yenilikler (1.0)
+
+Bina Defteri'nin ilk sürümü: aidat, ödeme, gider, kasa ve duyurular tek yerde.
