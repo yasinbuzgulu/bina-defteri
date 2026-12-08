@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 
+import { SITE_URL } from '@/lib/site';
 import { supabase, type Enums } from '@/lib/supabase';
 
 export const INVITE_CODE_RE = /^[A-HJ-NP-Z2-9]{8}$/;
@@ -11,7 +12,7 @@ export function normalizeInviteCode(input: string): string {
 }
 
 export function inviteLink(code: string): string {
-  return `https://binadefteri.app/davet/${code}`;
+  return `${SITE_URL}/davet/?kod=${code}`;
 }
 
 const previewSchema = z.object({

@@ -23,4 +23,4 @@ Notlar:
 - Veri silme: Profil > Hesabı sil (uygulama içi) ve destek e-postası.
 
 ## Google Play — Data safety (hesap alınınca)
-Aynı tablo; ek olarak "Data is encrypted in transit: Yes", "Users can request deletion: Yes", hesap silme web URL'si: https://binadefteri.app/destek.html#hesap-silme.
+Aynı tablo; ek olarak "Data is encrypted in transit: Yes", "Users can request deletion: Yes", hesap silme web URL'si: https://yasinbuzgulu.github.io/bina-defteri/destek.html#hesap-silme.

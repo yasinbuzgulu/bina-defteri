@@ -21,7 +21,7 @@ import { tr } from '@/i18n/tr';
 import { errorMessage } from '@/lib/errors';
 import { radius, spacing } from '@/theme';
 
-/** DV-02: davet bağlantısı (binadefteri://davet/KOD ya da https://binadefteri.app/davet/KOD). */
+/** DV-02: davet bağlantısı (binadefteri://davet/KOD ya da yayındaki davet sayfası, bkz. src/lib/site.ts). */
 export default function InviteLanding() {
   const params = useLocalSearchParams<{ kod: string }>();
   const kod = normalizeInviteCode(params.kod ?? '');

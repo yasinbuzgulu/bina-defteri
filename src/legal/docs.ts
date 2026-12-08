@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL } from '@/lib/site';
 /**
  * Hukuki metinler (taslak). Yayından önce bir hukukçuya okutulmalı ve veri sorumlusu
  * bilgileri tamamlanmalı (docs/QUESTIONS.md #11). Statik site (`web/`) aynı metni kullanır.
@@ -10,7 +11,7 @@ export type LegalDoc = {
   sections: { heading: string; body: string[] }[];
 };
 
-const CONTACT = 'destek@binadefteri.app';
+const CONTACT = SUPPORT_EMAIL;
 const UPDATED = '8 Aralık 2026';
 
 export const legalDocs: Record<LegalDocKey, LegalDoc> = {

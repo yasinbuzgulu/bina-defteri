@@ -529,7 +529,7 @@ export const tr = {
     gecersiz_dekont: 'Dekont dosyası bu daireye ait değil. Lütfen yeniden yükleyin.',
     yetki_yok: 'Bu işlem için yetkiniz yok.',
     yonetici_devretmeli:
-      'Apartmanınızda başka üyeler var. Hesabınızı silmeden önce yöneticiliği başka birine devredin (destek@binadefteri.app).',
+      'Apartmanınızda başka üyeler var. Hesabınızı silmeden önce yöneticiliği başka birine devredin (binadefteri.app@gmail.com).',
     demo_hesap: 'Demo hesap silinemez.',
     uye_bulunamadi: 'Bu kişi apartmanın aktif bir sakini değil.',
     gecersiz_hedef: 'Seçilen daireler bu apartmana ait değil.',

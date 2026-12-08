@@ -7,8 +7,8 @@
 | Kategori | Birincil: Verimlilik (Productivity) · İkincil: Finans (Finance) | |
 | Yaş sınırı | 4+ (kullanıcı içeriği var: şikâyet/gizleme/kaldırma mevcut) | |
 | Fiyat | Ücretsiz, uygulama içi satın alma yok | |
-| Gizlilik URL'si | https://binadefteri.app/gizlilik.html | |
-| Destek URL'si | https://binadefteri.app/destek.html | |
+| Gizlilik URL'si | https://yasinbuzgulu.github.io/bina-defteri/gizlilik.html | |
+| Destek URL'si | https://yasinbuzgulu.github.io/bina-defteri/destek.html | |
 
 ## Tanıtım metni (170)
 
