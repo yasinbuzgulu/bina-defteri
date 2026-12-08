@@ -1,7 +1,7 @@
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
-import { Copy, DoorClosed, Megaphone, Wallet } from 'lucide-react-native';
+import { CheckCircle2, Copy, DoorClosed, History, Megaphone, Wallet } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import {
@@ -10,12 +10,12 @@ import {
   BuildingSwitchButton,
   Button,
   Card,
+  CountUpMoney,
   EmptyState,
   ErrorState,
   HeroCard,
   Icon,
-  ListRow,
-  ListSection,
+  QuickAction,
   Screen,
   Skeleton,
   chargeTitle,
@@ -49,7 +49,7 @@ export default function ResidentHome() {
     return (
       <Screen>
         {header}
-        <Skeleton height={180} rounded={radius.lg} />
+        <Skeleton height={180} rounded={radius.xl} />
         <View style={{ height: spacing.lg }} />
         <Skeleton height={96} rounded={radius.lg} />
       </Screen>
@@ -95,19 +95,20 @@ export default function ResidentHome() {
       </AppText>
 
       <HeroCard>
-        <AppText variant="overline" color="onHeroMuted">
-          {(borc > 0 ? tr.home.myDebt : tr.home.noDebtTitle).toLocaleUpperCase('tr-TR')}
-        </AppText>
+        {borc > 0 ? (
+          <AppText variant="overline" color="onHeroMuted">
+            {tr.home.myDebt.toLocaleUpperCase('tr-TR')}
+          </AppText>
+        ) : null}
         {borc > 0 ? (
           <>
-            <AppText
+            <CountUpMoney
+              value={borc}
+              decimals
               variant="amount"
               color="onHero"
-              tabular
               accessibilityLabel={formatMoney(borc).replace('₺', 'lira')}
-            >
-              {formatMoney(borc)}
-            </AppText>
+            />
             {next ? (
               <AppText variant="subhead" color="onHeroMuted">
                 {late
@@ -129,9 +130,17 @@ export default function ResidentHome() {
             </View>
           </>
         ) : (
-          <AppText variant="title3" color="onHero">
-            {tr.home.noDebtBody}
-          </AppText>
+          <>
+            <View style={styles.okIcon}>
+              <Icon icon={CheckCircle2} size={26} rawColor="#FFFFFF" />
+            </View>
+            <AppText variant="title1" color="onHero" style={styles.okTitle}>
+              {tr.home.noDebtTitle}
+            </AppText>
+            <AppText variant="subhead" color="onHeroMuted">
+              {tr.home.noDebtBody}
+            </AppText>
+          </>
         )}
       </HeroCard>
 
@@ -143,15 +152,30 @@ export default function ResidentHome() {
         </Card>
       ) : null}
 
+      <View style={styles.quickRow}>
+        <QuickAction
+          icon={History}
+          label={tr.tabs.history}
+          onPress={() => router.push('/sakin/gecmis')}
+        />
+        {building?.sakin_kasa_gorur ? (
+          <QuickAction
+            icon={Wallet}
+            label={tr.home.cashShort}
+            onPress={() => router.push('/sakin/ana/kasa')}
+          />
+        ) : null}
+        <QuickAction
+          icon={Megaphone}
+          label={tr.tabs.announcements}
+          onPress={() => router.push('/sakin/duyurular')}
+        />
+      </View>
+
       {d.openCharges.length > 0 ? (
         <View style={styles.section}>
-          <AppText
-            variant="footnote"
-            color="textSecondary"
-            weight="600"
-            style={styles.sectionTitle}
-          >
-            {tr.home.openItems.toLocaleUpperCase('tr-TR')}
+          <AppText variant="headline" style={styles.sectionTitle}>
+            {tr.home.openItems}
           </AppText>
           <Card padded={false}>
             {d.openCharges.slice(0, 4).map((c, i, arr) => (
@@ -187,13 +211,8 @@ export default function ResidentHome() {
 
       {building?.iban ? (
         <View style={styles.section}>
-          <AppText
-            variant="footnote"
-            color="textSecondary"
-            weight="600"
-            style={styles.sectionTitle}
-          >
-            {tr.home.ibanTitle.toLocaleUpperCase('tr-TR')}
+          <AppText variant="headline" style={styles.sectionTitle}>
+            {tr.home.ibanTitle}
           </AppText>
           <Card>
             {building.iban_alici ? (
@@ -223,44 +242,29 @@ export default function ResidentHome() {
 
       {d.lastAnnouncement ? (
         <View style={styles.section}>
-          <AppText
-            variant="footnote"
-            color="textSecondary"
-            weight="600"
-            style={styles.sectionTitle}
-          >
-            {tr.home.lastAnnouncement.toLocaleUpperCase('tr-TR')}
+          <AppText variant="headline" style={styles.sectionTitle}>
+            {tr.home.lastAnnouncement}
           </AppText>
-          <Card onPress={() => router.push('/sakin/duyurular')}>
-            <View style={styles.annHead}>
-              <Icon icon={Megaphone} size={18} color="primary" />
-              <AppText variant="footnote" color="textTertiary">
-                {formatDate(d.lastAnnouncement.created_at)}
+          <Card onPress={() => router.push('/sakin/duyurular')} style={styles.annCard}>
+            <View style={[styles.annBar, { backgroundColor: colors.primary }]} />
+            <View style={styles.annBody}>
+              <View style={styles.annHead}>
+                <Icon icon={Megaphone} size={18} color="primary" />
+                <AppText variant="footnote" color="textTertiary">
+                  {formatDate(d.lastAnnouncement.created_at)}
+                </AppText>
+                {d.lastAnnouncement.onemli ? (
+                  <Badge status="gecikti" label={tr.announcements.important} />
+                ) : null}
+              </View>
+              <AppText variant="headline" numberOfLines={2}>
+                {d.lastAnnouncement.baslik}
               </AppText>
-              {d.lastAnnouncement.onemli ? (
-                <Badge status="gecikti" label={tr.announcements.important} />
-              ) : null}
+              <AppText variant="subhead" color="textSecondary" numberOfLines={3}>
+                {d.lastAnnouncement.metin}
+              </AppText>
             </View>
-            <AppText variant="headline" numberOfLines={2}>
-              {d.lastAnnouncement.baslik}
-            </AppText>
-            <AppText variant="subhead" color="textSecondary" numberOfLines={3}>
-              {d.lastAnnouncement.metin}
-            </AppText>
           </Card>
-        </View>
-      ) : null}
-
-      {building?.sakin_kasa_gorur ? (
-        <View style={styles.section}>
-          <ListSection>
-            <ListRow
-              icon={Wallet}
-              title={tr.cash.seeSummary}
-              subtitle={tr.cash.seeSummaryBody}
-              onPress={() => router.push('/sakin/ana/kasa')}
-            />
-          </ListSection>
         </View>
       ) : null}
     </Screen>
@@ -273,7 +277,20 @@ const styles = StyleSheet.create({
   heroAction: { marginTop: spacing.md },
   notice: { marginTop: spacing.lg },
   section: { marginTop: spacing.xxl },
-  sectionTitle: { marginLeft: spacing.lg, marginBottom: spacing.sm, letterSpacing: 0.3 },
+  sectionTitle: { marginLeft: spacing.xs, marginBottom: spacing.sm },
+  quickRow: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xl },
+  okIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  okTitle: { marginTop: spacing.sm },
+  annCard: { flexDirection: 'row', padding: 0, overflow: 'hidden' },
+  annBar: { width: 4 },
+  annBody: { flex: 1, padding: spacing.lg, gap: 2 },
   item: { flexDirection: 'row', alignItems: 'center', padding: spacing.lg, gap: spacing.md },
   itemText: { flex: 1, gap: 2 },
   ibanRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.xs },

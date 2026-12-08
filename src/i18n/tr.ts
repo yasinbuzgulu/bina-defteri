@@ -235,6 +235,7 @@ export const tr = {
     late: 'Gecikmiş daire',
     cash: 'Kasa bakiyesi',
     openCash: 'Kasaya git',
+    cashShort: 'Kasa özeti',
     monthIn: 'Bu ay giren',
     monthOut: 'Bu ay çıkan',
     lastAnnouncement: 'Son duyuru',
