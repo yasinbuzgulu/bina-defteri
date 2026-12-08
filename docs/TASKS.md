@@ -34,15 +34,15 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 ## Faz 2 — Para
 
-- [ ] AD-01 aylık aidat oluşturma (tekrar engeli, isteğe bağlı otomatik)
+- [x] AD-01 aylık aidat oluşturma (tekrar engeli, isteğe bağlı otomatik) — ana ekranda "Aidatı oluştur"; migration 006: pg_cron her gün 03:05 UTC, ayın 1–3'ünde otomatik_aidat açık apartmanlar (test: 12 daire, tekrar 0)
 - [x] AD-02 ek borç (tümüne eşit / seçili daireler) — `ek-borc`: daire başı ya da toplamı kuruşuna kadar böl, önizleme; ana ekranda Tahsilat/Ek borç kısayolları
 - [x] AD-03 ödeme kaydetme (yöntem, tarih, ödeyen kişi; iptal) — `odeme-kaydet` sayfası, daire defterinde ödemeye dokun → iptal; dağıtım RPC'de
 - [x] AD-04 "Ödedim" + dekont yükleme, yönetici onay/ret akışı — sakin ana ekranında Ödedim; Kasa'da dekontu gör / onayla / reddet (neden)
 - [x] GD-01 gider kaydı (kategori, fiş fotoğrafı) — `gider-ekle` (Kasa sağ üst +), fiş özel `receipts` kovasında, imzalı URL ile açılır
-- [ ] GD-02 gelir-gider özeti (ay seçimi, kasa bakiyesi, kategori dağılımı)
-- [ ] DB-01 yönetici ana ekranı + Daireler listesi filtreleri (Tümü / Borçlu / Boş)
-- [ ] DB-02 sakin ana ekranı (borç kartı, IBAN kopyala) + Geçmiş sekmesi
-- [ ] Daire detay ekranı: sakinler (geçmiş dahil), borç/ödeme defteri
+- [~] GD-02 gelir-gider özeti (ay seçimi, kasa bakiyesi, kategori dağılımı)
+- [x] DB-01 yönetici ana ekranı + Daireler listesi filtreleri (Tümü / Borçlu / Boş)
+- [x] DB-02 sakin ana ekranı (borç kartı, IBAN kopyala) + Geçmiş sekmesi
+- [x] Daire detay ekranı: sakinler (geçmiş dahil), borç/ödeme defteri
 - [ ] Faz 2 sonu: MORNING.md güncelle
 
 ## Faz 3 — Duyurular ve yayın hazırlığı
