@@ -78,7 +78,7 @@ export default function Cash() {
         }}
       />
       {pending.data.pending.length ? (
-        <ListSection header={tr.cash.pendingTitle}>
+        <ListSection header={tr.cash.pendingTitle} headerStyle="title">
           {pending.data.pending.map((p) => (
             <PendingRow key={p.id} p={p} buildingId={building!.id} />
           ))}
@@ -89,7 +89,7 @@ export default function Cash() {
       <CashMonthCard data={d} />
       <CategoryBars data={d} />
 
-      <ListSection header={tr.cash.monthExpenses}>
+      <ListSection header={tr.cash.monthExpenses} headerStyle="title">
         {expenses.length ? (
           expenses.map((e) => (
             <ListRow

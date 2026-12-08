@@ -5,10 +5,23 @@ import { radius, spacing, useTheme } from '@/theme';
 
 import { AppText } from './AppText';
 
-type Props = { header?: string; footer?: string; children: ReactNode; headerRight?: ReactNode };
+type Props = {
+  header?: string;
+  footer?: string;
+  children: ReactNode;
+  headerRight?: ReactNode;
+  /** 'settings': iOS ayar listesi (küçük büyük harf); 'title': içerik ekranları için başlık. */
+  headerStyle?: 'settings' | 'title';
+};
 
 /** iOS "inset grouped" bölüm. Son satırın ayırıcı çizgisini otomatik kaldırır. */
-export function ListSection({ header, footer, children, headerRight }: Props) {
+export function ListSection({
+  header,
+  footer,
+  children,
+  headerRight,
+  headerStyle = 'settings',
+}: Props) {
   const { colors } = useTheme();
   const items = Children.toArray(children).filter(isValidElement) as ReactElement<{
     isLast?: boolean;
@@ -17,7 +30,11 @@ export function ListSection({ header, footer, children, headerRight }: Props) {
     <View style={styles.wrap}>
       {(header || headerRight) && (
         <View style={styles.header}>
-          {header ? (
+          {header && headerStyle === 'title' ? (
+            <AppText variant="headline" accessibilityRole="header" style={styles.titleText}>
+              {header}
+            </AppText>
+          ) : header ? (
             <AppText variant="footnote" color="textSecondary" style={styles.headerText}>
               {header.toLocaleUpperCase('tr-TR')}
             </AppText>
@@ -40,6 +57,7 @@ export function ListSection({ header, footer, children, headerRight }: Props) {
 }
 
 const styles = StyleSheet.create({
+  titleText: { marginLeft: spacing.xs - spacing.lg },
   wrap: { marginBottom: spacing.xxl },
   header: {
     flexDirection: 'row',

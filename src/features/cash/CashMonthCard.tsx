@@ -1,8 +1,14 @@
 import * as Haptics from 'expo-haptics';
-import { ChevronLeft, ChevronRight } from 'lucide-react-native';
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  type LucideIcon,
+} from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Card, Icon, MoneyText } from '@/components';
+import { AppText, Card, CountUpMoney, HeroCard, Icon } from '@/components';
 import { tr } from '@/i18n/tr';
 import { addMonths, currentPeriod, formatPeriod } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
@@ -52,53 +58,76 @@ export function MonthSwitcher({
   );
 }
 
-/** GD-02: ayın kasa bakiyesi + gelir/gider + kategori dağılımı. Yalnız toplamlar. */
+/** GD-02: ayın kasa bakiyesi + gelir/gider (lacivert kart). Yalnız toplamlar. */
 export function CashMonthCard({ data }: { data: CashMonth }) {
-  const { colors } = useTheme();
   const isCurrent = data.donem === currentPeriod();
   const net = data.gelir - data.gider;
   return (
-    <Card style={styles.card}>
-      <AppText variant="overline" color="textSecondary">
-        {(isCurrent ? tr.cash.balance : tr.cash.balanceAtEnd).toLocaleUpperCase('tr-TR')}
-      </AppText>
-      <MoneyText kurus={data.bakiye} variant="amount" color={data.bakiye < 0 ? 'danger' : 'text'} />
-      <View style={[styles.split, { borderTopColor: colors.hairline }]}>
-        <View style={styles.col}>
-          <AppText variant="footnote" color="textSecondary">
-            {tr.cash.income}
-          </AppText>
-          <MoneyText kurus={data.gelir} variant="amountSmall" color="success" decimals={false} />
+    <View style={styles.card}>
+      <HeroCard>
+        <AppText variant="overline" color="onHeroMuted">
+          {(isCurrent ? tr.cash.balance : tr.cash.balanceAtEnd).toLocaleUpperCase('tr-TR')}
+        </AppText>
+        <CountUpMoney value={data.bakiye} decimals variant="amount" color="onHero" />
+        <View style={styles.split}>
+          <FlowPill icon={ArrowDownLeft} label={tr.cash.income} value={data.gelir} />
+          <FlowPill icon={ArrowUpRight} label={tr.cash.expense} value={data.gider} />
         </View>
-        <View style={styles.col}>
-          <AppText variant="footnote" color="textSecondary">
-            {tr.cash.expense}
-          </AppText>
-          <MoneyText kurus={data.gider} variant="amountSmall" decimals={false} />
-        </View>
-      </View>
-      <AppText variant="footnote" color="textSecondary">
-        {net >= 0 ? tr.cash.netPlus(formatMoney(net)) : tr.cash.netMinus(formatMoney(-net))}
-        {data.aidat_beklenen > 0
-          ? ` · ${tr.cash.duesExpected(formatMoney(data.aidat_beklenen, { decimals: false }))}`
-          : ''}
-      </AppText>
-    </Card>
+        <AppText variant="footnote" color="onHeroMuted">
+          {net >= 0 ? tr.cash.netPlus(formatMoney(net)) : tr.cash.netMinus(formatMoney(-net))}
+          {data.aidat_beklenen > 0
+            ? ` · ${tr.cash.duesExpected(formatMoney(data.aidat_beklenen, { decimals: false }))}`
+            : ''}
+        </AppText>
+      </HeroCard>
+    </View>
   );
 }
 
-/** Gider kategorileri: yatay çubuklar, tutar ve yüzde yazıyla. */
+function FlowPill({ icon, label, value }: { icon: LucideIcon; label: string; value: number }) {
+  return (
+    <View style={styles.pill} accessible accessibilityLabel={`${label}: ${formatMoney(value)}`}>
+      <View style={styles.pillIcon}>
+        <Icon icon={icon} size={14} rawColor="#FFFFFF" />
+      </View>
+      <View style={styles.pillText}>
+        <AppText variant="caption" color="onHeroMuted">
+          {label}
+        </AppText>
+        <AppText variant="headline" color="onHero" tabular numberOfLines={1} adjustsFontSizeToFit>
+          {formatMoney(value, { decimals: false })}
+        </AppText>
+      </View>
+    </View>
+  );
+}
+
+/** Kategori renkleri: ana rengin tonları (renk tek başına bilgi taşımaz, etiket her zaman yazılı). */
+const SHADES = [1, 0.72, 0.5, 0.34, 0.22, 0.14, 0.09];
+
+/** Gider kategorileri: üstte tek parça oran şeridi, altında etiketli satırlar. */
 export function CategoryBars({ data }: { data: CashMonth }) {
   const { colors } = useTheme();
   if (!data.kategoriler.length) return null;
-  const max = Math.max(...data.kategoriler.map((k) => k.tutar));
   return (
     <View style={styles.section}>
-      <AppText variant="footnote" color="textSecondary" style={styles.sectionHeader}>
-        {tr.cash.byCategory.toLocaleUpperCase('tr-TR')}
+      <AppText variant="headline" style={styles.sectionHeader}>
+        {tr.cash.byCategory}
       </AppText>
       <Card style={styles.bars}>
-        {data.kategoriler.map((k) => {
+        <View style={[styles.stack, { backgroundColor: colors.surfaceMuted }]}>
+          {data.kategoriler.map((k, i) => (
+            <View
+              key={k.kategori}
+              style={{
+                flex: k.tutar,
+                backgroundColor: colors.primary,
+                opacity: SHADES[Math.min(i, SHADES.length - 1)],
+              }}
+            />
+          ))}
+        </View>
+        {data.kategoriler.map((k, i) => {
           // yüzde gösterim içindir; para hesabı değildir
           const pct = data.gider > 0 ? Math.round((k.tutar * 100) / data.gider) : 0;
           return (
@@ -108,21 +137,24 @@ export function CategoryBars({ data }: { data: CashMonth }) {
               accessible
               accessibilityLabel={`${tr.cash.category[k.kategori]}: ${formatMoney(k.tutar)}, yüzde ${pct}`}
             >
-              <View style={styles.barLabels}>
-                <AppText variant="subhead">{tr.cash.category[k.kategori]}</AppText>
-                <AppText variant="subhead" tabular>
-                  {formatMoney(k.tutar, { decimals: false })}
-                  <AppText variant="footnote" color="textTertiary">{`  %${pct}`}</AppText>
-                </AppText>
-              </View>
-              <View style={[styles.track, { backgroundColor: colors.surfaceMuted }]}>
-                <View
-                  style={[
-                    styles.fill,
-                    { backgroundColor: colors.primary, width: `${(k.tutar / max) * 100}%` },
-                  ]}
-                />
-              </View>
+              <View
+                style={[
+                  styles.dot,
+                  {
+                    backgroundColor: colors.primary,
+                    opacity: SHADES[Math.min(i, SHADES.length - 1)],
+                  },
+                ]}
+              />
+              <AppText variant="subhead" style={styles.barName}>
+                {tr.cash.category[k.kategori]}
+              </AppText>
+              <AppText variant="footnote" color="textTertiary" tabular>
+                {`%${pct}`}
+              </AppText>
+              <AppText variant="subhead" weight="600" tabular style={styles.barAmount}>
+                {formatMoney(k.tutar, { decimals: false })}
+              </AppText>
             </View>
           );
         })}
@@ -146,20 +178,39 @@ const styles = StyleSheet.create({
   },
   disabled: { opacity: 0.3 },
   month: { flex: 1, textAlign: 'center' },
-  card: { gap: spacing.xs, marginBottom: spacing.xxl },
-  split: {
+  card: { marginBottom: spacing.xxl },
+  split: { flexDirection: 'row', gap: spacing.sm, marginVertical: spacing.sm },
+  pill: {
+    flex: 1,
     flexDirection: 'row',
-    borderTopWidth: StyleSheet.hairlineWidth,
-    marginTop: spacing.md,
-    paddingTop: spacing.md,
+    alignItems: 'center',
+    gap: spacing.sm,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+  },
+  pillIcon: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pillText: { flex: 1 },
+  section: { marginBottom: spacing.xxl },
+  sectionHeader: { marginHorizontal: spacing.xs, marginBottom: spacing.sm },
+  bars: { gap: spacing.md },
+  stack: {
+    flexDirection: 'row',
+    height: 14,
+    borderRadius: radius.pill,
+    overflow: 'hidden',
+    gap: 2,
     marginBottom: spacing.xs,
   },
-  col: { flex: 1, gap: 2 },
-  section: { marginBottom: spacing.xxl },
-  sectionHeader: { marginHorizontal: spacing.lg, marginBottom: spacing.sm },
-  bars: { gap: spacing.lg },
-  barRow: { gap: spacing.sm },
-  barLabels: { flexDirection: 'row', justifyContent: 'space-between' },
-  track: { height: 8, borderRadius: radius.pill, overflow: 'hidden' },
-  fill: { height: 8, borderRadius: radius.pill },
+  barRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 28 },
+  dot: { width: 10, height: 10, borderRadius: 5 },
+  barName: { flex: 1 },
+  barAmount: { minWidth: 72, textAlign: 'right' },
 });
