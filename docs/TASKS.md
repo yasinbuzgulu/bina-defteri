@@ -69,3 +69,13 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] DK-01 Dekont yönetimi: sakin kendi "Ödedim" kaydının dekontunu görüntüler/indirir/paylaşır; onaylanmadan önce değiştirebilir; PDF dekont desteği; "dekontlar doğrulanmaz" uyarısı (ekran + kullanım şartları) — PDF/dosya seçimi, geçmişte görüntüle/indir-paylaş/değiştir, yönetici kartında menü, şartlarda "Dekontlar" bölümü; RPC testleri geçti
 - [x] DK-02 "Ödedim"de ay seçimi: açık kalemlerden bir ya da birkaçını seç → tutar otomatik dolar (dağıtım SPEC gereği en eskiden; QUESTIONS #16) — çoklu ay çipleri, tutar otomatik; aylar geçmişte ve onay kartında görünür
 - [x] DK-03 iOS paylaşım menüsünde Bina Defteri (Share Extension, expo-share-intent): banka uygulamasından dekont → ay seçimi → "Ödedim". Yalnız EAS build'de test edilebilir; Android intent filter — prebuild ile ShareExtension hedefi ve Android filtreleri doğrulandı; paylaşılan dosya "Ödedim"e seçili gelir. Cihaz denemesi EAS build bekliyor (BLOCKERS)
+
+## Faz 5 — Test güvencesi (Yasin'in 8 Aralık isteği: test odaklı, eski özellik bozulmasın)
+
+- [~] TS-01 Test stratejisi ve kurallar: `docs/TESTING.md`, CLAUDE.md'ye TDD kuralları, `npm run check` (tek komutla tüm kontroller)
+- [ ] TS-02 Veritabanı testleri otomatik: yerel Supabase (Docker) + `npm run test:db` → migration'lar sıfırdan kurulur, `supabase/tests/*.sql` hepsi koşar
+- [ ] TS-03 CI: GitHub Actions — her push/PR'da typecheck, lint, birim/ekran testleri (kapsam raporu), veritabanı testleri
+- [ ] TS-04 Ekran test altyapısı: bellek içi sahte Supabase, sağlayıcılarla `renderScreen`, ortak fixture'lar
+- [ ] TS-05 Kritik akışların ekran testleri: Ödedim (ay seçimi, gönderim, paylaşılan dekont), Geçmiş (dekont menüsü), Kasa onay kartı, Rapor, Ayarlar, LedgerList durumları
+- [ ] TS-06 Kalan saf mantık testleri (api.ts içindeki dönüştürücüler, hata eşleme, doğrulayıcılar) + kapsam eşiği (düşürülemez)
+- [ ] TS-07 Duman testi: web derlemesi + Playwright, ana ekranlar açılıyor ve konsol hatasız (önizleme düzeneği repoya)
