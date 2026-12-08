@@ -34,3 +34,8 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - **Varsayım:** kategori Verimlilik + Finans; yaş 4+.
 - Gizlilik etiketinde ödeme kayıtları SPEC'e göre "Other User Content". Apartman IBAN'ını Financial Info olarak da işaretlemek daha temkinli olur; karar sizin.
 - Destek sayfasına Google'ın istediği web üzerinden hesap silme yolu eklendi (`destek.html#hesap-silme`, e-postayla 30 gün içinde).
+
+## 14. Şikâyetlerin geliştiriciye ulaşması (Apple 1.2)
+- Apple, bildirilen uygunsuz içeriğe geliştiricinin 24 saat içinde müdahale etmesini istiyor. Şikâyetler `reports` tablosuna yazılıyor ve yöneticiye sayı olarak görünüyor; size ayrıca bildirim gitmiyor.
+- Kullanım şartlarına "bildirimler bize de ulaşır, 24 saat içinde incelenir" yazıldı.
+- **Önerim (sizin onayınızla):** yeni şikâyette size e-posta gönderen küçük bir Edge Function ya da Supabase'de günlük kontrol sorgusu. Şimdilik Supabase panelinden `select * from reports order by created_at desc` ile bakabilirsiniz.

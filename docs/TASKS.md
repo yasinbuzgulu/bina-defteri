@@ -59,5 +59,5 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] `app.json`/`app.config.ts`: bundle ID, izin açıklama metinleri (Türkçe), `ITSAppUsesNonExemptEncryption=false`, yalnız iPhone, ikon ve splash — com.binadefteri.app, kamera/fotoğraf metinleri TR, mikrofon kapalı, iPad yok, splash lacivert
 - [x] `eas.json` (preview, production); EXPO_TOKEN varsa preview build dene, yoksa BLOCKERS'a yaz — EXPO_TOKEN yok; kurulum adımları BLOCKERS
 - [x] `docs/store/`: App Store metinleri (TR + EN), anahtar kelimeler, review notları (demo hesap), gizlilik etiketi cevapları, ekran görüntüsü senaryosu — app-store-tr/en, review-notes, privacy-labels, screenshots; QUESTIONS #13
-- [ ] SPEC'teki "Apple ve Google uyumluluk kontrol listesi"ni tek tek kontrol et, sonucu `docs/COMPLIANCE.md`'ye yaz
+- [x] SPEC'teki "Apple ve Google uyumluluk kontrol listesi"ni tek tek kontrol et, sonucu `docs/COMPLIANCE.md`'ye yaz — uygulama içi maddeler tamam; TestFlight ve App Store Connect adımları sizde
 - [ ] Son MORNING.md

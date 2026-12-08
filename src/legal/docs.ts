@@ -134,7 +134,8 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
         heading: 'Sorumluluklarınız',
         body: [
           'Girdiğiniz bilgilerin doğru olmasından ve hesabınızın güvenliğinden siz sorumlusunuz.',
-          'Duyurularda yasa dışı, hakaret içeren, kişisel veri ifşa eden veya taciz niteliğinde içerik paylaşılamaz. Bu tür içerik bildirilebilir, yönetim tarafından kaldırılabilir; tekrarında hesap kapatılabilir.',
+          'Duyurularda yasa dışı, hakaret içeren, kişisel veri ifşa eden veya taciz niteliğinde içerik paylaşılamaz. Bu tür içeriğe ve kötüye kullanan kullanıcılara hiçbir şekilde tolerans gösterilmez.',
+          'Uygunsuz içeriği duyurudaki “…” menüsünden bildirebilir, o kişinin duyurularını gizleyebilirsiniz. Bildirimler apartman yönetimine ve bize ulaşır; en geç 24 saat içinde incelenir, içerik kaldırılır ve gerekirse paylaşan kullanıcının hesabı kapatılır.',
         ],
       },
       {
