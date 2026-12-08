@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { ArrowDownLeft, Plus, Receipt } from 'lucide-react-native';
+import { ArrowDownLeft, FileText, Plus, Receipt } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -87,6 +87,14 @@ export default function Cash() {
 
       <MonthSwitcher donem={donem} onChange={setDonem} />
       <CashMonthCard data={d} />
+      <Button
+        title={tr.report.open}
+        icon={FileText}
+        variant="tinted"
+        size="medium"
+        onPress={() => router.push('/rapor')}
+        style={styles.report}
+      />
       <CategoryBars data={d} />
 
       <ListSection header={tr.cash.monthExpenses} headerStyle="title">
@@ -205,6 +213,7 @@ function PendingRow({
 }
 
 const styles = StyleSheet.create({
+  report: { marginTop: -spacing.md, marginBottom: spacing.xxl },
   pending: { paddingBottom: spacing.md },
   actions: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg },
   action: { flex: 1 },

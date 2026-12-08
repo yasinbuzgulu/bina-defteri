@@ -39,3 +39,9 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - Apple, bildirilen uygunsuz içeriğe geliştiricinin 24 saat içinde müdahale etmesini istiyor. Şikâyetler `reports` tablosuna yazılıyor ve yöneticiye sayı olarak görünüyor; size ayrıca bildirim gitmiyor.
 - Kullanım şartlarına "bildirimler bize de ulaşır, 24 saat içinde incelenir" yazıldı.
 - **Önerim (sizin onayınızla):** yeni şikâyette size e-posta gönderen küçük bir Edge Function ya da Supabase'de günlük kontrol sorgusu. Şimdilik Supabase panelinden `select * from reports order by created_at desc` ile bakabilirsiniz.
+
+## 15. Aylık rapor: grupta paylaşım ve KVKK (RP-01)
+- İsteğiniz: yönetici raporu WhatsApp grubunda paylaşabilsin.
+- Sorun: "kim ödemedi" listesinin ortak grupta paylaşılması borçluların teşhiri sayılabilir (KVKK); SPEC de "kim borçlu sakinlere gösterilmez" diyor.
+- **Uygulanan:** iki tür rapor. **Paylaşım için** (varsayılan): kasa, gelir-gider, kategori, gider listesi, "7/12 daire ödedi" — ad yok. **Yönetici için**: daire daire ad + borç, ekranda ve PDF'te "kişisel veri, grupta paylaşmayın" uyarısıyla.
+- **Sizden:** bu ayrım uygun mu? Hukukçunuza da sorun.
