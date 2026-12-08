@@ -78,4 +78,4 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] TS-04 Ekran test altyapısı: bellek içi sahte Supabase, sağlayıcılarla `renderScreen`, ortak fixture'lar — `src/test/`, fetch düzeyinde sahte PostgREST/Auth/Storage; Ödedim 6 ekran testi
 - [x] TS-05 Kritik akışların ekran testleri: Ödedim (ay seçimi, gönderim, paylaşılan dekont), Geçmiş (dekont menüsü), Kasa onay kartı, Rapor, Ayarlar, LedgerList durumları — 8 ekran/bileşen test dosyası: Ödedim, Ayarlar, Kasa onayı, Geçmiş dekont menüsü, Rapor (paylaşım raporunda daire dökümü yok), dekont-paylaş, LedgerList
 - [x] TS-06 Kalan saf mantık testleri (api.ts içindeki dönüştürücüler, hata eşleme, doğrulayıcılar) + kapsam eşiği (düşürülemez) — tüm src/ ölçülüyor (satır %32 taban), para/ay seçimi %100; dekont dosya yardımcıları test edildi
-- [~] TS-07 Duman testi: web derlemesi + Playwright, ana ekranlar açılıyor ve konsol hatasız (önizleme düzeneği repoya)
+- [x] TS-07 Duman testi: web derlemesi + Playwright, ana ekranlar açılıyor ve konsol hatasız (önizleme düzeneği repoya) — `npm run test:e2e`, 14 ekran (yönetici/sakin/oturumsuz), CI'da "duman" işi

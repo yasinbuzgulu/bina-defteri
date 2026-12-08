@@ -13,7 +13,7 @@ Bu repo **Bina Defteri** mobil uygulamasıdır: gönüllü apartman yöneticiler
 1. Görevi `[~]` (devam ediyor) olarak işaretle, commit + push et.
 2. SPEC'teki ilgili hikâyeyi (GR-01, AD-03 ...) ve kabul kriterlerini oku.
 3. **Önce test (TDD).** Hikâyenin kabul kriterlerini önce kırmızı yanan testlere çevir (ekran testi ve/veya `supabase/tests/*.sql`), sonra kodu yaz. Hata düzeltmesi de önce hatayı yakalayan bir regresyon testiyle başlar. Ayrıntı: `docs/TESTING.md`.
-4. Kontroller: `npm run check` (tip + lint + testler). Veritabanı değiştiyse `npm run test:db` (yerel Supabase, migration'lar sıfırdan) ve Supabase advisor'ları. Hepsi geçmeden commit yok. Push sonrası GitHub Actions'ın yeşil olduğunu kontrol et; kırmızıysa önce onu düzelt.
+4. Kontroller: `npm run check` (tip + lint + testler). Ekran/gezinme değiştiyse `npm run test:e2e`. Veritabanı değiştiyse `npm run test:db` (yerel Supabase, migration'lar sıfırdan) ve Supabase advisor'ları. Hepsi geçmeden commit yok. Push sonrası GitHub Actions'ın yeşil olduğunu kontrol et; kırmızıysa önce onu düzelt.
 5. Commit mesajı: `<HİKÂYE-KODU>: <kısa açıklama>` (ör. `AD-03: ödeme kaydetme ve borç dağıtımı`). Push et.
 6. TASKS.md'de görevi `[x]` yap, yanına bir satır not yaz. Commit + push.
 

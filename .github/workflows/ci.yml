@@ -1,4 +1,4 @@
-# Her push ve PR'da: tip kontrolü, lint, birim/ekran testleri (kapsam eşiğiyle) ve veritabanı testleri.
+# Her push ve PR'da: tip kontrolü, lint, birim/ekran testleri (kapsam eşiğiyle), veritabanı testleri ve web duman testi.
 # Bir özellik ya da refactor eski davranışı bozarsa burada kırmızı yanar; kırmızıyken birleştirme yapılmaz.
 name: Kontroller
 
@@ -46,3 +46,23 @@ jobs:
       - run: npm ci
       - run: npx supabase db start
       - run: npm run test:db
+
+  duman:
+    name: Web duman testi
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duman-ekranlari
+          path: e2e/.artifacts
+          retention-days: 14

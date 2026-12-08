@@ -11,7 +11,7 @@ Amaç: yeni bir özellik ya da refactor, eski bir özelliği **sessizce** bozama
 | Veritabanı | Migration'lar sıfırdan kurulur; RLS ve RPC kuralları ("görmemeli", "yapamamalı") | `supabase/tests/*.sql` | `npm run test:db` |
 | Duman (smoke) | Web derlemesi açılıyor, ana ekranlarda konsol hatası yok | `e2e/` | `npm run test:e2e` |
 
-CI (`.github/workflows/ci.yml`) her push ve PR'da tip kontrolü, lint, birim/ekran testleri (kapsam eşiğiyle) ve veritabanı testlerini koşturur.
+CI (`.github/workflows/ci.yml`) her push ve PR'da tip kontrolü, lint, birim/ekran testleri (kapsam eşiğiyle), veritabanı testleri ve web duman testini koşturur.
 
 ## Kurallar (TDD)
 
@@ -67,6 +67,16 @@ it('seçilen ayları submit_payment ile iletir', async () => {
 - Tüm `src/` sayılır (yalnız testlerin yüklediği dosyalar değil). 2026-12-08 tabanı: satır %32, dal %30, fonksiyon %25.
 - Para (`src/lib/money.ts`) ve ay seçimi (`src/features/cash/periods.ts`) %100; rapor HTML'i ve paylaşılan dosya denetimi satırda %100.
 - Eşik **yalnız yükselir**. Yeni testler oranı artırdıysa aynı commit'te eşiği yeni değerin bir altına çekin.
+
+## Duman testi (web)
+
+```bash
+npm run test:e2e
+```
+
+Web derlemesi alır (`e2e/.dist`), gerçek Chromium'da yönetici, sakin ve oturumsuz olarak ana ekranları gezer. Her ekranda beklenen metin görünmeli; "Yüklenemedi", sayfa hatası ya da konsol hatası testi kırar. Supabase istekleri tarayıcıda yakalanır ve `e2e/fixtures.json` (demo apartman verisi) ile cevaplanır; gerçek projeye istek gitmez. Ekran görüntüleri `e2e/.artifacts/` altına yazılır (CI'da "duman-ekranlari" olarak indirilebilir). Derleme hazırsa `SKIP_BUILD=1 npm run test:e2e`.
+
+Yeni ana ekran eklendiğinde `e2e/smoke.mjs` içindeki `SCENARIOS` listesine bir satır eklenir.
 
 ## Veritabanı testleri
 

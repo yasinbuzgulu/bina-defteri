@@ -12,3 +12,7 @@ android/
 coverage/
 *.tsbuildinfo
 supabase/.temp/
+
+# e2e duman testi çıktıları
+e2e/.dist/
+e2e/.artifacts/
