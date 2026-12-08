@@ -215,6 +215,9 @@ export const tr = {
       'Toplam gelir, giderler ve fişler. Kimin borçlu olduğu hiçbir zaman gösterilmez.',
     reminders: 'Borç hatırlatmaları',
     remindersHint: 'Son ödeme gününden 3 gün önce ve 5 gün sonra; ayda en fazla 2.',
+    monthlyReport: 'Aylık rapor',
+    monthlyReportHint:
+      'Her ayın 1’inde geçen ayın özeti yöneticilere bildirim ve e-postayla gelir. Kişi adı içermez.',
     autoDues: 'Her ayın 1’inde aidatı otomatik oluştur',
     saved: 'Ayarlar kaydedildi',
   },

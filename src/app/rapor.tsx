@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { FileText, ShieldAlert } from 'lucide-react-native';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -22,7 +23,7 @@ import { useReportData } from '@/features/report/api';
 import type { ReportKind } from '@/features/report/html';
 import { shareReportPdf } from '@/features/report/share';
 import { tr } from '@/i18n/tr';
-import { currentPeriod, formatPeriod } from '@/lib/date';
+import { currentPeriod, formatPeriod, isValidPeriod } from '@/lib/date';
 import { errorMessage } from '@/lib/errors';
 import { formatMoney } from '@/lib/money';
 import { radius, spacing, useTheme } from '@/theme';
@@ -30,7 +31,11 @@ import { radius, spacing, useTheme } from '@/theme';
 /** RP-01: aylık rapor — ay ve tür seç, PDF oluştur, paylaş. */
 export default function ReportScreen() {
   const { building, isManager } = useBuilding();
-  const [donem, setDonem] = useState(currentPeriod());
+  // RP-02: "rapor hazır" bildirimi ilgili ayla açar.
+  const params = useLocalSearchParams<{ donem?: string }>();
+  const [donem, setDonem] = useState(
+    params.donem && isValidPeriod(params.donem) ? params.donem : currentPeriod(),
+  );
   const [kind, setKind] = useState<ReportKind>('paylasim');
   const [busy, setBusy] = useState(false);
   const { colors } = useTheme();

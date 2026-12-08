@@ -47,6 +47,7 @@ function SettingsForm({ b }: { b: Tables<'buildings'> }) {
   const [gun, setGun] = useState(b.son_odeme_gunu);
   const [kasa, setKasa] = useState(b.sakin_kasa_gorur);
   const [hatirlatma, setHatirlatma] = useState(b.hatirlatma_acik);
+  const [aylikRapor, setAylikRapor] = useState(b.aylik_rapor_acik);
   const [otomatik, setOtomatik] = useState(b.otomatik_aidat);
   const [logo, setLogo] = useState<PickedImage | string | null>(b.logo_url);
   const [saving, setSaving] = useState(false);
@@ -74,6 +75,7 @@ function SettingsForm({ b }: { b: Tables<'buildings'> }) {
         son_odeme_gunu: gun,
         sakin_kasa_gorur: kasa,
         hatirlatma_acik: hatirlatma,
+        aylik_rapor_acik: aylikRapor,
         otomatik_aidat: otomatik,
         logo_url,
       });
@@ -154,6 +156,12 @@ function SettingsForm({ b }: { b: Tables<'buildings'> }) {
               onChange={setHatirlatma}
             />
             <SwitchRow title={tr.settings.autoDues} value={otomatik} onChange={setOtomatik} />
+            <SwitchRow
+              title={tr.settings.monthlyReport}
+              subtitle={tr.settings.monthlyReportHint}
+              value={aylikRapor}
+              onChange={setAylikRapor}
+            />
           </ListSection>
         </View>
         {errors.form ? (

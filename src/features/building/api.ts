@@ -87,6 +87,7 @@ export type BuildingPatch = Partial<
     | 'iban_alici'
     | 'sakin_kasa_gorur'
     | 'hatirlatma_acik'
+    | 'aylik_rapor_acik'
     | 'otomatik_aidat'
   >
 >;

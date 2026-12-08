@@ -48,3 +48,13 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
 - Expo Go ve web önizlemesinde çalışmaz, çünkü yerel kod gerekiyor.
 - **Sizden:** EAS build sırasında Apple hesabınızda App Group `group.com.binadefteri.app` ve `com.binadefteri.app.share-extension` kimliği oluşturulacak; EAS bunu genelde kendisi yapar, sorarsa onaylayın. Sonra iPhone'da: banka uygulaması → dekont → Paylaş → Bina Defteri. Açılan "Ödedim" ekranında dosya seçili gelir.
 - Bilinen sınır: giriş yapılmamışsa paylaşılan dosya tutulmaz; giriş yapıp yeniden paylaşmanız istenir.
+
+## 2026-12-08 — Aylık rapor e-postası için e-posta servisi anahtarı (RP-02)
+- Hazır olan: her ayın 1'inde 09:20'de (İstanbul) yöneticiye **push** "Kasım 2026 raporu hazır" gidiyor. Bildirime dokununca o ayın rapor ekranı açılıyor. Ayarlar > Aylık rapor ile kapatılabiliyor.
+- **E-posta** gönderimi anahtar bekliyor. Varsayılan servis Resend (ücretsiz katman ayda 3.000 e-posta). Anahtar repoya değil, Supabase **Vault**'a konuyor.
+- **Sizden:** resend.com'da hesap açın ve alan adınızı doğrulayın. Ardından Supabase Dashboard > SQL Editor'de şunları çalıştırın:
+  ```sql
+  select vault.create_secret('re_...ANAHTARINIZ...', 'resend_api_key');
+  select vault.create_secret('Bina Defteri <rapor@alanadiniz.com>', 'rapor_eposta_from');
+  ```
+  Bu iki sır olmadan e-posta adımı sessizce atlanır, push yine gider. Başka bir servis isterseniz söyleyin (QUESTIONS #18).

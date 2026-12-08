@@ -25,11 +25,20 @@ export function PushBootstrap() {
   useEffect(() => {
     if (Platform.OS === 'web' || !userId || !memberships) return;
     const open = (data: Record<string, unknown> | undefined) => {
-      if (data?.tur !== 'duyuru') return;
+      if (data?.tur !== 'duyuru' && data?.tur !== 'rapor') return;
       const m = memberships.find((x) => x.building_id === data.building_id);
       if (!m) return;
       setActive(m.building_id);
       const manager = m.rol === 'yonetici' || m.rol === 'yardimci';
+      if (data.tur === 'rapor') {
+        // RP-02: "rapor hazır" → ilgili ayın rapor ekranı
+        if (manager)
+          router.push({
+            pathname: '/rapor',
+            params: { donem: typeof data.donem === 'string' ? data.donem : '' },
+          });
+        return;
+      }
       router.push(manager ? '/yonetici/duyurular' : '/sakin/duyurular');
     };
     const sub = Notifications.addNotificationResponseReceivedListener((r) =>

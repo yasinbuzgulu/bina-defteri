@@ -55,3 +55,8 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 ## 17. Dekont sorumluluğu (DK-01)
 - **Uygulanan:** "Bina Defteri dekontları doğrulamaz" notu üç yerde var: Ödedim ekranı, dekont menüsü, yöneticinin onay listesi. Kullanım şartlarına da "Dekontlar" bölümü eklendi: belge doğrulanmaz, yalnız saklanır, görüntülenir, indirilir ve onaydan önce değiştirilir; sahte belgeden yükleyen sorumludur. Dekont değişince eski dosya silinmez, depoda kalır.
 - **Sizden:** metni hukukçunuza gösterin.
+
+## 18. Aylık rapor e-postası: servis ve içerik (RP-02)
+- **Uygulanan:** Resend + Supabase Vault. E-posta paylaşım raporuyla aynı içerikte, kişi adı yok: kasa, gelir, gider, kategoriler, "x/y daire ödedi". PDF eklenmedi; sunucuda PDF üretmek ek servis gerektiriyor. Bunun yerine e-posta ve push "uygulamada Kasa > Aylık rapor'dan PDF'i paylaşın" diyor.
+- Varsayılan **açık**: her yönetici ayda bir bildirim alır, Ayarlar'dan kapatabilir.
+- **Sizden:** PDF ekli e-posta isterseniz söyleyin; bir PDF servisi gerekir. Varsayılanın kapalı olmasını tercih ederseniz de söyleyin.

@@ -1,6 +1,6 @@
 # Günaydın Yasin — Sabah raporu
 
-_Son güncelleme: 8 Aralık 2026, gece oturumu sonu — Faz 0–3 görev listesi tamam_
+_Son güncelleme: 8 Aralık 2026 — Faz 0–4 görev listesi tamam_
 
 ## Kod GitHub'da
 
@@ -61,6 +61,15 @@ Ekran görüntüleri (web önizleme, gerçek demo verisi): `docs/screenshots/com
 
 Referans: Behance'teki "property management app" ve "fintech mobile app" aramalarının ilk sonuçları (VANTA, Nivara, Payno). Dribbble ve 21st.dev bu ortamdan açılamadı (bot koruması / görsel sunucusu).
 
+## Faz 4: rapor ve dekont (isteğiniz üzerine)
+
+- **RP-01 Anlık PDF rapor:** Kasa → "Aylık rapor (PDF)". Ay ve tür seçilir, paylaşım menüsünden WhatsApp grubuna gönderilir. "Paylaşım için" raporda isim yoktur; "Yönetici için" raporda daire daire borç ve bir uyarı vardır (QUESTIONS #15). Örnek: `docs/screenshots/rapor-*.png`.
+- **RP-02 Aylık otomatik rapor:** her ayın 1'inde 09:20'de yöneticiye "Kasım raporu hazır" bildirimi gider; dokununca rapor açılır. E-posta, Resend anahtarı Vault'a girilince başlar (BLOCKERS). Ayarlar → "Aylık rapor" ile kapatılır.
+- **DK-01 Dekont yönetimi:** dekont fotoğraf ya da **PDF** olabilir. Sakin Geçmiş'te ödemeye dokununca dekontu görüntüler, indirir/paylaşır; onaylanmadan önce değiştirebilir. Yönetici onay kartında "Dekont" menüsü vardır. "Bina Defteri dekontları doğrulamaz" notu Ödedim'de, menüde, onay listesinde ve kullanım şartlarında ("Dekontlar" bölümü) yer alır. Eski dekont silinmez.
+- **DK-02 Ay seçimi:** Ödedim'de açık aylar çip olarak görünür; seçince tutar kendiliğinden dolar. Aylar geçmişte ve onay kartında "Aylar: Kas, Ara 2026" diye yazar. Dağıtım SPEC gereği en eski borçtan yapılır (QUESTIONS #16).
+- **DK-03 Banka uygulamasından paylaş:** banka uygulaması → dekont → Paylaş → **Bina Defteri** → "Ödedim" dekont seçili açılır. Yerel kod gerektirdiği için yalnız EAS build'de denenebilir; prebuild çıktısını doğruladım (BLOCKERS).
+- Ekranlar: `docs/screenshots/dk-odedim.png`, `dk-gecmis.png`.
+
 ## Nasıl denenir
 
 Kod bilgisayarınıza geldikten sonra:
@@ -94,7 +103,9 @@ Kontroller: `npx tsc --noEmit`, `npm run lint`, `npm test` — hepsi temiz.
 3. **Statik site:** `web/` klasörünü Netlify/Cloudflare Pages'e yükleyin, alan adını bağlayın (QUESTIONS #12).
 4. **Hukuki metinler:** veri sorumlusu adı/adresi ve hukukçu kontrolü (QUESTIONS #11).
 5. **Şikâyetlerin size ulaşması** (Apple 1.2, 24 saat kuralı): e-posta bildirimi isteyip istemediğiniz (QUESTIONS #14).
-6. QUESTIONS #10–14'teki varsayımlara bakın; itirazınız varsa altına yazın.
+6. **Aylık rapor e-postası:** Resend hesabı ve Vault'a iki sır (BLOCKERS RP-02, 2 dk).
+7. **Paylaş menüsü:** EAS build'de banka uygulamasından dekont paylaşmayı deneyin (BLOCKERS DK-03).
+8. QUESTIONS #10–18'deki varsayımlara bakın; itirazınız varsa altına yazın. Özellikle #16 (ay seçimi ve dağıtım) ile #17 (dekont sorumluluk metni, hukukçu).
 
 ## App Store'a giden yol (`docs/COMPLIANCE.md` özeti)
 
@@ -102,4 +113,4 @@ Uygulama içi maddelerin hepsi tamam (hesap silme, demo hesap, şikâyet/gizleme
 
 ## Sırada
 
-TASKS.md'deki Faz 0–3 görevleri bitti. Sonraki adayları ben önermiyorum, siz seçin: yöneticilik devri ekranı (QUESTIONS #10), Universal Links (site yayına girince), şikâyet e-posta bildirimi, v1.1 abonelik.
+TASKS.md'deki Faz 0–4 görevleri bitti. Sonraki adayları ben önermiyorum, siz seçin: yöneticilik devri ekranı (QUESTIONS #10), Universal Links (site yayına girince), şikâyet e-posta bildirimi, v1.1 abonelik.

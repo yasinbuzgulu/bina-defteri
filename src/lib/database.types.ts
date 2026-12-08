@@ -193,6 +193,7 @@ export type Database = {
         Row: {
           ad: string;
           adres: string | null;
+          aylik_rapor_acik: boolean;
           created_at: string;
           hatirlatma_acik: boolean;
           iban: string | null;
@@ -210,6 +211,7 @@ export type Database = {
         Insert: {
           ad: string;
           adres?: string | null;
+          aylik_rapor_acik?: boolean;
           created_at?: string;
           hatirlatma_acik?: boolean;
           iban?: string | null;
@@ -226,6 +228,7 @@ export type Database = {
         Update: {
           ad?: string;
           adres?: string | null;
+          aylik_rapor_acik?: boolean;
           created_at?: string;
           hatirlatma_acik?: boolean;
           iban?: string | null;
