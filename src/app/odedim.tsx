@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Info } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -42,7 +42,21 @@ export default function IPaid() {
   const [tutar, setTutar] = useState('');
   const [tarih, setTarih] = useState(toISODate());
   const [yontem, setYontem] = useState<'havale' | 'nakit'>('havale');
-  const [dekont, setDekont] = useState<PickedImage | null>(null);
+  // DK-03: başka uygulamadan paylaşılan dekont seçili gelir.
+  const shared = useLocalSearchParams<{
+    dekontUri?: string;
+    dekontType?: string;
+    dekontAd?: string;
+  }>();
+  const [dekont, setDekont] = useState<PickedImage | null>(
+    shared.dekontUri
+      ? {
+          uri: shared.dekontUri,
+          mimeType: shared.dekontType || null,
+          name: shared.dekontAd || null,
+        }
+      : null,
+  );
   const [not, setNot] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [donemler, setDonemler] = useState<string[]>([]);

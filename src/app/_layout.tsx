@@ -4,7 +4,8 @@ import {
   focusManager,
   onlineManager,
 } from '@tanstack/react-query';
-import { Stack } from 'expo-router';
+import { router, Stack, usePathname } from 'expo-router';
+import { ShareIntentProvider, useShareIntentContext } from 'expo-share-intent';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -38,23 +39,36 @@ export default function RootLayout() {
       }),
   );
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <ThemeProvider>
-          <QueryClientProvider client={queryClient}>
-            <AuthProvider>
-              <BuildingProvider>
-                <ToastProvider>
-                  <PushBootstrap />
-                  <RootStack />
-                </ToastProvider>
-              </BuildingProvider>
-            </AuthProvider>
-          </QueryClientProvider>
-        </ThemeProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <ShareIntentProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <SafeAreaProvider>
+          <ThemeProvider>
+            <QueryClientProvider client={queryClient}>
+              <AuthProvider>
+                <BuildingProvider>
+                  <ToastProvider>
+                    <PushBootstrap />
+                    <RootStack />
+                  </ToastProvider>
+                </BuildingProvider>
+              </AuthProvider>
+            </QueryClientProvider>
+          </ThemeProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </ShareIntentProvider>
   );
+}
+
+/** DK-03: Android'de (ve iOS bağlantısı kaçarsa) paylaşılan dosyayı karşılama ekranına götürür. */
+function ShareIntentWatcher() {
+  const { hasShareIntent, shareIntent } = useShareIntentContext();
+  const pathname = usePathname();
+  const hasFile = hasShareIntent && !!shareIntent.files?.length;
+  useEffect(() => {
+    if (hasFile && pathname !== '/dekont-paylas') router.navigate('/dekont-paylas');
+  }, [hasFile, pathname]);
+  return null;
 }
 
 function RootStack() {
@@ -98,7 +112,9 @@ function RootStack() {
         <Stack.Screen name="odedim" options={{ title: tr.iPaid.title, ...sheet }} />
         <Stack.Screen name="ayarlar" options={{ title: tr.settings.title, ...sheet }} />
         <Stack.Screen name="apartmanlar" options={{ title: tr.building.switcherTitle, ...sheet }} />
+        <Stack.Screen name="dekont-paylas" options={{ title: tr.shareIn.title, ...sheet }} />
       </Stack>
+      <ShareIntentWatcher />
     </>
   );
 }

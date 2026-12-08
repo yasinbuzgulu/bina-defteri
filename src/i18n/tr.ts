@@ -496,6 +496,17 @@ export const tr = {
       'Seçtiğiniz ayların kalan tutarı otomatik yazılır. Onaylanınca ödeme yine en eski borcunuzdan başlayarak düşülür.',
     monthsFor: (list: string) => `Aylar: ${list}`,
   },
+  shareIn: {
+    title: 'Dekont',
+    preparing: 'Dekont hazırlanıyor…',
+    noFile: 'Paylaşılan bir dosya bulunamadı.',
+    signIn: 'Dekontu yüklemek için önce giriş yapın, sonra dekontu yeniden paylaşın.',
+    signInAction: 'Giriş yap',
+    unsupported: 'Bu dosya türü desteklenmiyor. PDF, JPG ya da PNG paylaşın.',
+    noUnit:
+      'Dekont yüklemek için bu apartmanda bir daireye kayıtlı olmanız gerekir. Yöneticiyseniz ödemeyi Daireler ekranından kaydedin.',
+    home: 'Ana sayfaya dön',
+  },
   receipt: {
     add: 'Dekont ekle',
     change: 'Dekontu değiştir',

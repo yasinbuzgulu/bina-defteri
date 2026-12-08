@@ -23,9 +23,7 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
-      "blockedPermissions": [
-        "android.permission.RECORD_AUDIO"
-      ]
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
     },
     "web": {
       "output": "single",
@@ -55,6 +53,22 @@
         "expo-notifications",
         {
           "color": "#1F3A5F"
+        }
+      ],
+      [
+        "expo-share-intent",
+        {
+          "iosActivationRules": {
+            "NSExtensionActivationSupportsImageWithMaxCount": 1,
+            "NSExtensionActivationSupportsFileWithMaxCount": 1
+          },
+          "androidIntentFilters": ["image/*", "application/pdf"]
+        }
+      ],
+      [
+        "./plugins/withShareExtensionDisplayName.js",
+        {
+          "displayName": "Bina Defteri"
         }
       ]
     ],

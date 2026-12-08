@@ -42,3 +42,9 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
   2. `npx eas-cli@latest device:create` → iPhone'unuzu kaydedin (açılan bağlantıyı telefonda açın)
   3. `npx eas-cli@latest build --profile preview --platform ios` → bitince QR ile kurun
 - App Store'a gönderim (`eas submit`) geri alınamaz sayıldığı için yapılmadı; App Store Connect'te uygulama kaydını siz açınca `eas.json > submit.production.ios.ascAppId` doldurulur.
+
+## 2026-12-08 — "Paylaş → Bina Defteri" (DK-03) yalnız EAS build'de denenebilir
+- Kod ve ayar hazır: `expo-share-intent` + `plugins/withShareExtensionDisplayName.js`. `expo prebuild` iOS'ta `ShareExtension` hedefini ("Bina Defteri" adıyla) ve Android'de görsel/PDF filtrelerini üretiyor; bunu kontrol ettim.
+- Expo Go ve web önizlemesinde çalışmaz, çünkü yerel kod gerekiyor.
+- **Sizden:** EAS build sırasında Apple hesabınızda App Group `group.com.binadefteri.app` ve `com.binadefteri.app.share-extension` kimliği oluşturulacak; EAS bunu genelde kendisi yapar, sorarsa onaylayın. Sonra iPhone'da: banka uygulaması → dekont → Paylaş → Bina Defteri. Açılan "Ödedim" ekranında dosya seçili gelir.
+- Bilinen sınır: giriş yapılmamışsa paylaşılan dosya tutulmaz; giriş yapıp yeniden paylaşmanız istenir.
