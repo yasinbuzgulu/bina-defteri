@@ -70,7 +70,7 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
 ## 2026-12-08 — Alan adı: neden gerekli
 - Mobil uygulama için web sitesi şart değil. Ama **e-posta** için doğrulanmış bir alan adı gerekiyor. Resend (ve benzerleri) alan adı olmadan yalnız hesap sahibinin kendi adresine gönderir; sakinlere giriş kodu gidemez.
 - Gizlilik ve destek sayfaları (App Store bunları ister) alan adı olmadan GitHub Pages'te ücretsiz yayınlanabilir.
-- **Karar (8 Ara, Yasin):** Gmail ile başlanıyor, alan adı sonra. Adımlar: `docs/KURULUM.md` bölüm 1.
+- **Karar (8 Ara, Yasin):** Gmail ile başlanıyor, alan adı sonra. Adımlar: `docs/KURULUM.md` bölüm 1 ya da tek komut `node scripts/setup-auth.mjs`.
 - **Seçenekler:** (a) alan adı almak, yıllık yaklaşık 10–15 $, önerilen; (b) başlangıç için Gmail SMTP: ücretsiz, günde ~500 e-posta, uygulama şifresiyle çalışır, ama kodlar gmail adresinden gelir ve istenmeyen kutusuna düşebilir.
 - Alan adı alınınca: Resend → Domains → alan adını ekleyip DNS kayıtlarını girin. Ardından Supabase → Authentication → SMTP Settings: host `smtp.resend.com`, port 465, kullanıcı `resend`, şifre Resend anahtarı, gönderen `giris@alanadiniz`. Vault'taki `rapor_eposta_from` değeri de güncellenir.
 - Not: Resend anahtarı sohbete yazıldı. Yalnız gönderim yetkili olduğu için risk düşük; yine de alan adını bağlarken yeni bir anahtar üretip eskisini silmeniz iyi olur.
