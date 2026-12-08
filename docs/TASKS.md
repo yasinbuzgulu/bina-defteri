@@ -87,7 +87,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] RP-05 Borçlu listesi: açık dönemler, en eski vade, gecikmiş/toplam borç (yalnız yönetim)
 - [x] RP-06 Daire ekstresi: seçilen dairenin borç-ödeme hareketleri ve yürüyen bakiye (sakinle bire bir paylaşmak için)
 - [x] RP-07 Yıllık faaliyet raporu (genel kurul): ay ay giren/çıkan/kasa, kategori toplamları, tahsilat oranı; kişisel veri yok
-- [~] YY-01 TestFlight: EAS projesi, iOS derlemesi, TestFlight'a yükleme (Apple girişi Yasin'de; gönderim Yasin'in onayıyla)
+- [x] YY-01 TestFlight: EAS projesi, iOS derlemesi, TestFlight'a yükleme (Apple girişi Yasin'de; gönderim Yasin'in onayıyla) — @yasobusan/bina-defteri, bundle com.yasinbuzgulu.binadefteri, ilk derleme (build 1) 8 Aralık; `eas build -p ios --profile production --submit`
 
 ## Faz 6 — Güvenlik denetimi (Yasin'in 8 Aralık isteği: yayından önce son adım, açık kalmasın)
 

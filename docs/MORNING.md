@@ -127,3 +127,13 @@ Uygulama içi maddelerin hepsi tamam (hesap silme, demo hesap, şikâyet/gizleme
 ## Sırada
 
 TASKS.md'deki Faz 0–5 görevleri bitti. Kapsam oranı (%32) özellikle ana ekranlarda artırılabilir; isterseniz bir sonraki adım bu olsun. Sonraki adayları ben önermiyorum, siz seçin: yöneticilik devri ekranı (QUESTIONS #10), Universal Links (site yayına girince), şikâyet e-posta bildirimi, v1.1 abonelik.
+
+## 8 Aralık akşamı: raporlar 2 ve TestFlight
+
+- RP-03..07: Kasa > Raporlar'da beş tür: aylık rapor (yeni tasarım), aidat çizelgesi (daire × ay; ✓ ödendi, ½ kısmi, ✕ gecikti), borçlu listesi, daire ekstresi, yıllık faaliyet raporu. Web'de artık ekran değil rapor yazdırılıyor. 145 test.
+- DV-02: davet bağlantısı GitHub Pages'te (https://yasinbuzgulu.github.io/bina-defteri/davet/?kod=…).
+- YY-01: ilk iOS derlemesi bitti ve TestFlight'a yüklendi. Paket kimliği `com.yasinbuzgulu.binadefteri`.
+- **Sizden:**
+  - Supabase e-posta ayarı: yasbu organizasyonunun sahibi hesapla bir token alın, sonra `node scripts/setup-auth.mjs` çalıştırın. Bu yapılmadan davetliler giriş kodu alamıyor.
+  - TestFlight'ta kendinizi Internal Testing grubuna ekleyin.
+- Yeni sürüm: `npx eas-cli build -p ios --profile production --submit`. Build numarası otomatik artar.
