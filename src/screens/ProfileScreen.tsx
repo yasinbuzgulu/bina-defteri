@@ -9,19 +9,33 @@ import {
   Settings,
   Shield,
   Trash2,
-  UserRound,
+  Mail,
+  Pencil,
+  Phone,
+  type LucideIcon,
 } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, BuildingAvatar, ListRow, ListSection, Screen, useToast } from '@/components';
+import {
+  AppText,
+  BuildingAvatar,
+  HeroCard,
+  Icon,
+  ListRow,
+  ListSection,
+  PersonAvatar,
+  Screen,
+  useToast,
+} from '@/components';
 import { useBlocks, useBlockUser } from '@/features/announcements/api';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { tr } from '@/i18n/tr';
 import { confirm, showActions } from '@/lib/actionSheet';
 import { errorMessage } from '@/lib/errors';
+import { formatPhone } from '@/lib/phone';
 import { supabase } from '@/lib/supabase';
-import { spacing } from '@/theme';
+import { minTouch, radius, spacing } from '@/theme';
 
 /** Profil: hesap, apartmanlar, apartman ayarları (yönetici), hukuki, çıkış. */
 export function ProfileScreen() {
@@ -34,15 +48,38 @@ export function ProfileScreen() {
   const name = `${profile?.ad ?? ''} ${profile?.soyad ?? ''}`.trim();
   return (
     <Screen>
-      <ListSection>
-        <ListRow
-          icon={UserRound}
-          title={name || email || ''}
-          subtitle={[email, profile?.telefon].filter(Boolean).join(' · ')}
-          onPress={() => router.push('/profil-tamamla')}
-          accessibilityLabel={`${tr.profile.editProfile}: ${name}`}
-        />
-      </ListSection>
+      <View style={styles.hero}>
+        <HeroCard>
+          <View style={styles.idRow}>
+            <PersonAvatar name={name || email || '?'} size={60} inverted />
+            <View style={styles.idText}>
+              <AppText variant="title2" color="onHero" numberOfLines={2}>
+                {name || email || ''}
+              </AppText>
+              {role ? (
+                <AppText variant="subhead" color="onHeroMuted">
+                  {building ? `${tr.role[role]} · ${building.ad}` : tr.role[role]}
+                </AppText>
+              ) : null}
+            </View>
+          </View>
+          <View style={[styles.contact, { borderTopColor: 'rgba(255,255,255,0.14)' }]}>
+            {email ? <ContactLine icon={Mail} text={email} /> : null}
+            {profile?.telefon ? <ContactLine icon={Phone} text={formatPhone(profile.telefon)} /> : null}
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr.profile.editProfile}
+            onPress={() => router.push('/profil-tamamla')}
+            style={({ pressed }) => [styles.edit, pressed && { opacity: 0.7 }]}
+          >
+            <Icon icon={Pencil} size={16} rawColor="#FFFFFF" />
+            <AppText variant="subhead" weight="600" rawColor="#FFFFFF">
+              {tr.profile.editProfile}
+            </AppText>
+          </Pressable>
+        </HeroCard>
+      </View>
 
       {building ? (
         <ListSection header={tr.profile.buildings}>
@@ -156,4 +193,38 @@ export function ProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({ version: { marginTop: spacing.sm } });
+function ContactLine({ icon, text }: { icon: LucideIcon; text: string }) {
+  return (
+    <View style={styles.contactLine}>
+      <Icon icon={icon} size={15} rawColor="rgba(255,255,255,0.72)" />
+      <AppText variant="subhead" color="onHeroMuted" numberOfLines={1} style={styles.flex}>
+        {text}
+      </AppText>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  version: { marginTop: spacing.sm },
+  hero: { marginBottom: spacing.xxl },
+  idRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
+  idText: { flex: 1, gap: 2 },
+  contact: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    marginTop: spacing.md,
+    paddingTop: spacing.md,
+    gap: spacing.xs + 2,
+  },
+  contactLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  flex: { flex: 1 },
+  edit: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.xs + 2,
+    minHeight: minTouch,
+    borderRadius: radius.md,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    marginTop: spacing.md,
+  },
+});
