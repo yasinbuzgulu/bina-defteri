@@ -49,7 +49,7 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
 - **Sizden:** EAS build sırasında Apple hesabınızda App Group `group.com.binadefteri.app` ve `com.binadefteri.app.share-extension` kimliği oluşturulacak; EAS bunu genelde kendisi yapar, sorarsa onaylayın. Sonra iPhone'da: banka uygulaması → dekont → Paylaş → Bina Defteri. Açılan "Ödedim" ekranında dosya seçili gelir.
 - Bilinen sınır: giriş yapılmamışsa paylaşılan dosya tutulmaz; giriş yapıp yeniden paylaşmanız istenir.
 
-## 2026-12-08 — Aylık rapor e-postası için e-posta servisi anahtarı (RP-02)
+## 2026-12-08 — Aylık rapor e-postası için e-posta servisi anahtarı (RP-02) — KISMEN ÇÖZÜLDÜ (8 Ara: Resend anahtarı Vault'a kondu, `resend_api_key` + `rapor_eposta_from`; anahtar geçerli ve yalnız gönderim yetkili. Alan adı doğrulanana kadar Resend yalnız hesap sahibinin adresine gönderir)
 - Hazır olan: her ayın 1'inde 09:20'de (İstanbul) yöneticiye **push** "Kasım 2026 raporu hazır" gidiyor. Bildirime dokununca o ayın rapor ekranı açılıyor. Ayarlar > Aylık rapor ile kapatılabiliyor.
 - **E-posta** gönderimi anahtar bekliyor. Varsayılan servis Resend (ücretsiz katman ayda 3.000 e-posta). Anahtar repoya değil, Supabase **Vault**'a konuyor.
 - **Sizden:** resend.com'da hesap açın ve alan adınızı doğrulayın. Ardından Supabase Dashboard > SQL Editor'de şunları çalıştırın:
@@ -66,3 +66,10 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
   - Host `api.expo.dev`: expo.dev'de (ücretsiz hesap) Account settings → Access tokens'tan aldığınız anahtar.
 - Sonra bu ortamda **yeni bir oturum** açıp "BLOCKERS'taki anahtarlı işleri yap" yazın. Supabase e-posta şablonu ve OTP ayarını, `eas init` ve projectId'yi ben yaparım.
 - Apple Developer üyeliği (ücretli), alan adı ve Resend hesabı sizin kimliğinizle ve ödemenizle açılır; bunları ben açamam.
+
+## 2026-12-08 — Alan adı: neden gerekli
+- Mobil uygulama için web sitesi şart değil. Ama **e-posta** için doğrulanmış bir alan adı gerekiyor. Resend (ve benzerleri) alan adı olmadan yalnız hesap sahibinin kendi adresine gönderir; sakinlere giriş kodu gidemez.
+- Gizlilik ve destek sayfaları (App Store bunları ister) alan adı olmadan GitHub Pages'te ücretsiz yayınlanabilir.
+- **Seçenekler:** (a) alan adı almak, yıllık yaklaşık 10–15 $, önerilen; (b) başlangıç için Gmail SMTP: ücretsiz, günde ~500 e-posta, uygulama şifresiyle çalışır, ama kodlar gmail adresinden gelir ve istenmeyen kutusuna düşebilir.
+- Alan adı alınınca: Resend → Domains → alan adını ekleyip DNS kayıtlarını girin. Ardından Supabase → Authentication → SMTP Settings: host `smtp.resend.com`, port 465, kullanıcı `resend`, şifre Resend anahtarı, gönderen `giris@alanadiniz`. Vault'taki `rapor_eposta_from` değeri de güncellenir.
+- Not: Resend anahtarı sohbete yazıldı. Yalnız gönderim yetkili olduğu için risk düşük; yine de alan adını bağlarken yeni bir anahtar üretip eskisini silmeniz iyi olur.
