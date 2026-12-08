@@ -45,6 +45,23 @@ iPhone'da denemek için kodun bilgisayarınızda olması gerekiyor; bu yüzden b
 
 Ekran görüntüleri (web önizleme, gerçek demo verisi): `docs/screenshots/combo1.png`, `combo2.png`, `combo3.png`, `yonetici-ana.png`, `combo4-kasa.png` (Kasa ve sakin kasa özeti), `combo5-duyuru.png` (duyuru akışı ve yazma), `combo7-hukuki.png` (hukuki metinler, hesap silme).
 
+## Tasarım yenilemesi (v2)
+
+`docs/screenshots/v2-tasarim.png`:
+- **Yönetici ana ekranı:**
+  - Tutar sayarak geliyor; "Hareketi azalt" açıksa sayma yok.
+  - Daire şeridi her daire için bir dilim gösteriyor.
+  - Yuvarlak ikonlu hızlı işlemler var.
+  - Koyu kasa karosunda bu ay giren/çıkan ve kasa bakiyesi; yanında onay bekleyen ve geciken sayaçları.
+- **Sakin ana ekranı:** borçsuz durumda onay işaretli kart, hızlı işlemler.
+- **Daireler:** durum sayaçları, durum rengine göre tonlanan daire plakaları.
+- **Kasa:**
+  - Lacivert bakiye kartı, gelir/gider kutucukları.
+  - Tek parça kategori şeridi.
+  - İçerik ekranlarında başlıklar büyük harf yerine normal yazım.
+
+Referans: Behance'teki "property management app" ve "fintech mobile app" aramalarının ilk sonuçları (VANTA, Nivara, Payno). Dribbble ve 21st.dev bu ortamdan açılamadı (bot koruması / görsel sunucusu).
+
 ## Nasıl denenir
 
 Kod bilgisayarınıza geldikten sonra:
