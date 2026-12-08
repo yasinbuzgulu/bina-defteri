@@ -79,3 +79,17 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] TS-05 Kritik akışların ekran testleri: Ödedim (ay seçimi, gönderim, paylaşılan dekont), Geçmiş (dekont menüsü), Kasa onay kartı, Rapor, Ayarlar, LedgerList durumları — 8 ekran/bileşen test dosyası: Ödedim, Ayarlar, Kasa onayı, Geçmiş dekont menüsü, Rapor (paylaşım raporunda daire dökümü yok), dekont-paylaş, LedgerList
 - [x] TS-06 Kalan saf mantık testleri (api.ts içindeki dönüştürücüler, hata eşleme, doğrulayıcılar) + kapsam eşiği (düşürülemez) — tüm src/ ölçülüyor (satır %32 taban), para/ay seçimi %100; dekont dosya yardımcıları test edildi
 - [x] TS-07 Duman testi: web derlemesi + Playwright, ana ekranlar açılıyor ve konsol hatasız (önizleme düzeneği repoya) — `npm run test:e2e`, 14 ekran (yönetici/sakin/oturumsuz), CI'da "duman" işi
+
+## Faz 6 — Güvenlik denetimi (Yasin'in 8 Aralık isteği: yayından önce son adım, açık kalmasın)
+
+Yayın öncesi en son yapılır. Her madde bulgu + düzeltme + (mümkünse) kalıcı test/CI kontrolü ile kapanır. Rapor: `docs/SECURITY.md`.
+
+- [ ] GV-01 Sır taraması: tüm git geçmişi (gitleaks), `.env`/anahtar sızıntısı yok; CI'a sır taraması adımı. Sohbete yazılan Resend anahtarı yenilenip eskisi silinir (Yasin)
+- [ ] GV-02 Supabase: güvenlik advisor'ları sıfır uyarı; her tablo RLS açık; `anon` rolünün hiçbir tabloya erişemediği SQL testi; SECURITY DEFINER fonksiyonlarında `search_path` sabit ve yetki kontrolü
+- [ ] GV-03 RLS saldırı testleri: başka apartman, eski kiracı, sakinin yönetici işlemi, başka dairenin dekontu (Storage), sahte `building_id` ile RPC — her biri "yapamamalı" testi
+- [ ] GV-04 Auth: OTP süresi/uzunluğu, e-posta hız sınırı, oturum süresi, hesap silme; demo hesabın yetkileri yalnız demo apartmanla sınırlı
+- [ ] GV-05 Storage: dekont/fiş/logo kovaları özel, imzalı bağlantı süresi kısa, dosya türü ve boyutu sunucuda da sınırlı
+- [ ] GV-06 Edge Functions ve cron: JWT doğrulama, yalnız yetkili tetikleme, hata mesajlarında veri sızmıyor; Vault sırları yalnız gereken fonksiyonda
+- [ ] GV-07 İstemci: oturum belirteci güvenli depoda (expo-secure-store), derin bağlantı/paylaşım girdileri doğrulanıyor, rapor HTML'inde kaçış, loglarda kişisel veri yok
+- [ ] GV-08 Bağımlılıklar: `npm audit` yüksek/kritik sıfır; CI'da denetim; Dependabot
+- [ ] GV-09 KVKK ve mağaza: veri envanteri, saklama süreleri, gizlilik etiketi tutarlılığı; hukukçu incelemesi için not (Yasin)
