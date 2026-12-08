@@ -80,6 +80,15 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] TS-06 Kalan saf mantık testleri (api.ts içindeki dönüştürücüler, hata eşleme, doğrulayıcılar) + kapsam eşiği (düşürülemez) — tüm src/ ölçülüyor (satır %32 taban), para/ay seçimi %100; dekont dosya yardımcıları test edildi
 - [x] TS-07 Duman testi: web derlemesi + Playwright, ana ekranlar açılıyor ve konsol hatasız (önizleme düzeneği repoya) — `npm run test:e2e`, 14 ekran (yönetici/sakin/oturumsuz), CI'da "duman" işi
 
+## Faz 7 — Raporlar 2 ve canlıya alma (Yasin'in 8 Aralık isteği: "daire daire ay ay tablo", farklı rapor çıktıları, TestFlight)
+
+- [~] RP-03 Rapor şablonu yenilendi (ortak düzen, tipografi, renk; web'de ekran değil rapor yazdırılır) + rapor türü seçimi
+- [ ] RP-04 Aidat çizelgesi (yıllık, daire × ay): ödendi yeşil ✓ / kısmi kehribar ◐ / gecikti kırmızı ✕ / vadesi gelmedi ○; ay ay tahsilat oranı. Kişisel veri: yalnız yönetim (QUESTIONS)
+- [ ] RP-05 Borçlu listesi: açık dönemler, en eski vade, gecikmiş/toplam borç (yalnız yönetim)
+- [ ] RP-06 Daire ekstresi: seçilen dairenin borç-ödeme hareketleri ve yürüyen bakiye (sakinle bire bir paylaşmak için)
+- [ ] RP-07 Yıllık faaliyet raporu (genel kurul): ay ay giren/çıkan/kasa, kategori toplamları, tahsilat oranı; kişisel veri yok
+- [ ] YY-01 TestFlight: EAS projesi, iOS derlemesi, TestFlight'a yükleme (Apple girişi Yasin'de; gönderim Yasin'in onayıyla)
+
 ## Faz 6 — Güvenlik denetimi (Yasin'in 8 Aralık isteği: yayından önce son adım, açık kalmasın)
 
 Yayın öncesi en son yapılır. Her madde bulgu + düzeltme + (mümkünse) kalıcı test/CI kontrolü ile kapanır. Rapor: `docs/SECURITY.md`.
