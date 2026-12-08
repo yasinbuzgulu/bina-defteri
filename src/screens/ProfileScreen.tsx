@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import {
   Building2,
+  EyeOff,
   FileText,
   KeyRound,
   LogOut,
@@ -11,16 +12,21 @@ import {
 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText, BuildingAvatar, ListRow, ListSection, Screen } from '@/components';
+import { AppText, BuildingAvatar, ListRow, ListSection, Screen, useToast } from '@/components';
+import { useBlocks, useBlockUser } from '@/features/announcements/api';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { tr } from '@/i18n/tr';
-import { confirm } from '@/lib/actionSheet';
+import { confirm, showActions } from '@/lib/actionSheet';
 import { spacing } from '@/theme';
 
 /** Profil: hesap, apartmanlar, apartman ayarları (yönetici), hukuki, çıkış. */
 export function ProfileScreen() {
-  const { profile, email, signOut } = useAuth();
+  const { profile, email, signOut, userId } = useAuth();
+  const blocks = useBlocks(userId);
+  const unblock = useBlockUser(userId);
+  const toast = useToast();
+  const blocked = blocks.data ?? [];
   const { memberships, building, isManager, role } = useBuilding();
   const name = `${profile?.ad ?? ''} ${profile?.soyad ?? ''}`.trim();
   return (
@@ -59,6 +65,31 @@ export function ProfileScreen() {
             icon={Building2}
             title={tr.building.addAnother}
             onPress={() => router.push('/apartman-yeni')}
+          />
+        </ListSection>
+      ) : null}
+
+      {blocked.length ? (
+        <ListSection>
+          <ListRow
+            icon={EyeOff}
+            title={tr.announcements.hiddenPeople}
+            value={String(blocked.length)}
+            onPress={() =>
+              showActions(
+                tr.announcements.hiddenPeople,
+                blocked.map((b) => ({
+                  label: `${tr.announcements.unhide}: ${
+                    `${b.profile?.ad ?? ''} ${b.profile?.soyad ?? ''}`.trim() || '—'
+                  }`,
+                  onPress: () =>
+                    unblock.mutate(
+                      { blocked: b.blocked, block: false },
+                      { onSuccess: () => toast(tr.announcements.unhidden) },
+                    ),
+                })),
+              )
+            }
           />
         </ListSection>
       ) : null}

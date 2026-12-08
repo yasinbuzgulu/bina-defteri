@@ -50,7 +50,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] DY-01 duyuru yayınlama (hedef, önemli/sabitle, fotoğraf) — `duyuru-yaz` modalı, özel foto bucket, yazar adı/hedef sunucuda; push sıradaki görevde
 - [x] Push: expo-notifications, token kaydı, `send-push` Edge Function; izin isteği ilk duyuru ekranında gerekçesiyle — push_tokens + send-push deploy edildi; token için `eas init` gerekiyor (BLOCKERS)
 - [x] DY-02 duyuru akışı, okundu, rozet, okunma sayısı — ekran görülünce okundu, sekme rozeti, yönetimde "n/m kişi okudu"
-- [ ] DY-03 şikâyet et + kişiyi gizle, yöneticinin duyuru kaldırması
+- [x] DY-03 şikâyet et + kişiyi gizle, yöneticinin duyuru kaldırması — "…" menüsü: bildir, kişiyi gizle (Profil > Gizlenen kişiler), kaldır; migration 010 RLS düzeltmesi
 - [ ] DY-04 duyuru yetkisi ver/al
 - [ ] AD-05 borç hatırlatma (pg_cron ya da zamanlanmış Edge Function, ayda en fazla 2)
 - [ ] GR-02 hesap silme (yöneticilik devri kontrolü dahil)

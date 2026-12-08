@@ -101,7 +101,7 @@ export function useResidentHome(buildingId: string | undefined, userId: string |
       if (occ.error) throw occ.error;
       if (!occ.data || !occ.data.unit) return null;
       const unitId = occ.data.unit_id;
-      const [balance, charges, payments, ann] = await Promise.all([
+      const [balance, charges, payments, ann, blocks] = await Promise.all([
         supabase.from('unit_balances').select('*').eq('unit_id', unitId).maybeSingle(),
         supabase
           .from('charge_balances')
@@ -117,16 +117,18 @@ export function useResidentHome(buildingId: string | undefined, userId: string |
           .eq('building_id', buildingId!)
           .is('kaldirildi_at', null)
           .order('created_at', { ascending: false })
-          .limit(1)
-          .maybeSingle(),
+          .limit(10),
+        supabase.from('blocks').select('blocked').eq('blocker', userId!),
       ]);
       if (charges.error) throw charges.error;
+      const hidden = new Set((blocks.data ?? []).map((b) => b.blocked));
+      const visible = (ann.data ?? []).filter((a) => !a.yazar || !hidden.has(a.yazar));
       return {
         occupancy: occ.data as ResidentHome['occupancy'],
         balance: balance.data ?? null,
         openCharges: charges.data ?? [],
         pendingPayments: payments.data ?? [],
-        lastAnnouncement: ann.data ?? null,
+        lastAnnouncement: visible[0] ?? null,
       };
     },
   });

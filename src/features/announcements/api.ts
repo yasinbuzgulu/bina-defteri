@@ -95,7 +95,7 @@ export function useUnreadAnnouncements(buildingId: string | undefined, userId: s
     queryKey: ['announcements', buildingId, 'unread', userId],
     enabled: !!buildingId && !!userId,
     queryFn: async (): Promise<string[]> => {
-      const [anns, reads] = await Promise.all([
+      const [anns, reads, blocks] = await Promise.all([
         supabase
           .from('announcements')
           .select('id, yazar')
@@ -104,11 +104,15 @@ export function useUnreadAnnouncements(buildingId: string | undefined, userId: s
           .order('created_at', { ascending: false })
           .limit(100),
         supabase.from('announcement_reads').select('announcement_id').eq('user_id', userId!),
+        supabase.from('blocks').select('blocked').eq('blocker', userId!),
       ]);
       if (anns.error) throw anns.error;
       if (reads.error) throw reads.error;
       const read = new Set(reads.data.map((r) => r.announcement_id));
-      return anns.data.filter((a) => a.yazar !== userId && !read.has(a.id)).map((a) => a.id);
+      const hidden = new Set((blocks.data ?? []).map((b) => b.blocked));
+      return anns.data
+        .filter((a) => a.yazar !== userId && !read.has(a.id) && !(a.yazar && hidden.has(a.yazar)))
+        .map((a) => a.id);
     },
   });
 }
@@ -170,6 +174,95 @@ export function useReadStats(buildingId: string | undefined, enabled: boolean) {
           return new Set(ids.filter((u) => u && u !== a.yazar)).size;
         },
       };
+    },
+  });
+}
+
+/** DY-03: engellediğim kişiler (duyuruları bana gösterilmez). */
+export function useBlocks(userId: string | null) {
+  return useQuery({
+    queryKey: ['blocks', userId],
+    enabled: !!userId,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('blocks')
+        .select('blocked, profile:profiles!blocks_blocked_fkey(ad, soyad)')
+        .eq('blocker', userId!);
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+function useInvalidateAnnouncements() {
+  const qc = useQueryClient();
+  return () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: ['announcements'] }),
+      qc.invalidateQueries({ queryKey: ['blocks'] }),
+      qc.invalidateQueries({ queryKey: ['dashboard'] }),
+    ]);
+}
+
+/** DY-03: "Uygunsuz içerik bildir" — yönetim şikâyeti görür. */
+export function useReportAnnouncement(userId: string | null) {
+  return useMutation({
+    mutationFn: async (v: { announcementId: string; buildingId: string; neden: string }) => {
+      const { error } = await supabase.from('reports').insert({
+        announcement_id: v.announcementId,
+        building_id: v.buildingId,
+        reporter: userId!,
+        neden: v.neden.slice(0, 500),
+      });
+      // aynı duyuruyu ikinci kez bildirmek hata değildir
+      if (error && error.code !== '23505') throw error;
+    },
+  });
+}
+
+/** DY-03: "Bu kişinin duyurularını gizle" / geri al. */
+export function useBlockUser(userId: string | null) {
+  const invalidate = useInvalidateAnnouncements();
+  return useMutation({
+    mutationFn: async (v: { blocked: string; block: boolean }) => {
+      const { error } = v.block
+        ? await supabase.from('blocks').insert({ blocker: userId!, blocked: v.blocked })
+        : await supabase.from('blocks').delete().eq('blocker', userId!).eq('blocked', v.blocked);
+      if (error && error.code !== '23505') throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** DY-03: yönetim (ya da yazar) duyuruyu kaldırır; kayıt silinmez, gizlenir. */
+export function useRemoveAnnouncement() {
+  const invalidate = useInvalidateAnnouncements();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from('announcements')
+        .update({ kaldirildi_at: new Date().toISOString() })
+        .eq('id', id);
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Yönetim için duyuru başına şikâyet sayısı. */
+export function useReportCounts(buildingId: string | undefined, enabled: boolean) {
+  return useQuery({
+    queryKey: ['announcements', buildingId, 'reports'],
+    enabled: !!buildingId && enabled,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('reports')
+        .select('announcement_id')
+        .eq('building_id', buildingId!);
+      if (error) throw error;
+      const m = new Map<string, number>();
+      for (const r of data) m.set(r.announcement_id, (m.get(r.announcement_id) ?? 0) + 1);
+      return m;
     },
   });
 }
