@@ -42,3 +42,31 @@ describe('dekont dosyası', () => {
     expect(receiptFileName('a/b/1.pdf', '2026-12-05')).toBe('dekont-2026-12-05.pdf');
   });
 });
+
+describe('openPeriods kenar durumları', () => {
+  it('kalanı boş olan kalemi atlar', () => {
+    expect(openPeriods([{ donem: '2026-12', son_odeme: '2026-12-10', kalan: null }])).toEqual([]);
+  });
+
+  it('geçersiz dönemde son ödeme ayına düşer; ikisi de yoksa atlar', () => {
+    expect(
+      openPeriods([
+        { donem: 'eski', son_odeme: '2026-11-20', kalan: 500 },
+        { donem: null, son_odeme: null, kalan: 700 },
+      ]),
+    ).toEqual([{ donem: '2026-11', kalan: 500 }]);
+  });
+
+  it('aynı aydaki kalemleri toplar ve ayları eskiden yeniye sıralar', () => {
+    expect(
+      openPeriods([
+        { donem: '2026-12', son_odeme: null, kalan: 100 },
+        { donem: '2026-10', son_odeme: null, kalan: 300 },
+        { donem: null, son_odeme: '2026-12-31', kalan: 50 },
+      ]),
+    ).toEqual([
+      { donem: '2026-10', kalan: 300 },
+      { donem: '2026-12', kalan: 150 },
+    ]);
+  });
+});

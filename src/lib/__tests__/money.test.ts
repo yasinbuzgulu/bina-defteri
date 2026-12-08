@@ -61,3 +61,9 @@ describe('sumKurus', () => {
     expect(sumKurus([])).toBe(0);
   });
 });
+
+describe('parseMoney taşma', () => {
+  it('güvenli tam sayıyı aşan tutarı reddeder', () => {
+    expect(parseMoney('99999999999999999')).toBeNull();
+  });
+});

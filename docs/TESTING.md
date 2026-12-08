@@ -60,6 +60,14 @@ it('seçilen ayları submit_payment ile iletir', async () => {
 - Yerel diyaloglar (eylem menüsü, metin sorusu, uyarı) `captureDialogs()` ile yakalanır (`src/test/dialogs.ts`); `src/lib/actionSheet.ts` gerçekten çalışır.
 - `jest.mock` fabrikasında değişen dönüş değeri için `mock` önekli bir değişken kullanın (ör. `mockPicked`); `jest.fn()` taklitleri her testten sonra `restoreAllMocks` ile sıfırlanır.
 
+## Kapsam eşiği
+
+`npm run check` ve CI testleri `--coverage` ile koşar; eşik altına düşerse kırmızı yanar (`package.json > jest.coverageThreshold`).
+
+- Tüm `src/` sayılır (yalnız testlerin yüklediği dosyalar değil). 2026-12-08 tabanı: satır %32, dal %30, fonksiyon %25.
+- Para (`src/lib/money.ts`) ve ay seçimi (`src/features/cash/periods.ts`) %100; rapor HTML'i ve paylaşılan dosya denetimi satırda %100.
+- Eşik **yalnız yükselir**. Yeni testler oranı artırdıysa aynı commit'te eşiği yeni değerin bir altına çekin.
+
 ## Veritabanı testleri
 
 ```bash

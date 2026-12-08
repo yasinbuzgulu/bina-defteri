@@ -71,7 +71,7 @@
     "build:web": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-web.mts",
     "test:db": "bash scripts/test-db.sh",
     "db:start": "supabase db start",
-    "check": "npm run typecheck && npm run lint && npm test -- --ci"
+    "check": "npm run typecheck && npm run lint && npm test -- --ci --coverage --coverageReporters=text-summary"
   },
   "private": true,
   "jest": {
@@ -94,6 +94,39 @@
     },
     "setupFilesAfterEnv": [
       "<rootDir>/src/test/setupAfterEnv.ts"
-    ]
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/**/__tests__/**",
+      "!src/test/**",
+      "!src/lib/database.types.ts",
+      "!src/**/*.d.ts"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "statements": 30,
+        "branches": 30,
+        "functions": 25,
+        "lines": 32
+      },
+      "./src/lib/money.ts": {
+        "statements": 100,
+        "branches": 100,
+        "functions": 100,
+        "lines": 100
+      },
+      "./src/features/cash/periods.ts": {
+        "statements": 100,
+        "branches": 100,
+        "functions": 100,
+        "lines": 100
+      },
+      "./src/features/report/html.ts": {
+        "lines": 100
+      },
+      "./src/features/share/sharedFile.ts": {
+        "lines": 100
+      }
+    }
   }
 }
