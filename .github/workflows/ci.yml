@@ -1,0 +1,48 @@
+# Her push ve PR'da: tip kontrolü, lint, birim/ekran testleri (kapsam eşiğiyle) ve veritabanı testleri.
+# Bir özellik ya da refactor eski davranışı bozarsa burada kırmızı yanar; kırmızıyken birleştirme yapılmaz.
+name: Kontroller
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uygulama:
+    name: Tip, lint, testler
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test -- --ci --coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kapsam-raporu
+          path: coverage/lcov-report
+          retention-days: 14
+
+  veritabani:
+    name: Veritabanı ve RLS testleri
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx supabase db start
+      - run: npm run test:db
