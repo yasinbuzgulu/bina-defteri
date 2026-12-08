@@ -4,7 +4,7 @@ _Son güncelleme: 8 Aralık 2026, gece oturumu_
 
 ## ⚠️ Önce bu: kod henüz GitHub'da değil
 
-Oturumun GitHub token'ı geçersiz olduğu için repo oluşturulamadı ve push yapılamadı. **Tüm iş bu bulut oturumunun içinde, yerel git reposunda commit'li duruyor** (`main` dalı, 13+ commit). Konteyner kapanırsa kaybolabilir.
+Oturumun GitHub token'ı geçersiz olduğu için repo oluşturulamadı ve push yapılamadı. **Tüm iş bu bulut oturumunun içinde, yerel git reposunda commit'li duruyor** (`main` dalı, 23+ commit). Konteyner kapanırsa kaybolabilir.
 
 1. https://claude.ai/connect-github → GitHub'ı yeniden bağlayın (Claude GitHub App kurulu olsun).
 2. GitHub'da boş, özel `bina-defteri` reposunu oluşturun.
@@ -12,7 +12,7 @@ Oturumun GitHub token'ı geçersiz olduğu için repo oluşturulamadı ve push y
 
 iPhone'da denemek için kodun bilgisayarınızda olması gerekiyor; bu yüzden bu adım en öncelikli.
 
-## Ne bitti (Faz 0 + Faz 1 tamam)
+## Ne bitti (Faz 0 + Faz 1 + Faz 2 tamam)
 
 | Kod | Ne |
 | --- | --- |
@@ -23,9 +23,15 @@ iPhone'da denemek için kodun bilgisayarınızda olması gerekiyor; bu yüzden b
 | AP-01…04 | 3 adımlı kurulum sihirbazı (logo yükleme), toplu/tek daire ekleme, daireye özel aidat, apartman ayarları, apartman seçici |
 | DV-01…04 | Davet oluştur + paylaş/kopyala/iptal, kodla ya da `binadefteri://davet/KOD` ile katılma, taşındı işaretleme, uygulamasız sakin |
 | Sekmeler | Yönetici: Ana sayfa · Daireler · Kasa · Duyurular · Profil — Sakin: Ana sayfa · Geçmiş · Duyurular · Profil (iOS'ta yerel sekme çubuğu, SF Symbols) |
+| AD-01 | Aylık aidat: tek dokunuşla oluşturma + ayarlarda açılırsa her ayın 1'inde otomatik (pg_cron, 03:05 UTC) |
+| AD-02 | Ek borç (asansör, boya vb.): bir, birkaç ya da tüm dairelere |
+| AD-03 | Tahsilat ekranı: tutar, yöntem, tarih, ödeyen; en eski borçtan başlayarak dağıtım, fazlası alacak; iptal (kayıt silinmez) |
+| AD-04 | Sakin "Ödedim" + dekont fotoğrafı → yönetici Kasa'da onaylar/reddeder (neden yazar) |
+| GD-01 | Gider ekleme (kategori, fiş fotoğrafı; özel depolama, 10 dk'lık imzalı bağlantı) |
+| GD-02 | Kasa: ay seçimi, ay sonu bakiye, gider dağılımı çubukları; sakin "Kasa özeti" (yalnız toplamlar, ayarla açılır/kapanır) |
 | Bonus | Yönetici ana ekranı (ay tahsilatı, gecikenler), daire defteri, Kasa'da "Ödedim" onay/ret, sakin ana ekranı (borç, IBAN kopyala), Geçmiş |
 
-Ekran görüntüleri (web önizleme, gerçek demo verisi): `docs/screenshots/combo1.png`, `combo2.png`, `combo3.png`, `yonetici-ana.png`.
+Ekran görüntüleri (web önizleme, gerçek demo verisi): `docs/screenshots/combo1.png`, `combo2.png`, `combo3.png`, `yonetici-ana.png`, `combo4-kasa.png` (Kasa ve sakin kasa özeti).
 
 ## Nasıl denenir
 
@@ -57,11 +63,10 @@ Kontroller: `npx tsc --noEmit`, `npm run lint`, `npm test` — hepsi temiz.
 
 1. **GitHub'ı bağlayın** (yukarıda) — en önemlisi.
 2. **Supabase e-posta şablonu** (5 dk): Magic Link ve Confirm signup şablonuna `{{ .Token }}` ekleyin; gerçek kullanıcılar için kendi SMTP'nizi bağlayın.
-3. İsterseniz orijinal ikon/logo PNG'lerini `assets/icon.png`, `assets/logo.png` üzerine koyun (şu an tasarımınızdan yeniden çizilmiş SVG'den üretildi).
-4. `docs/QUESTIONS.md` — 9 varsayım (bundle ID, davet alan adı vb.); itirazınız varsa altına yazın.
+3. `docs/QUESTIONS.md` — 9 varsayım (bundle ID, davet alan adı vb.); itirazınız varsa altına yazın.
 
-## Sırada (Faz 2 — para)
+## Sırada (Faz 3 — duyurular ve yayın)
 
-AD-01 otomatik aidat, AD-02 ek borç, AD-03 ödeme kaydetme ekranı, AD-04 sakin "Ödedim" + dekont, GD-01 gider ekleme, GD-02 ay seçimli özet. Zamanlanmış devam görevleri bu oturuma kurulu (03:40 ve 08:50 UTC).
+DY-01…04 duyuru yayınlama/okundu/şikâyet, push bildirimleri, AD-05 borç hatırlatma, GR-02 hesap silme, hukuki metinler, statik site, `eas.json`. Zamanlanmış devam görevleri bu oturuma kurulu (03:40 ve 08:50 UTC).
 
 _Not: Gerçek iOS uygulamalarından ekran referansı aramak için UXKIN aracı bağlı ama arama ücretli plan istiyor (https://uxkin.com/choose-plan); bu gece kendi iOS tasarım kurallarımızla ilerledim._

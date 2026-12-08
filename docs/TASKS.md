@@ -43,7 +43,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] DB-01 yönetici ana ekranı + Daireler listesi filtreleri (Tümü / Borçlu / Boş)
 - [x] DB-02 sakin ana ekranı (borç kartı, IBAN kopyala) + Geçmiş sekmesi
 - [x] Daire detay ekranı: sakinler (geçmiş dahil), borç/ödeme defteri
-- [ ] Faz 2 sonu: MORNING.md güncelle
+- [x] Faz 2 sonu: MORNING.md güncelle — Faz 2 özeti ve combo4-kasa.png eklendi
 
 ## Faz 3 — Duyurular ve yayın hazırlığı
 
