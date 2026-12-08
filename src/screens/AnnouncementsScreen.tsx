@@ -1,17 +1,17 @@
 import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Ellipsis, Megaphone, SquarePen, Users } from 'lucide-react-native';
+import { Ellipsis, Eye, Flag, Megaphone, Pin, SquarePen, Users } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import {
   AppText,
-  Badge,
   Card,
   EmptyState,
   ErrorState,
   HeaderIconButton,
   Icon,
+  PersonAvatar,
   Screen,
   SkeletonList,
   useToast,
@@ -164,66 +164,129 @@ export function AnnouncementsScreen() {
         />
       </Screen>
     );
-  return (
-    <Screen refreshing={q.isRefetching} onRefresh={() => q.refetch()}>
-      {header}
-      <PushPrompt />
-      <View style={styles.list}>
-        {list.map((a) => (
-          <Card key={a.id} style={styles.card}>
-            <View style={styles.meta}>
-              <View style={styles.metaLeft}>
-                {unreadSet.has(a.id) ? (
+  const pinned = list.filter((a) => a.onemli);
+  const rest = list.filter((a) => !a.onemli);
+  const renderCard = (a: Tables<'announcements'>) => {
+    const isUnread = unreadSet.has(a.id);
+    const author = a.yazar_ad || tr.role.yonetici;
+    const audience = isManager && stats.data ? stats.data.audience(a) : 0;
+    const readCount = audience > 0 ? stats.data!.readCount(a.id) : 0;
+    const reportCount = isManager ? (reports.data?.get(a.id) ?? 0) : 0;
+    const targeted = isManager && a.hedef_unit_ids?.length;
+    const hasFooter = audience > 0 || reportCount > 0 || targeted;
+    return (
+      <Card
+        key={a.id}
+        style={[styles.card, a.onemli ? { borderWidth: 1, borderColor: colors.danger + '40' } : {}]}
+      >
+        <View style={styles.meta}>
+          <PersonAvatar name={author} size={36} />
+          <View style={styles.metaText}>
+            <AppText variant="subhead" weight="600" numberOfLines={1}>
+              {author}
+            </AppText>
+            <AppText variant="caption" color="textTertiary">
+              {formatDate(a.created_at)}
+            </AppText>
+          </View>
+          {isUnread ? (
+            <View
+              style={[styles.newPill, { backgroundColor: colors.primary }]}
+              accessibilityLabel={tr.announcements.unread}
+            >
+              <AppText variant="caption" weight="700" color="onPrimary">
+                {tr.announcements.newLabel}
+              </AppText>
+            </View>
+          ) : null}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr.announcements.more}
+            hitSlop={hitSlop}
+            onPress={() => openActions(a)}
+            style={styles.more}
+          >
+            <Icon icon={Ellipsis} size={20} color="textTertiary" />
+          </Pressable>
+        </View>
+        <AppText variant={a.onemli ? 'title3' : 'headline'} style={styles.title}>
+          {a.baslik}
+        </AppText>
+        {a.metin ? (
+          <AppText variant="body" color="textSecondary">
+            {a.metin}
+          </AppText>
+        ) : null}
+        {a.foto_url ? <AnnouncementPhoto path={a.foto_url} /> : null}
+        {hasFooter ? (
+          <View style={[styles.footer, { borderTopColor: colors.hairline }]}>
+            {audience > 0 ? (
+              <View style={styles.readRow}>
+                <Icon icon={Eye} size={14} color="textTertiary" />
+                <View style={[styles.readTrack, { backgroundColor: colors.surfaceMuted }]}>
                   <View
-                    style={[styles.dot, { backgroundColor: colors.primary }]}
-                    accessibilityLabel={tr.announcements.unread}
+                    style={[
+                      styles.readFill,
+                      {
+                        backgroundColor: colors.primary,
+                        width: `${Math.min(100, (readCount / audience) * 100)}%`,
+                      },
+                    ]}
                   />
-                ) : null}
-                <AppText variant="footnote" color="textTertiary" style={styles.metaText}>
-                  {`${a.yazar_ad || tr.role.yonetici} · ${formatDate(a.created_at)}`}
+                </View>
+                <AppText variant="footnote" color="textSecondary" tabular>
+                  {tr.announcements.readBy(readCount, audience)}
                 </AppText>
               </View>
-              {a.onemli ? <Badge status="gecikti" label={tr.announcements.important} /> : null}
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={tr.announcements.more}
-                hitSlop={hitSlop}
-                onPress={() => openActions(a)}
-                style={styles.more}
-              >
-                <Icon icon={Ellipsis} size={20} color="textTertiary" />
-              </Pressable>
-            </View>
-            <AppText variant="headline">{a.baslik}</AppText>
-            {a.metin ? (
-              <AppText variant="body" color="textSecondary">
-                {a.metin}
-              </AppText>
             ) : null}
-            {a.foto_url ? <AnnouncementPhoto path={a.foto_url} /> : null}
-            {isManager && reports.data?.get(a.id) ? (
-              <AppText variant="footnote" color="danger" style={styles.reads}>
-                {tr.announcements.reportCount(reports.data.get(a.id)!)}
-              </AppText>
+            {reportCount > 0 ? (
+              <View style={styles.readRow}>
+                <Icon icon={Flag} size={14} color="danger" />
+                <AppText variant="footnote" color="danger">
+                  {tr.announcements.reportCount(reportCount)}
+                </AppText>
+              </View>
             ) : null}
-            {isManager && stats.data && stats.data.audience(a) > 0 ? (
-              <AppText variant="footnote" color="textTertiary" style={styles.reads}>
-                {tr.announcements.readBy(stats.data.readCount(a.id), stats.data.audience(a))}
-              </AppText>
-            ) : null}
-            {isManager && a.hedef_unit_ids?.length ? (
-              <View style={styles.target}>
+            {targeted ? (
+              <View style={styles.readRow}>
                 <Icon icon={Users} size={14} color="textTertiary" />
-                <AppText variant="footnote" color="textTertiary">
+                <AppText variant="footnote" color="textTertiary" style={styles.flex}>
                   {tr.announcements.forUnits(
-                    a.hedef_unit_ids.map((id) => unitName.get(id) ?? '?').join(', '),
+                    a.hedef_unit_ids!.map((id) => unitName.get(id) ?? '?').join(', '),
                   )}
                 </AppText>
               </View>
             ) : null}
-          </Card>
-        ))}
-      </View>
+          </View>
+        ) : null}
+      </Card>
+    );
+  };
+  return (
+    <Screen refreshing={q.isRefetching} onRefresh={() => q.refetch()}>
+      {header}
+      <PushPrompt />
+      {pinned.length ? (
+        <View style={styles.group}>
+          <View style={styles.groupHead}>
+            <Icon icon={Pin} size={16} color="danger" />
+            <AppText variant="headline" accessibilityRole="header">
+              {tr.announcements.pinnedTitle}
+            </AppText>
+          </View>
+          {pinned.map(renderCard)}
+        </View>
+      ) : null}
+      {rest.length ? (
+        <View style={styles.group}>
+          {pinned.length ? (
+            <AppText variant="headline" accessibilityRole="header" style={styles.groupHead}>
+              {tr.announcements.allTitle}
+            </AppText>
+          ) : null}
+          {rest.map(renderCard)}
+        </View>
+      ) : null}
     </Screen>
   );
 }
@@ -243,19 +306,34 @@ function AnnouncementPhoto({ path }: { path: string }) {
 }
 
 const styles = StyleSheet.create({
-  metaLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs + 2, flex: 1 },
-  metaText: { flexShrink: 1 },
-  dot: { width: 8, height: 8, borderRadius: 4 },
-  reads: { marginTop: spacing.xs },
-  more: { minWidth: 32, minHeight: 32, alignItems: 'flex-end', justifyContent: 'center' },
-  photo: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.md, marginTop: spacing.sm },
-  target: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs },
-  list: { gap: spacing.md },
-  card: { gap: spacing.xs + 2 },
-  meta: {
+  group: { gap: spacing.md, marginBottom: spacing.xxl },
+  groupHead: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: spacing.xs + 2,
+    marginLeft: spacing.xs,
+  },
+  card: { gap: spacing.xs + 2 },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs },
+  metaText: { flex: 1 },
+  newPill: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.pill },
+  more: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    marginVertical: -spacing.sm,
+  },
+  title: { marginTop: spacing.xxs },
+  photo: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.md, marginTop: spacing.sm },
+  footer: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    marginTop: spacing.sm,
+    paddingTop: spacing.md,
     gap: spacing.sm,
   },
+  readRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  readTrack: { flex: 1, height: 6, borderRadius: 3, overflow: 'hidden' },
+  readFill: { height: 6, borderRadius: 3 },
+  flex: { flex: 1 },
 });
