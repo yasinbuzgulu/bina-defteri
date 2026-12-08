@@ -60,6 +60,9 @@ Ekran görüntüleri (web önizleme, gerçek demo verisi): `docs/screenshots/com
   - Tek parça kategori şeridi.
   - İçerik ekranlarında başlıklar büyük harf yerine normal yazım.
 
+- **Duyurular:** yazar avatarı, "Önemli" duyurular sabit bölümde, yeni olanlarda "Yeni" etiketi, yöneticiye okunma çubuğu ("6/10 kişi okudu"). Görüntü: `docs/screenshots/v2-duyuru-profil.png`.
+- **Profil:** lacivert kimlik kartı (baş harf avatarı, rol · apartman, e-posta, biçimli telefon, "Bilgilerimi düzenle"); ayarlar listesi iOS düzeninde kaldı.
+
 Referans: Behance'teki "property management app" ve "fintech mobile app" aramalarının ilk sonuçları (VANTA, Nivara, Payno). Dribbble ve 21st.dev bu ortamdan açılamadı (bot koruması / görsel sunucusu).
 
 ## Nasıl denenir
