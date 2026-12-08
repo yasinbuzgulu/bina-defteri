@@ -1,7 +1,7 @@
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
-import { Copy, DoorClosed, Megaphone } from 'lucide-react-native';
+import { Copy, DoorClosed, Megaphone, Wallet } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import {
@@ -14,6 +14,8 @@ import {
   ErrorState,
   HeroCard,
   Icon,
+  ListRow,
+  ListSection,
   Screen,
   Skeleton,
   chargeTitle,
@@ -246,6 +248,19 @@ export default function ResidentHome() {
               {d.lastAnnouncement.metin}
             </AppText>
           </Card>
+        </View>
+      ) : null}
+
+      {building?.sakin_kasa_gorur ? (
+        <View style={styles.section}>
+          <ListSection>
+            <ListRow
+              icon={Wallet}
+              title={tr.cash.seeSummary}
+              subtitle={tr.cash.seeSummaryBody}
+              onPress={() => router.push('/sakin/ana/kasa')}
+            />
+          </ListSection>
         </View>
       ) : null}
     </Screen>

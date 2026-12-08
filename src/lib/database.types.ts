@@ -995,6 +995,7 @@ export type Database = {
         Returns: number;
       };
       approve_payment: { Args: { p_payment: string }; Returns: undefined };
+      cash_summary: { Args: { p_building: string; p_donem: string }; Returns: Json };
       cancel_charge: { Args: { p_charge: string }; Returns: undefined };
       cancel_invite: { Args: { p_kod: string }; Returns: undefined };
       cancel_payment: { Args: { p_payment: string }; Returns: undefined };

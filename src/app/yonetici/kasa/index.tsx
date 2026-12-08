@@ -2,17 +2,15 @@ import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { ArrowDownLeft, Plus, Receipt } from 'lucide-react-native';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import {
-  AppText,
   Button,
-  Card,
   ErrorState,
   HeaderIconButton,
   ListRow,
   ListSection,
-  MoneyText,
   Screen,
   SkeletonList,
   useToast,
@@ -21,37 +19,53 @@ import { useBuilding } from '@/features/building/BuildingProvider';
 import {
   receiptUrl,
   useApprovePayment,
+  useCashMonth,
   useCashSummary,
   useRejectPayment,
   type PendingPayment,
 } from '@/features/cash/api';
+import { CashMonthCard, CategoryBars, MonthSwitcher } from '@/features/cash/CashMonthCard';
 import { tr } from '@/i18n/tr';
 import { askText } from '@/lib/actionSheet';
-import { formatDate, formatPeriod } from '@/lib/date';
+import { currentPeriod, formatDate } from '@/lib/date';
 import { errorMessage } from '@/lib/errors';
 import { formatMoney } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
 
-/** Kasa: bu ayın gelir-gideri, kasa bakiyesi, onay bekleyen "Ödedim" bildirimleri (GD-02/AD-04 iskeleti). */
+/** Kasa (GD-02): ay seçimi, ay sonu kasa bakiyesi, gider dağılımı, onay bekleyenler, ayın giderleri. */
 export default function Cash() {
   const { building } = useBuilding();
-  const q = useCashSummary(building?.id);
-  const { colors } = useTheme();
-  if (q.isPending)
+  const [donem, setDonem] = useState(currentPeriod);
+  const month = useCashMonth(building?.id, donem, true);
+  const pending = useCashSummary(building?.id);
+  if (month.isPending || pending.isPending)
     return (
       <Screen>
         <SkeletonList rows={5} />
       </Screen>
     );
-  if (q.error)
+  if (month.error || pending.error)
     return (
       <Screen>
-        <ErrorState error={q.error} onRetry={() => q.refetch()} />
+        <ErrorState
+          error={month.error ?? pending.error}
+          onRetry={() => {
+            month.refetch();
+            pending.refetch();
+          }}
+        />
       </Screen>
     );
-  const d = q.data;
+  const d = month.data;
+  const expenses = d.expenses ?? [];
   return (
-    <Screen refreshing={q.isRefetching} onRefresh={() => q.refetch()}>
+    <Screen
+      refreshing={month.isRefetching && !month.isPlaceholderData}
+      onRefresh={() => {
+        month.refetch();
+        pending.refetch();
+      }}
+    >
       <Stack.Screen
         options={{
           headerRight: () => (
@@ -63,43 +77,21 @@ export default function Cash() {
           ),
         }}
       />
-      <Card style={styles.summary}>
-        <AppText variant="footnote" color="textSecondary" weight="600">
-          {tr.cash.balance.toLocaleUpperCase('tr-TR')}
-        </AppText>
-        <MoneyText kurus={d.balance} variant="amount" color={d.balance < 0 ? 'danger' : 'text'} />
-        <View style={[styles.split, { borderTopColor: colors.hairline }]}>
-          <View style={styles.splitCol}>
-            <AppText variant="footnote" color="textSecondary">
-              {`${formatPeriod(d.donem)} · ${tr.cash.income}`}
-            </AppText>
-            <MoneyText
-              kurus={d.monthIncome}
-              variant="amountSmall"
-              color="success"
-              decimals={false}
-            />
-          </View>
-          <View style={styles.splitCol}>
-            <AppText variant="footnote" color="textSecondary">
-              {`${formatPeriod(d.donem)} · ${tr.cash.expense}`}
-            </AppText>
-            <MoneyText kurus={d.monthExpense} variant="amountSmall" decimals={false} />
-          </View>
-        </View>
-      </Card>
-
-      {d.pending.length ? (
+      {pending.data.pending.length ? (
         <ListSection header={tr.cash.pendingTitle}>
-          {d.pending.map((p) => (
+          {pending.data.pending.map((p) => (
             <PendingRow key={p.id} p={p} buildingId={building!.id} />
           ))}
         </ListSection>
       ) : null}
 
-      <ListSection header={tr.cash.recentExpenses}>
-        {d.recentExpenses.length ? (
-          d.recentExpenses.map((e) => (
+      <MonthSwitcher donem={donem} onChange={setDonem} />
+      <CashMonthCard data={d} />
+      <CategoryBars data={d} />
+
+      <ListSection header={tr.cash.monthExpenses}>
+        {expenses.length ? (
+          expenses.map((e) => (
             <ListRow
               key={e.id}
               icon={Receipt}
@@ -213,14 +205,6 @@ function PendingRow({
 }
 
 const styles = StyleSheet.create({
-  summary: { gap: spacing.xs, marginBottom: spacing.xxl },
-  split: {
-    flexDirection: 'row',
-    borderTopWidth: StyleSheet.hairlineWidth,
-    marginTop: spacing.md,
-    paddingTop: spacing.md,
-  },
-  splitCol: { flex: 1, gap: 2 },
   pending: { paddingBottom: spacing.md },
   actions: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg },
   action: { flex: 1 },

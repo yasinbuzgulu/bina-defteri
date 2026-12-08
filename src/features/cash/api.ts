@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { currentPeriod, periodOf } from '@/lib/date';
+import { z } from 'zod';
+
+import { addMonths, currentPeriod, periodOf } from '@/lib/date';
 import { supabase, type Tables } from '@/lib/supabase';
 
 /** AD-01: dönemin aidatını tüm dairelere yazar (aynı dönem ikinci kez oluşturulamaz). */
@@ -77,6 +79,51 @@ export function useCashSummary(buildingId: string | undefined) {
         pending: (pending.data ?? []) as PendingPayment[],
         recentExpenses: exps.slice(0, 5),
       };
+    },
+  });
+}
+
+const monthSchema = z.object({
+  donem: z.string(),
+  gelir: z.number().int(),
+  gider: z.number().int(),
+  bakiye: z.number().int(),
+  aidat_beklenen: z.number().int(),
+  kategoriler: z.array(
+    z.object({
+      kategori: z.enum(['temizlik', 'elektrik', 'su', 'asansor', 'bahce', 'tamirat', 'diger']),
+      tutar: z.number().int(),
+    }),
+  ),
+});
+export type CashMonth = z.infer<typeof monthSchema> & { expenses: Tables<'expenses'>[] | null };
+
+/**
+ * GD-02: seçilen ayın gelir-gider özeti (yalnız toplamlar, `cash_summary` RPC'si).
+ * Yönetici için o ayın gider kayıtları da gelir; sakin yalnız toplamları görür.
+ */
+export function useCashMonth(buildingId: string | undefined, donem: string, withExpenses: boolean) {
+  return useQuery({
+    queryKey: ['dashboard', buildingId, 'cash-month', donem, withExpenses],
+    enabled: !!buildingId,
+    placeholderData: (prev) => prev,
+    queryFn: async (): Promise<CashMonth> => {
+      const [summary, expenses] = await Promise.all([
+        supabase.rpc('cash_summary', { p_building: buildingId!, p_donem: donem }),
+        withExpenses
+          ? supabase
+              .from('expenses')
+              .select('*')
+              .eq('building_id', buildingId!)
+              .is('iptal_at', null)
+              .gte('tarih', `${donem}-01`)
+              .lt('tarih', `${addMonths(donem, 1)}-01`)
+              .order('tarih', { ascending: false })
+          : Promise.resolve({ data: null, error: null }),
+      ]);
+      if (summary.error) throw summary.error;
+      if (expenses.error) throw expenses.error;
+      return { ...monthSchema.parse(summary.data), expenses: expenses.data };
     },
   });
 }
