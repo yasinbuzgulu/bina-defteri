@@ -33,3 +33,12 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
 - **Yasin'den (2 dk):** bilgisayarınızda proje klasöründe `npx eas-cli@latest init` çalıştırın (projectId `app.json`'a yazılır), commit edin. O zamana kadar uygulama izin kartını gösterir ama token kaydetmez; hiçbir şey bozulmaz.
 - İsteğe bağlı: Expo hesabında "Enhanced push security" açarsanız bir Access Token üretip Supabase > Edge Functions > Secrets'a `EXPO_ACCESS_TOKEN` olarak ekleyin.
 - Not: Expo Go'da iOS push çalışır; Android'de SDK 53'ten beri yalnız development build ile.
+
+## EAS build (iPhone'a kurulum) — EXPO_TOKEN yok
+- `eas.json` hazır: `preview` (internal dağıtım, iPhone'unuza doğrudan kurulur) ve `production` (App Store, build numarası otomatik artar; sürüm kaynağı EAS sunucusu).
+- Bu konteynerde Expo hesabı ve Apple geliştirici hesabı olmadığı için build denenmedi.
+- **Yasin'den:** bilgisayarınızda proje klasöründe sırayla:
+  1. `npx eas-cli@latest login` ve `npx eas-cli@latest init` (yukarıdaki push maddesini de çözer)
+  2. `npx eas-cli@latest device:create` → iPhone'unuzu kaydedin (açılan bağlantıyı telefonda açın)
+  3. `npx eas-cli@latest build --profile preview --platform ios` → bitince QR ile kurun
+- App Store'a gönderim (`eas submit`) geri alınamaz sayıldığı için yapılmadı; App Store Connect'te uygulama kaydını siz açınca `eas.json > submit.production.ios.ascAppId` doldurulur.

@@ -22,7 +22,10 @@
         "backgroundColor": "#1B355C",
         "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "output": "single",
@@ -43,7 +46,8 @@
         "expo-image-picker",
         {
           "photosPermission": "Apartman logosu, dekont ya da fiş seçebilmeniz için fotoğraflarınıza erişilir.",
-          "cameraPermission": "Dekont ve fiş fotoğrafı çekebilmeniz için kameranıza erişilir."
+          "cameraPermission": "Dekont ve fiş fotoğrafı çekebilmeniz için kameranıza erişilir.",
+          "microphonePermission": false
         }
       ],
       "@react-native-community/datetimepicker",
