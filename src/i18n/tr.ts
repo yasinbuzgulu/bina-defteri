@@ -351,6 +351,11 @@ export const tr = {
     pushDenied: 'Bildirim izni kapalı. Ayarlar > Bina Defteri > Bildirimler’den açabilirsiniz.',
     pushOpenSettings: 'Ayarları aç',
   },
+  legal: {
+    updated: (d: string) => `Son güncelleme: ${d}`,
+    notFound: 'Metin bulunamadı',
+    read: 'Metinleri okuyun:',
+  },
   profile: {
     deleteAccount: 'Hesabı sil',
     deleteTitle: 'Hesabınız silinsin mi?',

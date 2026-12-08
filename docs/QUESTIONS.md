@@ -19,3 +19,7 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - SPEC: "Kullanıcı bir apartmanın yöneticisiyse önce devretmesi ya da apartmanı silmesi istenir." Uygulamada henüz "yöneticiliği devret" ekranı yok.
 - **Varsayım:** Apartmanda başka aktif üye varsa silme engellenir ve kullanıcıya destek adresi gösterilir; tek üyeli apartmanın yöneticisi doğrudan silebilir. Devret ekranı (sakin listesinden seç → `transfer_manager` RPC) sonraki sürüme kaldı. Önceliği siz belirleyin.
 - Hesap silinince: auth kullanıcısı ve profil silinir; oturum/ödeme/davet/duyuru kayıtlarındaki ad "Silinmiş kullanıcı" olur, denetim izindeki eski adlar da temizlenir. Dekont fotoğrafları muhasebe belgesi sayıldığı için silinmez.
+
+## 11. Hukuki metinler taslaktır
+- Gizlilik politikası, KVKK aydınlatma metni ve kullanım şartları `src/legal/docs.ts` içinde, uygulamanın gerçek veri akışına göre yazıldı (Supabase Frankfurt, Expo push, reklam/takip yok, hesap silme).
+- **Sizden:** veri sorumlusu olarak tam adınız/unvanınız ve iletişim adresi; destek e-postası (`destek@binadefteri.app` varsayıldı). Yayından önce bir hukukçuya okutmanızı öneririm. VERBİS kaydı gerekip gerekmediğini de kontrol edin.

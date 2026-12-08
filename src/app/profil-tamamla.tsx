@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { router, Stack } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { z } from 'zod';
 
 import { AppText, Button, Checkbox, KeyboardScreen, TextField } from '@/components';
@@ -10,7 +10,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { tr } from '@/i18n/tr';
 import { errorMessage } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
-import { spacing } from '@/theme';
+import { hitSlop, spacing } from '@/theme';
 
 const schema = z.object({
   ad: z.string().trim().min(1, tr.auth.nameRequired).max(60),
@@ -155,7 +155,28 @@ export default function CompleteProfile() {
             onChange={field.onChange}
             label={tr.auth.consent}
             error={e.kvkk?.message}
-          />
+          >
+            <View style={styles.links}>
+              {(
+                [
+                  ['kvkk', tr.auth.consentLink],
+                  ['sartlar', tr.profile.terms],
+                  ['gizlilik', tr.profile.privacy],
+                ] as const
+              ).map(([doc, label]) => (
+                <Pressable
+                  key={doc}
+                  accessibilityRole="link"
+                  hitSlop={hitSlop}
+                  onPress={() => router.push({ pathname: '/hukuki/[doc]', params: { doc } })}
+                >
+                  <AppText variant="footnote" color="link" weight="600">
+                    {label}
+                  </AppText>
+                </Pressable>
+              ))}
+            </View>
+          </Checkbox>
         )}
       />
       {serverError ? (
@@ -170,4 +191,5 @@ export default function CompleteProfile() {
 const styles = StyleSheet.create({
   head: { gap: spacing.sm, marginBottom: spacing.xxl },
   error: { marginTop: spacing.md },
+  links: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg, marginLeft: 24 + spacing.md },
 });

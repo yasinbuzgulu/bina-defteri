@@ -98,8 +98,21 @@ export function ProfileScreen() {
       ) : null}
 
       <ListSection header={tr.profile.legal}>
-        <ListRow icon={Shield} title={tr.profile.privacy} />
-        <ListRow icon={FileText} title={tr.profile.kvkk} />
+        <ListRow
+          icon={Shield}
+          title={tr.profile.privacy}
+          onPress={() => router.push('/hukuki/gizlilik')}
+        />
+        <ListRow
+          icon={FileText}
+          title={tr.profile.kvkk}
+          onPress={() => router.push('/hukuki/kvkk')}
+        />
+        <ListRow
+          icon={FileText}
+          title={tr.profile.terms}
+          onPress={() => router.push('/hukuki/sartlar')}
+        />
       </ListSection>
 
       <ListSection>
