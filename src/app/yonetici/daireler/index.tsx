@@ -15,6 +15,7 @@ import {
   SegmentedControl,
   SkeletonList,
   UnitTile,
+  type UnitTileTone,
 } from '@/components';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import {
@@ -27,7 +28,7 @@ import {
 } from '@/features/units/api';
 import { tr } from '@/i18n/tr';
 import { formatMoney } from '@/lib/money';
-import { spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 type Filter = 'tumu' | 'borclu' | 'bos';
 
@@ -93,6 +94,7 @@ export default function Units() {
   return (
     <Screen refreshing={q.isRefetching} onRefresh={() => q.refetch()}>
       {header}
+      <StatusSummary units={q.data} />
       <View style={styles.filter}>
         <SegmentedControl<Filter>
           value={filter}
@@ -119,6 +121,69 @@ export default function Units() {
   );
 }
 
+function toneOf(status: ReturnType<typeof unitStatus>): UnitTileTone {
+  if (status === 'odendi' || status === 'alacakli') return 'success';
+  if (status === 'gecikti') return 'danger';
+  if (status === 'bekliyor') return 'warning';
+  return 'neutral';
+}
+
+/** Üstte dört küçük sayaç: ödedi / bekliyor / gecikti / boş. */
+function StatusSummary({ units }: { units: UnitRow[] }) {
+  const { colors } = useTheme();
+  const counts = { success: 0, warning: 0, danger: 0, neutral: 0 };
+  for (const u of units) counts[toneOf(unitStatus(u))]++;
+  const items = [
+    {
+      key: 'success',
+      label: tr.status.odendi,
+      n: counts.success,
+      fg: 'success',
+      bg: colors.successSoft,
+    },
+    {
+      key: 'warning',
+      label: tr.status.bekliyor,
+      n: counts.warning,
+      fg: 'warning',
+      bg: colors.warningSoft,
+    },
+    {
+      key: 'danger',
+      label: tr.status.gecikti,
+      n: counts.danger,
+      fg: 'danger',
+      bg: colors.dangerSoft,
+    },
+    {
+      key: 'neutral',
+      label: tr.status.bos,
+      n: counts.neutral,
+      fg: 'textSecondary',
+      bg: colors.surfaceMuted,
+    },
+  ] as const;
+  return (
+    <View style={styles.summary}>
+      {items.map((it) => (
+        <View
+          key={it.key}
+          style={[styles.summaryItem, { backgroundColor: it.bg }]}
+          accessible
+          accessibilityLabel={`${it.label}: ${it.n}`}
+        >
+          <AppText variant="title2" color={it.fg} tabular>
+            {it.n}
+          </AppText>
+          <AppText variant="caption" color={it.fg} weight="600" numberOfLines={1}>
+            {it.label}
+          </AppText>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 function UnitListRow({ unit, isLast }: { unit: UnitRow; isLast?: boolean }) {
   const occ = activeOccupants(unit);
   const status = unitStatus(unit);
@@ -134,7 +199,7 @@ function UnitListRow({ unit, isLast }: { unit: UnitRow; isLast?: boolean }) {
   return (
     <ListRow
       isLast={isLast}
-      left={<UnitTile name={unit.ad} />}
+      left={<UnitTile name={unit.ad} tone={toneOf(status)} />}
       title={names || tr.units.noResidents}
       subtitle={subtitle || undefined}
       right={
@@ -163,6 +228,15 @@ function UnitListRow({ unit, isLast }: { unit: UnitRow; isLast?: boolean }) {
 
 const styles = StyleSheet.create({
   filter: { marginBottom: spacing.lg },
+  summary: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.lg },
+  summaryItem: {
+    flex: 1,
+    borderRadius: radius.md,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm,
+    alignItems: 'center',
+    gap: 2,
+  },
   right: { alignItems: 'flex-end', gap: spacing.xs, marginLeft: spacing.sm },
   emptyFilter: { marginTop: spacing.xxl },
 });
