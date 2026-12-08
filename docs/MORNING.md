@@ -1,18 +1,20 @@
 # Günaydın Yasin — Sabah raporu
 
-_Son güncelleme: 8 Aralık 2026, gece oturumu_
+_Son güncelleme: 8 Aralık 2026, gece oturumu sonu — Faz 0–3 görev listesi tamam_
 
 ## ⚠️ Önce bu: kod henüz GitHub'da değil
 
-Oturumun GitHub token'ı geçersiz olduğu için repo oluşturulamadı ve push yapılamadı. **Tüm iş bu bulut oturumunun içinde, yerel git reposunda commit'li duruyor** (`main` dalı, 30+ commit). Konteyner kapanırsa kaybolabilir.
+Oturumun GitHub token'ı geçersiz olduğu için repo oluşturulamadı ve push yapılamadı. **Tüm iş bu bulut oturumunun içinde, yerel git reposunda commit'li duruyor** (`main` dalı, 40 commit). Konteyner kapanırsa kaybolabilir.
 
 1. https://claude.ai/connect-github → GitHub'ı yeniden bağlayın (Claude GitHub App kurulu olsun).
 2. GitHub'da boş, özel `bina-defteri` reposunu oluşturun.
 3. **Bu oturuma** "repoyu bağla ve push et" yazın — gerisini ben yaparım.
 
+**Yedek:** tüm geçmiş tek dosya olarak size gönderildi (`bina-defteri.bundle`). Bilgisayarınızda: `git clone bina-defteri.bundle bina-defteri`, sonra `git remote set-url origin <yeni repo>` ve `git push -u origin main`.
+
 iPhone'da denemek için kodun bilgisayarınızda olması gerekiyor; bu yüzden bu adım en öncelikli.
 
-## Ne bitti (Faz 0–2 tamam, Faz 3 devam ediyor)
+## Ne bitti (Faz 0–3 tamam)
 
 | Kod | Ne |
 | --- | --- |
@@ -34,9 +36,14 @@ iPhone'da denemek için kodun bilgisayarınızda olması gerekiyor; bu yüzden b
 | DY-02 | Okundu takibi, Duyurular sekmesinde okunmamış rozeti, yönetimde "n/m kişi okudu" |
 | DY-03 | Her duyuruda "…": uygunsuz içerik bildir, kişinin duyurularını gizle (Profil'den geri alınır), yönetim/yazar kaldırır |
 | DY-04 | Daire detayında sakine duyuru yazma yetkisi ver/al |
+| AD-05 | Borç hatırlatma: pg_cron her gün 09:10 (TR), son ödemeden 3 gün önce ve 5 gün sonra, kişi başı ayda en fazla 2; Apartman ayarlarından açılır/kapanır |
+| GR-02 | Profil > Hesabı sil: kişisel bilgiler silinir, defterde "Silinmiş kullanıcı" kalır; başka üyesi olan apartmanın yöneticisi önce devretmeli (QUESTIONS #10); test uzak projede geçti |
+| Hukuki | Gizlilik politikası, KVKK aydınlatma, kullanım şartları (uygulamada Profil > Hukuki, kayıtta bağlantılar) — taslak, hukukçuya okutun (QUESTIONS #11) |
+| Statik site | `npm run build:web` → `web/`: ana sayfa, gizlilik, KVKK, şartlar, destek (web'den hesap silme yolu), `/davet/KOD` sayfası (uygulamayı açar, yoksa App Store) |
+| Yayın | `app.json` (bundle `com.binadefteri.app`, TR izin metinleri, mikrofon kapalı, yalnız iPhone), `eas.json` (preview, production), `docs/store/` (TR/EN metinler, review notları, gizlilik etiketi, ekran görüntüsü senaryosu), `docs/COMPLIANCE.md` |
 | Bonus | Yönetici ana ekranı (ay tahsilatı, gecikenler), daire defteri, Kasa'da "Ödedim" onay/ret, sakin ana ekranı (borç, IBAN kopyala), Geçmiş |
 
-Ekran görüntüleri (web önizleme, gerçek demo verisi): `docs/screenshots/combo1.png`, `combo2.png`, `combo3.png`, `yonetici-ana.png`, `combo4-kasa.png` (Kasa ve sakin kasa özeti), `combo5-duyuru.png` (duyuru akışı ve yazma).
+Ekran görüntüleri (web önizleme, gerçek demo verisi): `docs/screenshots/combo1.png`, `combo2.png`, `combo3.png`, `yonetici-ana.png`, `combo4-kasa.png` (Kasa ve sakin kasa özeti), `combo5-duyuru.png` (duyuru akışı ve yazma), `combo7-hukuki.png` (hukuki metinler, hesap silme).
 
 ## Nasıl denenir
 
@@ -64,15 +71,20 @@ iPhone'da **Expo Go** (SDK 58) ile QR kodunu okutun.
 
 Kontroller: `npx tsc --noEmit`, `npm run lint`, `npm test` — hepsi temiz.
 
-## Sizden beklenenler (ayrıntı `docs/BLOCKERS.md`)
+## Sizden beklenenler (ayrıntı `docs/BLOCKERS.md`, `docs/QUESTIONS.md`)
 
-1. **GitHub'ı bağlayın** (yukarıda) — en önemlisi.
-2. **`npx eas-cli@latest init`** (2 dk) — push bildirimleri için proje kimliği; ayrıntı BLOCKERS.
+1. **GitHub'ı bağlayın** (yukarıda) — en önemlisi. Ya da bundle dosyasından klonlayıp kendiniz push edin.
+2. **iPhone'a kurulum** (BLOCKERS "EAS build"): `npx eas-cli@latest login`, `init`, `device:create`, `build --profile preview --platform ios`. `init` push bildirimlerini de açar.
 3. **Supabase e-posta şablonu** (5 dk): Magic Link ve Confirm signup şablonuna `{{ .Token }}` ekleyin; gerçek kullanıcılar için kendi SMTP'nizi bağlayın.
-4. `docs/QUESTIONS.md` — 9 varsayım (bundle ID, davet alan adı vb.); itirazınız varsa altına yazın.
+4. **Statik site:** `web/` klasörünü Netlify/Cloudflare Pages'e yükleyin, alan adını bağlayın (QUESTIONS #12).
+5. **Hukuki metinler:** veri sorumlusu adı/adresi ve hukukçu kontrolü (QUESTIONS #11).
+6. **Şikâyetlerin size ulaşması** (Apple 1.2, 24 saat kuralı): e-posta bildirimi isteyip istemediğiniz (QUESTIONS #14).
+7. QUESTIONS #10–14'teki varsayımlara bakın; itirazınız varsa altına yazın.
 
-## Sırada (Faz 3 — duyurular ve yayın)
+## App Store'a giden yol (`docs/COMPLIANCE.md` özeti)
 
-AD-05 borç hatırlatma, GR-02 hesap silme, hukuki metinler, statik site, `eas.json`. Zamanlanmış devam görevleri bu oturuma kurulu (03:40 ve 08:50 UTC).
+Uygulama içi maddelerin hepsi tamam (hesap silme, demo hesap, şikâyet/gizleme, hukuki metinler, izin metinleri, bildirim izni zamanlaması). Kalan: TestFlight'ta gerçek iPhone denemesi, App Store Connect kaydı (metinler `docs/store/`'da hazır), 6,9" ekran görüntüleri. Gönderim (`eas submit`) geri alınamaz sayıldığı için sizde.
 
-_Not: Gerçek iOS uygulamalarından ekran referansı aramak için UXKIN aracı bağlı ama arama ücretli plan istiyor (https://uxkin.com/choose-plan); bu gece kendi iOS tasarım kurallarımızla ilerledim._
+## Sırada
+
+TASKS.md'deki Faz 0–3 görevleri bitti. Sonraki adayları ben önermiyorum, siz seçin: yöneticilik devri ekranı (QUESTIONS #10), Universal Links (site yayına girince), şikâyet e-posta bildirimi, v1.1 abonelik.
