@@ -23,7 +23,7 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
 - **Önemli:** Supabase'in yerleşik e-posta servisi saatte ~2 e-posta ve yalnız proje ekibindeki adreslere gönderir. Gerçek sakinler için Authentication > SMTP Settings'ten kendi SMTP'nizi (Resend, Brevo, Amazon SES vb.) bağlayın. O zamana kadar kendi e-postanız ve demo hesap çalışır.
 - Demo hesap (`demo@binadefteri.app` / `246810`) e-posta göndermeden şifreyle girer; bu ayardan etkilenmez.
 
-## 2026-12-07 — Konteynerden Supabase API'sine ağ erişimi yok
+## 2026-12-07 — Konteynerden Supabase API'sine ağ erişimi yok — ÇÖZÜLDÜ (8 Ara: "bina-defteri" bulut ortamı açıldı, demo hesapla canlı giriş/okuma/kasa özeti doğrulandı; oturumsuz erişim reddediliyor)
 - `ymsvhjrecyfnoibihmef.supabase.co` bu bulut oturumunun ağ izin listesinde değil (403). Veritabanı işleri MCP ile yapıldı ve test edildi; ancak uygulamayı bu konteynerde canlı backend ile çalıştıramıyorum. Web önizleme ekran görüntüleri örnek (mock) veriyle alındı.
 - İsterseniz ortam ayarlarında bu host'a izin verin; sonraki oturumlar uçtan uca deneyebilir.
 
@@ -58,3 +58,11 @@ Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözü
   select vault.create_secret('Bina Defteri <rapor@alanadiniz.com>', 'rapor_eposta_from');
   ```
   Bu iki sır olmadan e-posta adımı sessizce atlanır, push yine gider. Başka bir servis isterseniz söyleyin (QUESTIONS #18).
+
+## 2026-12-08 — Anahtar isteyen işler bu oturumdan yapılamıyor
+- Supabase yönetim API'si (giriş e-postasına kod, OTP süresi, SMTP) ve Expo (`eas init`, build) için anahtar gerekiyor. Bu oturumdan güvenli anahtar formu açılamadı.
+- **Sizden:** Claude'da oturum başlığındaki bulut ortamı menüsü → **bina-defteri** → Edit → **Network secrets** bölümüne ekleyin:
+  - Host `api.supabase.com`: supabase.com/dashboard/account/tokens'tan aldığınız anahtar.
+  - Host `api.expo.dev`: expo.dev'de (ücretsiz hesap) Account settings → Access tokens'tan aldığınız anahtar.
+- Sonra bu ortamda **yeni bir oturum** açıp "BLOCKERS'taki anahtarlı işleri yap" yazın. Supabase e-posta şablonu ve OTP ayarını, `eas init` ve projectId'yi ben yaparım.
+- Apple Developer üyeliği (ücretli), alan adı ve Resend hesabı sizin kimliğinizle ve ödemenizle açılır; bunları ben açamam.
