@@ -306,6 +306,7 @@ export const tr = {
     important: 'Önemli',
     readBy: (n: number, total: number) => `${n}/${total} kişi okudu`,
     compose: 'Duyuru yaz',
+    unread: 'Okunmadı',
     titleLabel: 'Başlık',
     titlePlaceholder: 'Örn. Su kesintisi',
     bodyLabel: 'Metin',

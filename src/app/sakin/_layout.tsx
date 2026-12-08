@@ -3,12 +3,14 @@ import { Bell, Clock, Home, User } from 'lucide-react-native';
 
 import { AppTabs } from '@/components';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { useUnreadAnnouncements } from '@/features/announcements/api';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { tr } from '@/i18n/tr';
 
 export default function ResidentTabs() {
-  const { session } = useAuth();
+  const { session, userId } = useAuth();
   const { building, isManager, isLoading } = useBuilding();
+  const unread = useUnreadAnnouncements(building?.id, userId).data?.length ?? 0;
   if (session === null) return <Redirect href="/" />;
   if (isLoading) return null;
   if (!building || isManager) return <Redirect href="/" />;
@@ -38,6 +40,7 @@ export default function ResidentTabs() {
           sf: 'megaphone',
           sfSelected: 'megaphone.fill',
           icon: Bell,
+          badge: unread > 0 ? String(unread) : undefined,
         },
         {
           name: 'profil',
