@@ -26,6 +26,7 @@ import {
   SkeletonList,
   useToast,
 } from '@/components';
+import { usePosters, useSetPostPermission } from '@/features/announcements/api';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { useCancelPayment } from '@/features/cash/api';
 import { inviteLink, useCancelInvite } from '@/features/invites/api';
@@ -51,6 +52,8 @@ export default function UnitDetail() {
   const cancelInvite = useCancelInvite(building?.id ?? '');
   const cancelPayment = useCancelPayment(building?.id ?? '');
   const toast = useToast();
+  const posters = usePosters(building?.id, true);
+  const setPost = useSetPostPermission(building?.id ?? '');
   const u = q.data;
 
   const header = (
@@ -130,9 +133,22 @@ export default function UnitDetail() {
 
   const occupantActions = (o: Occupancy) => {
     const inv = inviteFor(o);
+    const canPost = !!o.user_id && !!posters.data?.has(o.user_id);
     showActions(`${o.ad} ${o.soyad}`.trim(), [
       ...(o.user_id
-        ? []
+        ? [
+            {
+              label: canPost ? tr.units.revokePost : tr.units.grantPost,
+              onPress: () =>
+                setPost.mutate(
+                  { userId: o.user_id!, allow: !canPost },
+                  {
+                    onSuccess: () => toast(canPost ? tr.units.postRevoked : tr.units.postGranted),
+                    onError: (e) => toast(errorMessage(e)),
+                  },
+                ),
+            },
+          ]
         : inv
           ? [{ label: tr.common.share, onPress: () => shareInvite(inv) }]
           : [
@@ -211,7 +227,10 @@ export default function UnitDetail() {
                     ? tr.units.pendingInvite(inv.kod)
                     : tr.units.offlineUser,
                 tr.units.since(formatDate(o.baslangic)),
-              ].join(' · ')}
+                o.user_id && posters.data?.has(o.user_id) ? tr.units.canPost : null,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
               onPress={() => occupantActions(o)}
             />
           );

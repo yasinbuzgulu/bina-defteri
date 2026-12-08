@@ -1068,6 +1068,10 @@ export type Database = {
         Args: { p_neden: string; p_payment: string };
         Returns: undefined;
       };
+      set_post_permission: {
+        Args: { p_allow: boolean; p_building: string; p_user: string };
+        Returns: undefined;
+      };
       submit_payment: {
         Args: {
           p_dekont_url?: string;

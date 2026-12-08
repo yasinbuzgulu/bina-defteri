@@ -104,6 +104,11 @@ export const tr = {
     addAnother: 'Yeni apartman kur',
   },
   units: {
+    grantPost: 'Duyuru yazma yetkisi ver',
+    revokePost: 'Duyuru yazma yetkisini geri al',
+    postGranted: 'Artık duyuru yazabilir',
+    postRevoked: 'Duyuru yetkisi geri alındı',
+    canPost: 'Duyuru yazabilir',
     title: 'Daireler',
     addTitle: 'Daire ekle',
     bulkTab: 'Toplu',
@@ -431,6 +436,8 @@ export const tr = {
   },
   errors: {
     yetki_yok: 'Bu işlem için yetkiniz yok.',
+    uye_bulunamadi: 'Bu kişi apartmanın aktif bir sakini değil.',
+    gecersiz_hedef: 'Seçilen daireler bu apartmana ait değil.',
     giris_gerekli: 'Oturumunuz kapanmış. Lütfen tekrar giriş yapın.',
     bulunamadi: 'Kayıt bulunamadı.',
     gecersiz_aralik: 'Daire aralığı geçersiz (en fazla 500 daire).',

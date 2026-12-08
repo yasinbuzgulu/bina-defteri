@@ -266,3 +266,37 @@ export function useReportCounts(buildingId: string | undefined, enabled: boolean
     },
   });
 }
+
+/** DY-04 (yönetim): duyuru yetkisi olan sakinlerin kullanıcı kimlikleri. */
+export function usePosters(buildingId: string | undefined, enabled: boolean) {
+  return useQuery({
+    queryKey: ['memberships', buildingId, 'posters'],
+    enabled: !!buildingId && enabled,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('memberships')
+        .select('user_id')
+        .eq('building_id', buildingId!)
+        .eq('aktif', true)
+        .eq('duyuru_yetkisi', true);
+      if (error) throw error;
+      return new Set(data.map((m) => m.user_id));
+    },
+  });
+}
+
+/** DY-04: duyuru yetkisi ver / geri al. */
+export function useSetPostPermission(buildingId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { userId: string; allow: boolean }) => {
+      const { error } = await supabase.rpc('set_post_permission', {
+        p_building: buildingId,
+        p_user: v.userId,
+        p_allow: v.allow,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['memberships'] }),
+  });
+}
