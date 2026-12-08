@@ -75,6 +75,27 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ShareExtension",
+                  "bundleIdentifier": "com.binadefteri.app.share-extension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": ["group.com.binadefteri.app"]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "1e7746e5-09d9-4b0e-9401-16ebeb490dba"
+      }
+    },
+    "owner": "yasobusan"
   }
 }
