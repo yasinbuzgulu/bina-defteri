@@ -671,6 +671,7 @@ export type Database = {
           dekont_url: string | null;
           durum: Database['public']['Enums']['payment_status'];
           id: string;
+          ilgili_donemler: string[] | null;
           iptal_at: string | null;
           iptal_eden: string | null;
           karar_at: string | null;
@@ -692,6 +693,7 @@ export type Database = {
           dekont_url?: string | null;
           durum: Database['public']['Enums']['payment_status'];
           id?: string;
+          ilgili_donemler?: string[] | null;
           iptal_at?: string | null;
           iptal_eden?: string | null;
           karar_at?: string | null;
@@ -712,6 +714,7 @@ export type Database = {
           dekont_url?: string | null;
           durum?: Database['public']['Enums']['payment_status'];
           id?: string;
+          ilgili_donemler?: string[] | null;
           iptal_at?: string | null;
           iptal_eden?: string | null;
           karar_at?: string | null;
@@ -1076,6 +1079,7 @@ export type Database = {
       submit_payment: {
         Args: {
           p_dekont_url?: string;
+          p_donemler?: string[];
           p_not?: string;
           p_tarih?: string;
           p_tutar: number;
@@ -1083,6 +1087,10 @@ export type Database = {
           p_yontem?: Database['public']['Enums']['payment_method'];
         };
         Returns: string;
+      };
+      update_payment_receipt: {
+        Args: { p_dekont_url: string; p_payment: string };
+        Returns: undefined;
       };
     };
     Enums: {
