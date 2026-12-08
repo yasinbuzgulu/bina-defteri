@@ -47,7 +47,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 ## Faz 3 — Duyurular ve yayın hazırlığı
 
-- [ ] DY-01 duyuru yayınlama (hedef, önemli/sabitle, fotoğraf)
+- [~] DY-01 duyuru yayınlama (hedef, önemli/sabitle, fotoğraf)
 - [ ] Push: expo-notifications, token kaydı, `send-push` Edge Function; izin isteği ilk duyuru ekranında gerekçesiyle
 - [ ] DY-02 duyuru akışı, okundu, rozet, okunma sayısı
 - [ ] DY-03 şikâyet et + kişiyi gizle, yöneticinin duyuru kaldırması

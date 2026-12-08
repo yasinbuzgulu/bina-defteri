@@ -302,6 +302,50 @@ begin
   end;
   execute 'reset role';
 
+  -- === Duyurular (DY-01) ===============================================
+  perform set_config('request.jwt.claims', json_build_object('sub', v_m, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  insert into public.announcements (building_id, yazar, yazar_ad, baslik, hedef_unit_ids, onemli)
+  values (v_a, v_m, 'Sahte İsim', 'Daire 2 için', array[v_u2], true);
+  select count(*) into n from public.announcements
+  where building_id = v_a and yazar_ad = 'Test Kişi' and onemli;
+  if n <> 1 then raise exception 'FAIL duyuru yazar adı profilden gelmedi'; end if;
+  begin
+    insert into public.announcements (building_id, yazar, baslik, hedef_unit_ids)
+    values (v_a, v_m, 'Yanlış hedef', array[gen_random_uuid()]);
+    raise exception 'FAIL başka apartman dairesine hedefli duyuru yazıldı';
+  exception when others then
+    if sqlerrm <> 'gecersiz_hedef' then raise; end if;
+  end;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v_t2, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select count(*) into n from public.announcements where building_id = v_a;
+  if n <> 0 then raise exception 'FAIL başka daireye hedefli duyuruyu görüyor'; end if;
+  begin
+    insert into public.announcements (building_id, yazar, baslik) values (v_a, v_t2, 'Yetkisiz');
+    raise exception 'FAIL yetkisiz sakin duyuru yazdı';
+  exception when insufficient_privilege then null;
+  end;
+  execute 'reset role';
+  update public.memberships set duyuru_yetkisi = true where user_id = v_t2 and building_id = v_a;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_t2, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  insert into public.announcements (building_id, yazar, baslik, onemli) values (v_a, v_t2, 'Asansör', true);
+  select count(*) into n from public.announcements where building_id = v_a and yazar = v_t2 and not onemli;
+  if n <> 1 then raise exception 'FAIL yetkili sakin duyurusu önemli işaretlendi ya da görünmüyor'; end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v_m2, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select count(*) into n from public.announcements where building_id = v_a;
+  if n <> 0 then raise exception 'FAIL başka apartman duyuruları görüyor'; end if;
+  begin
+    insert into public.announcements (building_id, yazar, baslik) values (v_a, v_m2, 'Sızma');
+    raise exception 'FAIL başka apartmana duyuru yazdı';
+  exception when insufficient_privilege then null;
+  end;
+  execute 'reset role';
+
   raise exception 'TUM_TESTLER_GECTI';
 end;
 $test$;
