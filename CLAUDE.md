@@ -12,8 +12,8 @@ Bu repo **Bina Defteri** mobil uygulamasıdır: gönüllü apartman yöneticiler
 
 1. Görevi `[~]` (devam ediyor) olarak işaretle, commit + push et.
 2. SPEC'teki ilgili hikâyeyi (GR-01, AD-03 ...) ve kabul kriterlerini oku.
-3. Uygula. Önce test, sonra kod tercih edilir (özellikle para, tarih, RLS).
-4. Kontroller: `npx tsc --noEmit`, `npm run lint`, `npm test`. Veritabanı değiştiyse RLS testlerini çalıştır ve Supabase advisor'larını kontrol et. Hepsi geçmeden commit yok.
+3. **Önce test (TDD).** Hikâyenin kabul kriterlerini önce kırmızı yanan testlere çevir (ekran testi ve/veya `supabase/tests/*.sql`), sonra kodu yaz. Hata düzeltmesi de önce hatayı yakalayan bir regresyon testiyle başlar. Ayrıntı: `docs/TESTING.md`.
+4. Kontroller: `npm run check` (tip + lint + testler). Veritabanı değiştiyse `npm run test:db` (yerel Supabase, migration'lar sıfırdan) ve Supabase advisor'ları. Hepsi geçmeden commit yok. Push sonrası GitHub Actions'ın yeşil olduğunu kontrol et; kırmızıysa önce onu düzelt.
 5. Commit mesajı: `<HİKÂYE-KODU>: <kısa açıklama>` (ör. `AD-03: ödeme kaydetme ve borç dağıtımı`). Push et.
 6. TASKS.md'de görevi `[x]` yap, yanına bir satır not yaz. Commit + push.
 
@@ -28,6 +28,13 @@ Küçük ve sık commit at: kullanım limiti oturumu her an kesebilir, push edil
 - Supabase şema değişiklikleri her zaman `supabase/migrations/` altında dosya olarak tutulur ve aynı SQL MCP ile uzak projeye uygulanır; uzak veritabanında elle, dosyasız değişiklik yapılmaz.
 - Yeni paket eklemeden önce Expo uyumluluğunu kontrol et (`npx expo install` kullan).
 - Kullanıcıya görünen tüm metinler Türkçe, "siz" hitabıyla, sade. Metinler `src/i18n/tr.ts` içinde toplanır (ileride İngilizce eklenebilsin).
+
+## Test kuralları (kalite güvencesi)
+
+- Test **silinmez, atlanmaz (`skip`/`only`), beklentisi gevşetilmez**. Davranış bilinçli değiştiyse test SPEC ile birlikte güncellenir ve commit mesajında yazılır.
+- Kapsam eşiği (`package.json > jest.coverageThreshold`) yalnız yükselir.
+- Her yeni ekran ya da akış en az bir ekran testiyle gelir (`src/test/render.tsx` → `renderScreen`); her yeni RPC/RLS kuralı en az bir "görmemeli/yapamamalı" SQL testiyle.
+- Refactor öncesi ilgili davranışın testi yoksa önce test yazılır, sonra refactor yapılır.
 
 ## Teknik kararlar (SPEC "Teknik yığın" bölümünün özeti)
 

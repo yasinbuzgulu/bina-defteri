@@ -72,10 +72,10 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 ## Faz 5 — Test güvencesi (Yasin'in 8 Aralık isteği: test odaklı, eski özellik bozulmasın)
 
-- [~] TS-01 Test stratejisi ve kurallar: `docs/TESTING.md`, CLAUDE.md'ye TDD kuralları, `npm run check` (tek komutla tüm kontroller)
-- [ ] TS-02 Veritabanı testleri otomatik: yerel Supabase (Docker) + `npm run test:db` → migration'lar sıfırdan kurulur, `supabase/tests/*.sql` hepsi koşar
-- [ ] TS-03 CI: GitHub Actions — her push/PR'da typecheck, lint, birim/ekran testleri (kapsam raporu), veritabanı testleri
-- [ ] TS-04 Ekran test altyapısı: bellek içi sahte Supabase, sağlayıcılarla `renderScreen`, ortak fixture'lar
-- [ ] TS-05 Kritik akışların ekran testleri: Ödedim (ay seçimi, gönderim, paylaşılan dekont), Geçmiş (dekont menüsü), Kasa onay kartı, Rapor, Ayarlar, LedgerList durumları
+- [x] TS-01 Test stratejisi ve kurallar: `docs/TESTING.md`, CLAUDE.md'ye TDD kuralları, `npm run check` (tek komutla tüm kontroller) — test kuralları CLAUDE.md'de; silme/atlama/gevşetme yasak
+- [x] TS-02 Veritabanı testleri otomatik: yerel Supabase (Docker) + `npm run test:db` → migration'lar sıfırdan kurulur, `supabase/tests/*.sql` hepsi koşar — 17 migration sıfırdan, 8 SQL test dosyası geçiyor
+- [x] TS-03 CI: GitHub Actions — her push/PR'da typecheck, lint, birim/ekran testleri (kapsam raporu), veritabanı testleri — `.github/workflows/ci.yml`, ilk koşu yeşil
+- [x] TS-04 Ekran test altyapısı: bellek içi sahte Supabase, sağlayıcılarla `renderScreen`, ortak fixture'lar — `src/test/`, fetch düzeyinde sahte PostgREST/Auth/Storage; Ödedim 6 ekran testi
+- [~] TS-05 Kritik akışların ekran testleri: Ödedim (ay seçimi, gönderim, paylaşılan dekont), Geçmiş (dekont menüsü), Kasa onay kartı, Rapor, Ayarlar, LedgerList durumları
 - [ ] TS-06 Kalan saf mantık testleri (api.ts içindeki dönüştürücüler, hata eşleme, doğrulayıcılar) + kapsam eşiği (düşürülemez)
 - [ ] TS-07 Duman testi: web derlemesi + Playwright, ana ekranlar açılıyor ve konsol hatasız (önizleme düzeneği repoya)

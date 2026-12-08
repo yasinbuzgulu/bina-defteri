@@ -9,15 +9,21 @@ const key = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '';
 
 export const isSupabaseConfigured = Boolean(url && key);
 
+// Testlerde: oturum kilidi ve otomatik yenileme zamanlayıcıları testler arasında askıda kalmasın.
+const isTest = process.env.NODE_ENV === 'test';
+
 export const supabase = createClient<Database>(
   url || 'https://placeholder.supabase.co',
   key || 'placeholder',
   {
     auth: {
       storage: Platform.OS === 'web' && typeof window === 'undefined' ? undefined : AsyncStorage,
-      autoRefreshToken: true,
+      autoRefreshToken: !isTest,
       persistSession: true,
       detectSessionInUrl: false,
+      ...(isTest
+        ? { lock: <R>(_name: string, _timeout: number, fn: () => Promise<R>) => fn() }
+        : {}),
     },
   },
 );
