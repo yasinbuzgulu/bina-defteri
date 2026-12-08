@@ -2,7 +2,7 @@
 
 Biçim: tarih — başlık · ne denendi · hata · Yasin'den ne lazım. Çözülünce `~~üstü çizili~~` yapın ya da altına "Çözüldü:" yazın.
 
-## 2026-12-07 — GitHub erişimi yok (repo oluşturulamadı, push yapılamıyor)
+## 2026-12-07 — GitHub erişimi yok (repo oluşturulamadı, push yapılamıyor) — ÇÖZÜLDÜ (8 Ara: repo yasinbuzgulu/bina-defteri, main push edildi)
 - **Denendi:** `gh auth status` (GH_TOKEN ve GITHUB_TOKEN ile), `list_repos` (oturuma bağlı repo yok).
 - **Hata:** "The token in GH_TOKEN is invalid." Oturumda geçerli GitHub kimliği yok; `bina-defteri` reposu oluşturulamadı.
 - **Sonuç:** Tüm iş bu bulut oturumunun konteynerinde **yerel git reposunda** (`/home/user/bina-defteri`, dal `main`) commit'lendi ama push edilemedi. Konteyner kapanırsa iş kaybolabilir.

@@ -2,17 +2,13 @@
 
 _Son güncelleme: 8 Aralık 2026, gece oturumu sonu — Faz 0–3 görev listesi tamam_
 
-## ⚠️ Önce bu: kod henüz GitHub'da değil
+## Kod GitHub'da
 
-Oturumun GitHub token'ı geçersiz olduğu için repo oluşturulamadı ve push yapılamadı. **Tüm iş bu bulut oturumunun içinde, yerel git reposunda commit'li duruyor** (`main` dalı, 40 commit). Konteyner kapanırsa kaybolabilir.
+https://github.com/yasinbuzgulu/bina-defteri (`main`). ⚠️ Repo şu an **herkese açık**; gizli bilgi yok ama özel olmasını istiyorsanız GitHub'da Settings > General > Danger Zone > Change visibility.
 
-1. https://claude.ai/connect-github → GitHub'ı yeniden bağlayın (Claude GitHub App kurulu olsun).
-2. GitHub'da boş, özel `bina-defteri` reposunu oluşturun.
-3. **Bu oturuma** "repoyu bağla ve push et" yazın — gerisini ben yaparım.
-
-**Yedek:** tüm geçmiş tek dosya olarak size gönderildi (`bina-defteri.bundle`). Bilgisayarınızda: `git clone bina-defteri.bundle bina-defteri`, sonra `git remote set-url origin <yeni repo>` ve `git push -u origin main`.
-
-iPhone'da denemek için kodun bilgisayarınızda olması gerekiyor; bu yüzden bu adım en öncelikli.
+```bash
+git clone https://github.com/yasinbuzgulu/bina-defteri
+```
 
 ## Ne bitti (Faz 0–3 tamam)
 
@@ -93,13 +89,12 @@ Kontroller: `npx tsc --noEmit`, `npm run lint`, `npm test` — hepsi temiz.
 
 ## Sizden beklenenler (ayrıntı `docs/BLOCKERS.md`, `docs/QUESTIONS.md`)
 
-1. **GitHub'ı bağlayın** (yukarıda) — en önemlisi. Ya da bundle dosyasından klonlayıp kendiniz push edin.
-2. **iPhone'a kurulum** (BLOCKERS "EAS build"): `npx eas-cli@latest login`, `init`, `device:create`, `build --profile preview --platform ios`. `init` push bildirimlerini de açar.
-3. **Supabase e-posta şablonu** (5 dk): Magic Link ve Confirm signup şablonuna `{{ .Token }}` ekleyin; gerçek kullanıcılar için kendi SMTP'nizi bağlayın.
-4. **Statik site:** `web/` klasörünü Netlify/Cloudflare Pages'e yükleyin, alan adını bağlayın (QUESTIONS #12).
-5. **Hukuki metinler:** veri sorumlusu adı/adresi ve hukukçu kontrolü (QUESTIONS #11).
-6. **Şikâyetlerin size ulaşması** (Apple 1.2, 24 saat kuralı): e-posta bildirimi isteyip istemediğiniz (QUESTIONS #14).
-7. QUESTIONS #10–14'teki varsayımlara bakın; itirazınız varsa altına yazın.
+1. **iPhone'a kurulum** (BLOCKERS "EAS build"): `npx eas-cli@latest login`, `init`, `device:create`, `build --profile preview --platform ios`. `init` push bildirimlerini de açar.
+2. **Supabase e-posta şablonu** (5 dk): Magic Link ve Confirm signup şablonuna `{{ .Token }}` ekleyin; gerçek kullanıcılar için kendi SMTP'nizi bağlayın.
+3. **Statik site:** `web/` klasörünü Netlify/Cloudflare Pages'e yükleyin, alan adını bağlayın (QUESTIONS #12).
+4. **Hukuki metinler:** veri sorumlusu adı/adresi ve hukukçu kontrolü (QUESTIONS #11).
+5. **Şikâyetlerin size ulaşması** (Apple 1.2, 24 saat kuralı): e-posta bildirimi isteyip istemediğiniz (QUESTIONS #14).
+6. QUESTIONS #10–14'teki varsayımlara bakın; itirazınız varsa altına yazın.
 
 ## App Store'a giden yol (`docs/COMPLIANCE.md` özeti)
 
