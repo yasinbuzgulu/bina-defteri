@@ -1045,6 +1045,7 @@ export type Database = {
         Args: { p_building: string; p_donem: string };
         Returns: number;
       };
+      delete_my_account: { Args: never; Returns: undefined };
       delete_unit: { Args: { p_unit: string }; Returns: undefined };
       move_out: {
         Args: { p_bitis?: string; p_occupancy: string };

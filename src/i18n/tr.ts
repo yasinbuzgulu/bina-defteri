@@ -352,6 +352,12 @@ export const tr = {
     pushOpenSettings: 'Ayarları aç',
   },
   profile: {
+    deleteAccount: 'Hesabı sil',
+    deleteTitle: 'Hesabınız silinsin mi?',
+    deleteMessage:
+      'Adınız, telefonunuz ve e-postanız silinir. Geçmiş ödemeleriniz apartmanın defterinde “Silinmiş kullanıcı” adıyla kalır. Bu işlem geri alınamaz.',
+    deleteConfirm: 'Hesabımı sil',
+    deleted: 'Hesabınız silindi',
     title: 'Profil',
     account: 'Hesap',
     buildings: 'Apartmanlarım',
@@ -365,7 +371,6 @@ export const tr = {
     signOutConfirm: 'Çıkış yapmak istediğinize emin misiniz?',
     version: (v: string) => `Sürüm ${v}`,
     editProfile: 'Bilgilerimi düzenle',
-    deleteAccount: 'Hesabımı sil',
   },
   payment: {
     title: 'Ödeme kaydet',
@@ -436,6 +441,9 @@ export const tr = {
   },
   errors: {
     yetki_yok: 'Bu işlem için yetkiniz yok.',
+    yonetici_devretmeli:
+      'Apartmanınızda başka üyeler var. Hesabınızı silmeden önce yöneticiliği başka birine devredin (destek@binadefteri.app).',
+    demo_hesap: 'Demo hesap silinemez.',
     uye_bulunamadi: 'Bu kişi apartmanın aktif bir sakini değil.',
     gecersiz_hedef: 'Seçilen daireler bu apartmana ait değil.',
     giris_gerekli: 'Oturumunuz kapanmış. Lütfen tekrar giriş yapın.',

@@ -14,3 +14,8 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 7. **Uygulamasız sakini uygulamaya bağlama:** Daire detayında kişiye dokunup "Uygulamaya davet et" → davet aynı kayda bağlanır (geçmişi korunur).
 8. **Profil düzenleme** ilk giriş ekranını tekrar kullanıyor (ad, soyad, telefon). Hesap silme Faz 3 (GR-02).
 9. **Hukuki satırlar** (Gizlilik, KVKK) Profil'de görünüyor ama metinler Faz 3'te bağlanacak.
+
+## 10. Hesap silmede yöneticilik devri (GR-02)
+- SPEC: "Kullanıcı bir apartmanın yöneticisiyse önce devretmesi ya da apartmanı silmesi istenir." Uygulamada henüz "yöneticiliği devret" ekranı yok.
+- **Varsayım:** Apartmanda başka aktif üye varsa silme engellenir ve kullanıcıya destek adresi gösterilir; tek üyeli apartmanın yöneticisi doğrudan silebilir. Devret ekranı (sakin listesinden seç → `transfer_manager` RPC) sonraki sürüme kaldı. Önceliği siz belirleyin.
+- Hesap silinince: auth kullanıcısı ve profil silinir; oturum/ödeme/davet/duyuru kayıtlarındaki ad "Silinmiş kullanıcı" olur, denetim izindeki eski adlar da temizlenir. Dekont fotoğrafları muhasebe belgesi sayıldığı için silinmez.

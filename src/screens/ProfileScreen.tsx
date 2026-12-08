@@ -8,6 +8,7 @@ import {
   LogOut,
   Settings,
   Shield,
+  Trash2,
   UserRound,
 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
@@ -18,6 +19,8 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { tr } from '@/i18n/tr';
 import { confirm, showActions } from '@/lib/actionSheet';
+import { errorMessage } from '@/lib/errors';
+import { supabase } from '@/lib/supabase';
 import { spacing } from '@/theme';
 
 /** Profil: hesap, apartmanlar, apartman ayarları (yönetici), hukuki, çıkış. */
@@ -108,6 +111,26 @@ export function ProfileScreen() {
           chevron={false}
           onPress={() =>
             confirm(tr.profile.signOut, tr.profile.signOutConfirm, tr.profile.signOut, signOut)
+          }
+        />
+        <ListRow
+          icon={Trash2}
+          title={tr.profile.deleteAccount}
+          destructive
+          iconBg="dangerSoft"
+          chevron={false}
+          onPress={() =>
+            confirm(
+              tr.profile.deleteTitle,
+              tr.profile.deleteMessage,
+              tr.profile.deleteConfirm,
+              async () => {
+                const { error } = await supabase.rpc('delete_my_account');
+                if (error) return toast(errorMessage(error));
+                toast(tr.profile.deleted);
+                await signOut().catch(() => undefined);
+              },
+            )
           }
         />
       </ListSection>

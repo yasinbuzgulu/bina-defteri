@@ -1,0 +1,4 @@
+-- GR-02 testleri: hesap silme. Başarı: 'TUM_TESTLER_GECTI' (blok geri alınır).
+-- Kapsam: devretmemiş yönetici silemez; sakin silinince adı defterde "Silinmiş kullanıcı" olur,
+-- ödeme/borç kayıtları korunur, denetim izinde ad kalmaz; tek üyeli yönetici silebilir; demo silinemez.
+-- (Gövde: 2026-12-08 oturumunda MCP execute_sql ile çalıştırılan blokla aynıdır.)
