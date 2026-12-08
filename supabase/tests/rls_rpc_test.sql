@@ -159,6 +159,12 @@ begin
   exception when others then
     if sqlerrm <> 'yetki_yok' then raise; end if;
   end;
+  begin
+    perform public.cash_summary(v_a, '2026-12');
+    raise exception 'FAIL başka apartman kasa özetini gördü';
+  exception when others then
+    if sqlerrm <> 'yetki_yok' then raise; end if;
+  end;
   execute 'reset role';
 
   -- === Üye olmayan kullanıcı ===========================================
@@ -168,6 +174,12 @@ begin
   if n <> 0 then raise exception 'FAIL üye olmayan bina görüyor: %', n; end if;
   select count(*) into n from public.unit_balances;
   if n <> 0 then raise exception 'FAIL üye olmayan bakiye görüyor'; end if;
+  begin
+    perform public.cash_summary(v_a, '2026-12');
+    raise exception 'FAIL üye olmayan kasa özetini gördü';
+  exception when others then
+    if sqlerrm <> 'yetki_yok' then raise; end if;
+  end;
   execute 'reset role';
 
   -- === Eski kiracı: taşındıktan sonra apartmanı görmemeli ===============
@@ -179,6 +191,12 @@ begin
   if n <> 0 then raise exception 'FAIL eski kiracı borçları görüyor: %', n; end if;
   select count(*) into n from public.payments where unit_id = v_u1;
   if n <> 0 then raise exception 'FAIL eski kiracı ödemeleri görüyor: %', n; end if;
+  begin
+    perform public.cash_summary(v_a, '2026-12');
+    raise exception 'FAIL eski kiracı kasa özetini gördü';
+  exception when others then
+    if sqlerrm <> 'yetki_yok' then raise; end if;
+  end;
   begin
     perform public.submit_payment(v_u1, 1000, current_date, 'havale', null, null);
     raise exception 'FAIL eski kiracı ödeme bildirdi';
@@ -206,6 +224,12 @@ begin
   if n <> 0 then raise exception 'FAIL sakin denetim izini görüyor'; end if;
   select count(*) into n from public.expenses where building_id = v_a;
   if n <> 1 then raise exception 'FAIL sakin (kasa açık) gideri görmüyor'; end if;
+  if not (public.cash_summary(v_a, to_char(current_date, 'YYYY-MM')) ? 'bakiye') then
+    raise exception 'FAIL sakin (kasa açık) kasa özetini göremiyor';
+  end if;
+  if public.cash_summary(v_a, to_char(current_date, 'YYYY-MM')) ? 'odemeler' then
+    raise exception 'FAIL kasa özeti kişi bazlı veri içeriyor';
+  end if;
   -- yazma denemeleri
   begin
     insert into public.charges (unit_id, building_id, donem, tip, tutar, son_odeme)
@@ -270,6 +294,12 @@ begin
   execute 'set local role authenticated';
   select count(*) into n from public.expenses where building_id = v_a;
   if n <> 0 then raise exception 'FAIL kasa kapalıyken sakin gideri görüyor'; end if;
+  begin
+    perform public.cash_summary(v_a, '2026-12');
+    raise exception 'FAIL kasa kapalıyken sakin kasa özetini gördü';
+  exception when others then
+    if sqlerrm <> 'yetki_yok' then raise; end if;
+  end;
   execute 'reset role';
 
   raise exception 'TUM_TESTLER_GECTI';
