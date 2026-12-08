@@ -23,3 +23,8 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 ## 11. Hukuki metinler taslaktır
 - Gizlilik politikası, KVKK aydınlatma metni ve kullanım şartları `src/legal/docs.ts` içinde, uygulamanın gerçek veri akışına göre yazıldı (Supabase Frankfurt, Expo push, reklam/takip yok, hesap silme).
 - **Sizden:** veri sorumlusu olarak tam adınız/unvanınız ve iletişim adresi; destek e-postası (`destek@binadefteri.app` varsayıldı). Yayından önce bir hukukçuya okutmanızı öneririm. VERBİS kaydı gerekip gerekmediğini de kontrol edin.
+
+## 12. Statik site: yayın yeri ve App Store bağlantısı
+- `npm run build:web` → `web/` (index, gizlilik, kvkk, sartlar, destek, `davet/KOD`). Metinler uygulamadaki `src/legal/docs.ts` ile aynı kaynaktan.
+- **Varsayım:** alan adı `binadefteri.app`; Netlify ya da Cloudflare Pages'e `web/` klasörü olduğu gibi yüklenir (`_redirects` dosyası `/davet/*` yollarını davet sayfasına yönlendirir).
+- **Sizden:** alan adı ve barındırma seçimi; App Store'a çıkınca uygulama kimliği (şimdilik `id0000000000`, `scripts/build-web.mts` içindeki `APP_STORE_URL`). App Store Connect'te gizlilik ve destek URL'si olarak `https://binadefteri.app/gizlilik.html` ve `/destek.html` kullanılabilir.

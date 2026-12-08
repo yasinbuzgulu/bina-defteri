@@ -55,7 +55,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] AD-05 borç hatırlatma (pg_cron ya da zamanlanmış Edge Function, ayda en fazla 2) — pg_cron 09:10 TR, son ödemeden 3 gün önce/5 gün sonra, kişi başı ayda ≤2, pg_net ile Expo push; ayar: Apartman ayarları
 - [x] GR-02 hesap silme (yöneticilik devri kontrolü dahil) — Profil > Hesabı sil; `delete_my_account` RPC, defter "Silinmiş kullanıcı" ile korunur; devret ekranı QUESTIONS #10
 - [x] Profil > Hukuki: gizlilik politikası, kullanım şartları, KVKK aydınlatma metni; kayıtta onay — `src/legal/docs.ts`, `/hukuki/[doc]` ekranı, kayıtta onay kutusunun altında bağlantılar; taslak (QUESTIONS #11)
-- [ ] Statik site (`web/`): gizlilik, destek, `/davet/KOD` sayfası (store'a yönlendirme)
+- [x] Statik site (`web/`): gizlilik, destek, `/davet/KOD` sayfası (store'a yönlendirme) — `npm run build:web`; yayın yeri ve App Store ID QUESTIONS #12
 - [ ] `app.json`/`app.config.ts`: bundle ID, izin açıklama metinleri (Türkçe), `ITSAppUsesNonExemptEncryption=false`, yalnız iPhone, ikon ve splash
 - [ ] `eas.json` (preview, production); EXPO_TOKEN varsa preview build dene, yoksa BLOCKERS'a yaz
 - [ ] `docs/store/`: App Store metinleri (TR + EN), anahtar kelimeler, review notları (demo hesap), gizlilik etiketi cevapları, ekran görüntüsü senaryosu
