@@ -1,8 +1,8 @@
-import { Redirect, type Href } from 'expo-router';
+import { type Href } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { ErrorState } from '@/components';
+import { ErrorState, Navigate } from '@/components';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { pendingInvite } from '@/features/invites/pending';
@@ -27,7 +27,7 @@ export default function Gate() {
     target = memberships.length === 0 ? '/baslangic' : isManager ? '/yonetici/ana' : '/sakin/ana';
   }
 
-  if (target) return <Redirect href={target} />;
+  if (target) return <Navigate href={target} />;
 
   if (error && !memberships) {
     return (

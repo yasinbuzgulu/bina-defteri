@@ -37,3 +37,4 @@ export * from './ReceiptPicker';
 export * from './CountUpMoney';
 export * from './QuickAction';
 export * from './PersonAvatar';
+export * from './Navigate';

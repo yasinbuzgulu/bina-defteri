@@ -7,6 +7,23 @@ module.exports = defineConfig([
   expoConfig,
   prettier,
   {
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'expo-router',
+              importNames: ['Redirect'],
+              message:
+                "Redirect her çizimde yeniden yönlendirir; '@/components' içindeki Navigate'i kullanın.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     ignores: ['dist/*', 'node_modules/*', '.expo/*', 'web/*', 'supabase/functions/*', 'coverage/*'],
   },
 ]);

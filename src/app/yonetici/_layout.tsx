@@ -1,7 +1,6 @@
-import { Redirect } from 'expo-router';
 import { Bell, Building2, Home, User, Wallet } from 'lucide-react-native';
 
-import { AppTabs } from '@/components';
+import { AppTabs, Navigate } from '@/components';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useUnreadAnnouncements } from '@/features/announcements/api';
 import { useBuilding } from '@/features/building/BuildingProvider';
@@ -13,9 +12,9 @@ export default function ManagerTabs() {
   const { building, isManager, isLoading } = useBuilding();
   const dash = useManagerDashboard(isManager ? building?.id : undefined);
   const unread = useUnreadAnnouncements(building?.id, userId).data?.length ?? 0;
-  if (session === null) return <Redirect href="/" />;
+  if (session === null) return <Navigate href="/" />;
   if (isLoading) return null;
-  if (!building || !isManager) return <Redirect href="/" />;
+  if (!building || !isManager) return <Navigate href="/" />;
   const pending = dash.data?.pendingPayments ?? 0;
   return (
     <AppTabs

@@ -12,6 +12,7 @@ Kural: bir hata ikinci kez yaşanmaz. Her hata düzeltilirken önce onu yakalaya
 | 8 Ara | Paylaşım uzantısı yaması uygulanmadı | Eklentide Swift dosya adı yanlıştı; dosya bulunamayınca sessizce geçiyordu | `plugins/__tests__/shareExtension.test.ts`: dosya yoksa eklenti hata verir, derleme durur |
 | 8 Ara | Bankadan paylaşılan PDF dekont uzantıyı kapatıyor | Bazı bankalar PDF'i dosya değil veri olarak paylaşıyor | `plugins/__tests__/shareExtension.test.ts` (veri olarak PDF yaması) |
 | 9 Ara | Ad-soyad ekranı ikinci kez geliyor | Davet ekranı profil yüklenmeden "profil eksik" sanıp yönlendiriyordu | `src/app/__tests__/davet.test.tsx`, `src/app/__tests__/profil-tamamla.test.tsx` |
+| 9 Ara | Build 4'te kod sonrası ad-soyad ekranı yine iki kez | expo-router `Redirect` odaktaki ekran her çizildiğinde yeniden yönlendiriyor; giriş kapısı veriler geldikçe birkaç kez çiziliyor | `src/app/__tests__/gate.test.tsx`; `Redirect` lint ile yasak, yerine `Navigate` (bir kez yönlendirir) |
 | 9 Ara | Projede kimsenin eklemediği `expo-sqlite`; kullanılmayan kod | Dışarıdan eklenen bağımlılık ve ölü kod fark edilmiyordu | `npm run unused` (knip), CI'da ve `npm run check`'te |
 | 9 Ara | Supabase Storage'da deneme dosyası kaldı | Hata ayıklarken oluşturulan dosya silinmedi | Elle: deneme verisi aynı işin sonunda silinir (CLAUDE.md) |
 | 8 Ara | Giriş e-postasında kod yok | Supabase varsayılan şablonu kullanılıyordu | Elle: `node scripts/setup-auth.mjs` (ayar Supabase panelinde; CI'dan erişilemiyor). Yayından önce bir giriş denenir |
