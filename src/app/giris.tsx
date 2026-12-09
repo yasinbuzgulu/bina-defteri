@@ -3,7 +3,8 @@ import { router } from 'expo-router';
 import { UserRound } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { z } from 'zod';
 
 import {
@@ -15,11 +16,11 @@ import {
   ListSection,
   TextField,
 } from '@/components';
-import { getRecentEmails } from '@/features/auth/recentEmails';
+import { forgetEmail, getRecentEmails } from '@/features/auth/recentEmails';
 import { tr } from '@/i18n/tr';
 import { errorMessage } from '@/lib/errors';
 import { DEMO_EMAIL, supabase } from '@/lib/supabase';
-import { spacing } from '@/theme';
+import { minTouch, spacing, useTheme } from '@/theme';
 
 const schema = z.object({
   email: z
@@ -94,14 +95,12 @@ export default function SignIn() {
       {recent.length ? (
         <ListSection header={tr.auth.recentTitle}>
           {recent.map((e, i) => (
-            <ListRow
+            <RecentRow
               key={e}
-              icon={UserRound}
-              title={e}
-              subtitle={tr.auth.recentHint}
-              onPress={() => sendCode(e)}
-              accessibilityLabel={tr.auth.continueAs(e)}
+              email={e}
               isLast={i === recent.length - 1}
+              onPress={() => sendCode(e)}
+              onRemove={() => forgetEmail(e).then(setRecent)}
             />
           ))}
         </ListSection>
@@ -132,7 +131,57 @@ export default function SignIn() {
   );
 }
 
+function RecentRow({
+  email,
+  isLast,
+  onPress,
+  onRemove,
+}: {
+  email: string;
+  isLast: boolean;
+  onPress: () => void;
+  onRemove: () => void;
+}) {
+  const { colors } = useTheme();
+  return (
+    <ReanimatedSwipeable
+      friction={2}
+      rightThreshold={40}
+      overshootRight={false}
+      renderRightActions={() => (
+        <Pressable
+          onPress={onRemove}
+          accessibilityRole="button"
+          accessibilityLabel={tr.auth.removeRecent(email)}
+          style={[styles.remove, { backgroundColor: colors.danger }]}
+        >
+          <AppText variant="headline" color="onPrimary">
+            {tr.auth.remove}
+          </AppText>
+        </Pressable>
+      )}
+    >
+      <View style={{ backgroundColor: colors.surface }}>
+        <ListRow
+          icon={UserRound}
+          title={email}
+          subtitle={tr.auth.recentHint}
+          onPress={onPress}
+          accessibilityLabel={tr.auth.continueAs(email)}
+          isLast={isLast}
+        />
+      </View>
+    </ReanimatedSwipeable>
+  );
+}
+
 const styles = StyleSheet.create({
+  remove: {
+    minWidth: minTouch * 2,
+    paddingHorizontal: spacing.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   hero: { gap: spacing.md, paddingTop: spacing.huge, paddingBottom: spacing.xxxl },
   title: { marginTop: spacing.lg },
 });

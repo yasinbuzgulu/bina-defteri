@@ -3,14 +3,15 @@ import { Building2, ChevronRight, KeyRound, type LucideIcon } from 'lucide-react
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AppText, BrandMark, Button, Icon } from '@/components';
+import { AppText, BrandMark, Button, Icon, Navigate } from '@/components';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { tr } from '@/i18n/tr';
 import { cardShadow, minTouch, radius, spacing, useTheme } from '@/theme';
 
 export default function Start() {
-  const { profile, signOut } = useAuth();
+  const { session, profile, signOut } = useAuth();
   const { colors } = useTheme();
+  if (session === null) return <Navigate href="/" />;
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: colors.background }]}>
       <View style={styles.content}>

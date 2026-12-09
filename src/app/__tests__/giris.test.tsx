@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fireEvent, screen, waitFor } from 'expo-router/testing-library';
 
 import SignIn from '@/app/giris';
@@ -27,5 +28,20 @@ describe('Giriş (GR-01, TF-03)', () => {
     await renderScreen('/giris', routes, { user: null });
     expect(await screen.findByText(tr.auth.sendCode)).toBeTruthy();
     expect(screen.queryByText(tr.auth.recentTitle.toLocaleUpperCase('tr-TR'))).toBeNull();
+  });
+
+  it('kayıtlı hesap kaydırılıp listeden kaldırılabilir', async () => {
+    await renderScreen('/giris', routes, {
+      user: null,
+      storage: { [RECENT_EMAILS_KEY]: JSON.stringify(['esra@ornek.test', 'yasin@ornek.test']) },
+    });
+    await fireEvent.press(
+      await screen.findByRole('button', { name: tr.auth.removeRecent('esra@ornek.test') }),
+    );
+    await waitFor(() => expect(screen.queryByText('esra@ornek.test')).toBeNull());
+    expect(screen.getByText('yasin@ornek.test')).toBeTruthy();
+    expect(JSON.parse((await AsyncStorage.getItem(RECENT_EMAILS_KEY))!)).toEqual([
+      'yasin@ornek.test',
+    ]);
   });
 });

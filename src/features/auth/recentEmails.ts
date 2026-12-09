@@ -27,3 +27,9 @@ export async function rememberEmail(email: string): Promise<void> {
   const next = mergeRecent(await getRecentEmails(), email);
   await AsyncStorage.setItem(RECENT_EMAILS_KEY, JSON.stringify(next));
 }
+
+export async function forgetEmail(email: string): Promise<string[]> {
+  const next = (await getRecentEmails()).filter((x) => x !== email);
+  await AsyncStorage.setItem(RECENT_EMAILS_KEY, JSON.stringify(next));
+  return next;
+}

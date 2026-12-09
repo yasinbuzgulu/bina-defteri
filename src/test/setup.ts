@@ -38,3 +38,10 @@ jest.mock('expo-share-intent', () => ({
 require('@tanstack/react-query').notifyManager.setScheduler((cb: () => void) =>
   Promise.resolve().then(cb),
 );
+
+jest.mock('react-native-gesture-handler/ReanimatedSwipeable', () => {
+  const { createElement } = jest.requireActual('react');
+  const { View } = jest.requireActual('react-native');
+  return ({ children, renderRightActions }: any) =>
+    createElement(View, null, children, renderRightActions?.());
+});

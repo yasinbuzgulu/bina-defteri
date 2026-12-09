@@ -35,6 +35,8 @@ export const tr = {
   auth: {
     recentTitle: 'Bu cihazdaki hesaplar',
     recentHint: 'Dokunun, giriş kodu gönderilsin',
+    remove: 'Kaldır',
+    removeRecent: (email: string) => `${email} hesabını listeden kaldır`,
     continueAs: (e: string) => `${e} ile giriş kodu gönder`,
     welcomeTitle: 'Apartmanınızın defteri, cebinizde',
     welcomeBody:
