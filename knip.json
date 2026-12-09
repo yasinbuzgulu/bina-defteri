@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["scripts/*.{mjs,mts}", "e2e/*.mjs"],
+  "ignore": ["src/lib/database.types.ts", "supabase/functions/**"],
+  "ignoreDependencies": [
+    "@expo/config-plugins",
+    "@expo/plist",
+    "sf-symbols-typescript",
+    "expo-updates"
+  ]
+}

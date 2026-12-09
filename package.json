@@ -54,6 +54,7 @@
     "eslint-config-prettier": "^10.1.9",
     "jest": "^30.5.2",
     "jest-expo": "^58.0.16",
+    "knip": "^6.54.0",
     "playwright": "1.63.0",
     "prettier": "^3.10.2",
     "supabase": "^3.5.0",
@@ -71,7 +72,8 @@
     "build:web": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-web.mts",
     "test:db": "bash scripts/test-db.sh",
     "db:start": "supabase db start",
-    "check": "npm run typecheck && npm run lint && npm test -- --ci --coverage --coverageReporters=text-summary",
+    "unused": "knip --no-progress",
+    "check": "npm run typecheck && npm run lint && npm run unused && npm test -- --ci --coverage --coverageReporters=text-summary",
     "test:e2e": "node e2e/smoke.mjs",
     "eas-build-pre-install": "node scripts/check-supabase-env.mjs"
   },

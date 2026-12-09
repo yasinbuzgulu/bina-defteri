@@ -32,22 +32,29 @@ ${needle}`,
   return src.slice(0, start) + patched + src.slice(end);
 }
 
+function readRequired(file) {
+  if (!fs.existsSync(file)) throw new Error(`Paylaşım uzantısı dosyası bulunamadı: ${file}`);
+  return fs.readFileSync(file, 'utf8');
+}
+
+function applyToShareExtension(dir, displayName) {
+  const info = path.join(dir, 'ShareExtension-Info.plist');
+  const data = plist.parse(readRequired(info));
+  data.CFBundleDisplayName = displayName;
+  fs.writeFileSync(info, plist.build(data));
+  const swift = path.join(dir, 'ShareViewController.swift');
+  fs.writeFileSync(swift, patchPdfHandler(readRequired(swift)));
+}
+
 // Hedef adı "ShareExtension" kalmalı ("Bina Defteri" ana hedefle çakışır); görünen ad sonradan yazılır.
 function withShareExtensionDisplayName(config, { displayName }) {
   return withFinalizedMod(config, [
     'ios',
     (cfg) => {
-      const dir = path.join(cfg.modRequest.platformProjectRoot, 'ShareExtension');
-      const file = path.join(dir, 'ShareExtension-Info.plist');
-      if (fs.existsSync(file)) {
-        const data = plist.parse(fs.readFileSync(file, 'utf8'));
-        data.CFBundleDisplayName = displayName;
-        fs.writeFileSync(file, plist.build(data));
-      }
-      const swift = path.join(dir, 'ShareViewController.swift');
-      if (fs.existsSync(swift)) {
-        fs.writeFileSync(swift, patchPdfHandler(fs.readFileSync(swift, 'utf8')));
-      }
+      applyToShareExtension(
+        path.join(cfg.modRequest.platformProjectRoot, 'ShareExtension'),
+        displayName,
+      );
       return cfg;
     },
   ]);
@@ -55,3 +62,4 @@ function withShareExtensionDisplayName(config, { displayName }) {
 
 module.exports = withShareExtensionDisplayName;
 module.exports.patchPdfHandler = patchPdfHandler;
+module.exports.applyToShareExtension = applyToShareExtension;

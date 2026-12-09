@@ -35,6 +35,8 @@ Küçük ve sık commit at: kullanım limiti oturumu her an kesebilir, push edil
 - Kapsam eşiği (`package.json > jest.coverageThreshold`) yalnız yükselir.
 - Her yeni ekran ya da akış en az bir ekran testiyle gelir (`src/test/render.tsx` → `renderScreen`); her yeni RPC/RLS kuralı en az bir "görmemeli/yapamamalı" SQL testiyle.
 - Refactor öncesi ilgili davranışın testi yoksa önce test yazılır, sonra refactor yapılır.
+- **Aynı hata ikinci kez yaşanmaz.** Her hata düzeltilirken önce onu yakalayan otomatik kontrol yazılır (test, CI adımı ya da derleme kontrolü) ve `docs/HATALAR.md`'ye bir satır eklenir: belirti, kök neden, kontrol. Kontrol, düzeltme olmadan kırmızı yandığı görülerek doğrulanır.
+- Kullanılmayan kod, bağımlılık ve dosya bırakılmaz (`npm run unused`); hata ayıklarken oluşturulan deneme verisi aynı işin sonunda silinir. Yorumlar yalnız "neden"i anlatır.
 
 ## Teknik kararlar (SPEC "Teknik yığın" bölümünün özeti)
 

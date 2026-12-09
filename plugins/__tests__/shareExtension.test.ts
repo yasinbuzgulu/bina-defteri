@@ -33,3 +33,29 @@ describe('Paylaşım uzantısı (TF-05)', () => {
     expect(patchPdfHandler(out)).toBe(out); // ikinci kez uygulanınca değişmez
   });
 });
+
+describe('Paylaşım uzantısı dosyaları (DK-03)', () => {
+  const os = require('os');
+  const { applyToShareExtension } = require('../withShareExtensionDisplayName');
+
+  it('beklenen dosya yoksa derleme sessizce geçmez', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'share-ext-'));
+    expect(() => applyToShareExtension(dir, 'Bina Defteri')).toThrow(/ShareExtension-Info.plist/);
+  });
+
+  it('görünen adı yazar ve PDF yamasını uygular', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'share-ext-'));
+    fs.writeFileSync(
+      path.join(dir, 'ShareExtension-Info.plist'),
+      '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict></dict></plist>',
+    );
+    fs.copyFileSync(swiftPath, path.join(dir, 'ShareViewController.swift'));
+    applyToShareExtension(dir, 'Bina Defteri');
+    expect(fs.readFileSync(path.join(dir, 'ShareExtension-Info.plist'), 'utf8')).toContain(
+      'Bina Defteri',
+    );
+    expect(fs.readFileSync(path.join(dir, 'ShareViewController.swift'), 'utf8')).toContain(
+      'as? Data',
+    );
+  });
+});
