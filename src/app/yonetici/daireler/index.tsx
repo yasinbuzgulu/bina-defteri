@@ -32,7 +32,6 @@ import { radius, spacing, useTheme } from '@/theme';
 
 type Filter = 'tumu' | 'borclu' | 'bos';
 
-/** AP-02 / DB-01: daire listesi ve filtreler. */
 export default function Units() {
   const params = useLocalSearchParams<{ filtre?: Filter }>();
   const [filter, setFilter] = useState<Filter>(params.filtre ?? 'tumu');
@@ -128,7 +127,6 @@ function toneOf(status: ReturnType<typeof unitStatus>): UnitTileTone {
   return 'neutral';
 }
 
-/** Üstte dört küçük sayaç: ödedi / bekliyor / gecikti / boş. */
 function StatusSummary({ units }: { units: UnitRow[] }) {
   const { colors } = useTheme();
   const counts = { success: 0, warning: 0, danger: 0, neutral: 0 };

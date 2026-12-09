@@ -37,7 +37,6 @@ import { formatPhone } from '@/lib/phone';
 import { supabase } from '@/lib/supabase';
 import { minTouch, radius, spacing } from '@/theme';
 
-/** Profil: hesap, apartmanlar, apartman ayarları (yönetici), hukuki, çıkış. */
 export function ProfileScreen() {
   const { profile, email, signOut, userId } = useAuth();
   const blocks = useBlocks(userId);

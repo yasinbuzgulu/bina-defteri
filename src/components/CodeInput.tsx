@@ -9,7 +9,6 @@ type Props = {
   value: string;
   onChangeText: (v: string) => void;
   length?: number;
-  /** Harf de kabul eder (davet kodu). Varsayılan: yalnız rakam. */
   alphanumeric?: boolean;
   error?: boolean;
   accessibilityLabel: string;
@@ -17,10 +16,6 @@ type Props = {
   testID?: string;
 };
 
-/**
- * Tek gizli TextInput üzerinde kutucuklu kod girişi. iOS'ta SMS/e-posta kodu otomatik doldurma
- * (oneTimeCode) ve yapıştırma çalışır.
- */
 export const CodeInput = forwardRef<ComponentRef<typeof TextInput>, Props>(function CodeInput(
   { value, onChangeText, length = 6, alphanumeric, error, accessibilityLabel, autoFocus, testID },
   ref,

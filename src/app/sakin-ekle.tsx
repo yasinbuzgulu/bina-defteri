@@ -23,7 +23,6 @@ import { spacing } from '@/theme';
 
 type Tip = Enums<'occupancy_type'>;
 
-/** DV-04: uygulamayı kullanmayan sakini yalnız adıyla kaydet. */
 export default function AddOfflineResident() {
   const { unit } = useLocalSearchParams<{ unit: string }>();
   const buildingId = useBuildingId();

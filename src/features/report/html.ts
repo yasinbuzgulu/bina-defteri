@@ -1,7 +1,3 @@
-/**
- * RP-01 / RP-03: aylık rapor HTML'i (expo-print ile PDF'e çevrilir). Saf fonksiyon; testleri __tests__ altında.
- * "Paylaşım" türü kişisel veri içermez (kim borçlu yazılmaz); "yönetici" türü daire daire döküm içerir.
- */
 import { tr } from '@/i18n/tr';
 import { formatDate, formatPeriod } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
@@ -25,11 +21,8 @@ export type ReportKind = 'paylasim' | 'yonetici';
 export type ReportUnitRow = {
   unit: string;
   residents: string;
-  /** Bu ay yazılan borç (kuruş) */
   charged: number;
-  /** Bu ayın borcundan ödenen (kuruş) */
   paid: number;
-  /** Dairenin toplam güncel borcu (kuruş) */
   totalDebt: number;
 };
 

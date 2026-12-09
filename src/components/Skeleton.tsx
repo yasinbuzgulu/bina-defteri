@@ -28,7 +28,6 @@ export function Skeleton({ width = '100%', height = 16, rounded = radius.sm }: P
   );
 }
 
-/** Liste yüklenirken iskelet satırlar. */
 export function SkeletonList({ rows = 5 }: { rows?: number }) {
   const { colors } = useTheme();
   return (

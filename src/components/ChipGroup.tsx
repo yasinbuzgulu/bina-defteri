@@ -11,7 +11,6 @@ type Props<T extends string> = {
   onChange: (v: T) => void;
 };
 
-/** Tek seçimli hap düğmeler (daire, ödeyen kişi seçimi). */
 export function ChipGroup<T extends string>({ label, options, value, onChange }: Props<T>) {
   const { colors } = useTheme();
   return (
@@ -68,7 +67,6 @@ const styles = StyleSheet.create({
   },
 });
 
-/** Çok seçimli hap düğmeler (ek borç için daire seçimi). */
 export function MultiChipGroup<T extends string>({
   label,
   options,

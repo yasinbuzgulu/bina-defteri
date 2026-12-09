@@ -28,7 +28,6 @@ import { spacing } from '@/theme';
 
 const TOTAL = 3;
 
-/** AP-01: 3 adımlı apartman kurma. Yalnız ad zorunlu; diğer adımlar boş geçilebilir. */
 export default function NewBuilding() {
   const [step, setStep] = useState(1);
   const [ad, setAd] = useState('');

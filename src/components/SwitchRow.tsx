@@ -13,7 +13,6 @@ type Props = {
   isLast?: boolean;
 };
 
-/** Inset grouped listede iOS anahtarı. */
 export function SwitchRow({ title, subtitle, value, onChange, disabled, isLast }: Props) {
   const { colors } = useTheme();
   return (

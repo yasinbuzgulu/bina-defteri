@@ -1,7 +1,3 @@
-/**
- * Türkiye telefon numarasını okunur biçime getirir: "05550000000" → "0555 000 00 00".
- * +90 ile başlayanlar "+90 555 000 00 00" olur. Tanınmayan biçim olduğu gibi döner.
- */
 export function formatPhone(raw: string): string {
   const d = raw.replace(/\D/g, '');
   const groups = (n: string) =>

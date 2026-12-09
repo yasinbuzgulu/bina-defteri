@@ -4,7 +4,6 @@ import { tr } from '@/i18n/tr';
 
 import { Button } from './Button';
 
-/** Modal ekranlarda sol üstte "Vazgeç". */
 export function ModalCancel({ title, onPress }: { title?: string; onPress?: () => void }) {
   return (
     <Stack.Screen

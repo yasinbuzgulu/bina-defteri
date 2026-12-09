@@ -31,7 +31,6 @@ const OCC_COLS = 'id, ad, soyad, tip, user_id, baslangic, bitis, unit_id';
 const INV_COLS =
   'kod, ad, soyad, tip, iptal_at, kullanildi_at, son_gecerlilik, occupancy_id, created_at';
 
-/** "2" → "2. kat"; "Zemin" ve "1. kat" olduğu gibi kalır. */
 export function formatFloor(kat: string | null | undefined): string | null {
   if (!kat?.trim()) return null;
   const k = kat.trim();
@@ -47,7 +46,6 @@ export function activeOccupants(u: { occupancies: Occupancy[] }): Occupancy[] {
   return u.occupancies.filter((o) => !o.bitis);
 }
 
-/** Liste rozetinin durumu: gecikmiş borç > bekleyen borç > alacak > ödendi; sakini yoksa boş. */
 export function unitStatus(u: UnitRow): UnitStatus {
   const b = u.balance;
   if ((b?.gecikmis ?? 0) > 0) return 'gecikti';
@@ -129,7 +127,6 @@ export function useUnit(unitId: string | undefined) {
   });
 }
 
-/** Borç ve ödemeleri tek zaman çizgisinde birleştirir (yeniden eskiye). */
 export function buildLedger(d: Pick<UnitDetail, 'charges' | 'payments'>): LedgerEntry[] {
   const entries: LedgerEntry[] = [
     ...d.charges.map((c) => ({

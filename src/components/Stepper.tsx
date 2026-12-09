@@ -16,7 +16,6 @@ type Props = {
   hint?: string;
 };
 
-/** iOS tarzı sayı adımlayıcı (ör. son ödeme günü 1–28). */
 export function Stepper({ label, value, min, max, onChange, format, hint }: Props) {
   const { colors } = useTheme();
   const btn = (dir: -1 | 1) => {

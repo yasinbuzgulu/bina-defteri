@@ -1,21 +1,4 @@
 #!/usr/bin/env node
-/**
- * Supabase giriş (Auth) ayarlarını tek seferde yapar — panelde elle yapmaya gerek kalmaz.
- *
- *   node scripts/setup-auth.mjs
- *
- * Yaptıkları (yalnız Bina Defteri projesi, ref aşağıda):
- *   - Gmail SMTP (binadefteri.app@gmail.com) ile e-posta gönderimi
- *   - "Magic Link" ve "Confirm signup" şablonlarına 6 haneli kod
- *   - Kod süresi 10 dk, uzunluk 6; saatlik e-posta sınırı 30
- *   - Site URL ve yönlendirme listesi: uygulamanın kendi şeması (binadefteri://)
- *
- * İki gizli bilgi sorar (ekranda görünmez, hiçbir yere yazılmaz):
- *   1. Supabase kişisel erişim anahtarı: supabase.com/dashboard/account/tokens
- *   2. Gmail uygulama şifresi (16 hane): myaccount.google.com/apppasswords
- * İsterseniz ortam değişkeniyle de verebilirsiniz: SUPABASE_ACCESS_TOKEN, GMAIL_APP_PASSWORD.
- * İş bitince Supabase anahtarını aynı sayfadan silebilirsiniz.
- */
 import readline from 'node:readline';
 
 const PROJECT_REF = 'ymsvhjrecyfnoibihmef';
@@ -60,7 +43,6 @@ async function api(method, token, body) {
         : res.status === 403 || res.status === 404
           ? 'Anahtarın bu projede "Auth config: Read and write" izni yok ya da proje seçilmemiş.'
           : '';
-    // Supabase'in kendi mesajı (anahtar ya da şifre içermez) sebebi gösterir.
     throw new Error(`Supabase ${method} ${res.status}: ${hint}\nSunucu: ${text.slice(0, 400)}`);
   }
   return text ? JSON.parse(text) : null;

@@ -60,7 +60,6 @@ export default function RootLayout() {
   );
 }
 
-/** DK-03: Android'de (ve iOS bağlantısı kaçarsa) paylaşılan dosyayı karşılama ekranına götürür. */
 function ShareIntentWatcher() {
   const { hasShareIntent, shareIntent } = useShareIntentContext();
   const pathname = usePathname();

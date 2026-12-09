@@ -1,9 +1,3 @@
-/**
- * Ekran testleri için bellek içi sahte Supabase (PostgREST + Auth + Storage, HTTP düzeyinde).
- * Uygulamanın gerçek supabase-js istemcisi kullanılır; yalnız `fetch` bu sahte sunucuya gider.
- * Böylece sorgu kodu (select, filtreler, rpc parametreleri) da testten geçer.
- */
-
 export type Row = Record<string, any>;
 export type Db = Record<string, Row[]>;
 export type RpcHandler = (args: Record<string, any>, db: Db) => unknown;
@@ -15,9 +9,7 @@ export type FakeBackend = {
   db: Db;
   user: FakeUser | null;
   calls: Call[];
-  /** Belirli bir RPC'nin çağrı parametreleri (sırayla). */
   rpcCalls: (name: string) => Record<string, any>[];
-  /** Depoya yüklenen dosya yolları. */
   uploads: string[];
   fetch: typeof fetch;
 };
@@ -145,10 +137,7 @@ function applyFilters(rows: Row[], params: URLSearchParams): Row[] {
   return out;
 }
 
-/**
- * Sade yanıt nesnesi. Node'un Response'u gövdeyi akışla okur ve iç zamanlayıcılara dayanır;
- * expo-router testleri sahte zamanlayıcı açtığında bu akış takılır. Bu nesne yalnız Promise kullanır.
- */
+// Node'un Response'u gövdeyi zamanlayıcılarla okuyor ve sahte zamanlayıcıda takılıyor.
 function fakeResponse(
   text: string | null,
   status: number,
@@ -210,7 +199,6 @@ export function createFakeBackend(
     rpcCalls: (name) =>
       calls.filter((c) => c.path === `/rest/v1/rpc/${name}`).map((c) => c.body ?? {}),
     fetch: (async (input: RequestInfo | URL, init?: RequestInit) => {
-      // Cihazdaki dosyayı okuma (dekont yükleme): küçük sahte içerik
       const raw = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
       if (/^(file|content|ph):/.test(raw)) return fakeResponse('sahte-dosya', 200);
       const url = new URL(raw);
@@ -231,7 +219,6 @@ export function createFakeBackend(
       }
       calls.push({ method, path: path + (method === 'GET' ? url.search : ''), body });
 
-      // --- Auth ---
       if (path.startsWith('/auth/v1/user')) {
         return backend.user
           ? jsonResponse({ ...backend.user, aud: 'authenticated', role: 'authenticated' })
@@ -240,7 +227,6 @@ export function createFakeBackend(
       if (path.startsWith('/auth/v1/logout')) return empty(204);
       if (path.startsWith('/auth/v1/')) return jsonResponse({});
 
-      // --- Storage ---
       if (path.startsWith('/storage/v1/object/sign/')) {
         const p = path.replace('/storage/v1/object/sign/', '');
         return jsonResponse({ signedURL: `/object/sign/${p}?token=t` });
@@ -251,7 +237,6 @@ export function createFakeBackend(
         return jsonResponse({ Key: p, Id: newId() });
       }
 
-      // --- RPC ---
       if (path.startsWith('/rest/v1/rpc/')) {
         const name = path.replace('/rest/v1/rpc/', '');
         const handler = rpc[name];
@@ -263,7 +248,6 @@ export function createFakeBackend(
         }
       }
 
-      // --- Tablolar ---
       if (path.startsWith('/rest/v1/')) {
         const table = path.replace('/rest/v1/', '');
         const rows = (db[table] ??= []);

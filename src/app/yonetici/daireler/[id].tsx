@@ -44,7 +44,6 @@ import { errorMessage } from '@/lib/errors';
 import { formatMoney } from '@/lib/money';
 import { spacing } from '@/theme';
 
-/** Daire detayı: güncel borç, sakinler (geçmiş dahil), borç/ödeme defteri. */
 export default function UnitDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { building } = useBuilding();

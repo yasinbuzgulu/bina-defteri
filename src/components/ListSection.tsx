@@ -10,11 +10,9 @@ type Props = {
   footer?: string;
   children: ReactNode;
   headerRight?: ReactNode;
-  /** 'settings': iOS ayar listesi (küçük büyük harf); 'title': içerik ekranları için başlık. */
   headerStyle?: 'settings' | 'title';
 };
 
-/** iOS "inset grouped" bölüm. Son satırın ayırıcı çizgisini otomatik kaldırır. */
 export function ListSection({
   header,
   footer,

@@ -1,7 +1,3 @@
-/**
- * RP-07: yıllık faaliyet raporu (genel kurul) — ay ay giren/çıkan/kasa, gider kategorileri,
- * aidat tahsilat oranı. Kişisel veri içermez; sakinlerle paylaşılabilir.
- */
 import { tr } from '@/i18n/tr';
 import { formatPeriod } from '@/lib/date';
 
@@ -13,7 +9,6 @@ export type AnnualMonth = {
   donem: string;
   gelir: number;
   gider: number;
-  /** Ay sonu kasa bakiyesi */
   bakiye: number;
   aidat_beklenen: number;
   kategoriler: { kategori: Category; tutar: number }[];

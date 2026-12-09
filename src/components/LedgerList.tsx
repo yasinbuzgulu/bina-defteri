@@ -26,7 +26,6 @@ export function chargeTitle(c: Views<'charge_balances'>): string {
   return c.aciklama || tr.units.charge.ek;
 }
 
-/** "Kas, Ara 2026" — ödemenin bildirildiği aylar. */
 export function paymentMonths(p: Pick<Tables<'payments'>, 'ilgili_donemler'>): string | null {
   const d = p.ilgili_donemler;
   if (!d || d.length === 0) return null;
@@ -35,7 +34,6 @@ export function paymentMonths(p: Pick<Tables<'payments'>, 'ilgili_donemler'>): s
 
 const approvedOnly = (p: Tables<'payments'>) => p.durum === 'onaylandi';
 
-/** Borç ve ödemelerin tek listede, yeniden eskiye gösterimi. */
 export function LedgerList({
   entries,
   header,
@@ -45,7 +43,6 @@ export function LedgerList({
   entries: LedgerEntry[];
   header?: string;
   onPaymentPress?: (p: Tables<'payments'>) => void;
-  /** Hangi ödeme satırları dokunulabilir (varsayılan: onaylananlar). */
   canPressPayment?: (p: Tables<'payments'>) => boolean;
 }) {
   if (entries.length === 0) {

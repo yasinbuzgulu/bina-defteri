@@ -8,7 +8,6 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { tr } from '@/i18n/tr';
 import { cardShadow, minTouch, radius, spacing, useTheme } from '@/theme';
 
-/** Hiç apartmanı olmayan kullanıcının ilk ekranı: kur ya da davetle katıl. */
 export default function Start() {
   const { profile, signOut } = useAuth();
   const { colors } = useTheme();

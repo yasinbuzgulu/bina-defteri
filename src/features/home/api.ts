@@ -13,11 +13,8 @@ export type ManagerDashboard = {
   lateUnits: number;
   pendingPayments: number;
   lastAnnouncement: Tables<'announcements'> | null;
-  /** Daire sırasına göre bu ayın aidat durumu (daire şeridi için). */
   unitStatuses: ('paid' | 'partial' | 'open')[];
-  /** Kasa bakiyesi (kuruş); okunamazsa null. */
   cashBalance: number | null;
-  /** Bu ay kasaya giren / çıkan (kuruş). */
   monthIn: number;
   monthOut: number;
 };
@@ -106,7 +103,6 @@ export type ResidentHome = {
   lastAnnouncement: Tables<'announcements'> | null;
 };
 
-/** Sakinin bu apartmandaki güncel dairesi, borcu ve açık kalemleri. */
 export function useResidentHome(buildingId: string | undefined, userId: string | null) {
   return useQuery({
     queryKey: ['dashboard', buildingId, 'resident', userId],

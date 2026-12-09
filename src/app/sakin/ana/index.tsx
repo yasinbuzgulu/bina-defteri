@@ -30,7 +30,6 @@ import { formatDate, toISODate } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
 import { minTouch, radius, spacing, useTheme } from '@/theme';
 
-/** DB-02 (iskelet): sakinin borcu, IBAN ve son duyuru. */
 export default function ResidentHome() {
   const { userId, profile } = useAuth();
   const { building } = useBuilding();

@@ -2,24 +2,20 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { supabase, type Tables } from '@/lib/supabase';
 
-/** IBAN'ı boşluksuz büyük harfe çevirir. */
 export function normalizeIban(input: string): string {
   return input.replace(/\s/g, '').toUpperCase();
 }
 
-/** TR IBAN: TR + 24 rakam (toplam 26 karakter). */
 export function isValidTrIban(input: string): boolean {
   return /^TR\d{24}$/.test(normalizeIban(input));
 }
 
-/** "TR12 0006 4000 ..." biçiminde 4'lü gruplar. */
 export function formatIban(input: string): string {
   return normalizeIban(input)
     .replace(/(.{4})/g, '$1 ')
     .trim();
 }
 
-/** Seçilen görseli `logos/<building>/logo-<zaman>.<uzantı>` yoluna yükler ve herkese açık URL döner. */
 export async function uploadLogo(
   buildingId: string,
   uri: string,
@@ -64,7 +60,7 @@ export function useCreateBuilding() {
         try {
           patch.logo_url = await uploadLogo(id, v.logo.uri, v.logo.mimeType);
         } catch {
-          // Logo yüklenemese de apartman kurulmuş olur; kullanıcıya söylenir, ayarlardan tekrar dener.
+          // Logo olmadan da apartman kurulmuş sayılır; kullanıcı ayarlardan tekrar yükler.
           logoFailed = true;
         }
       }

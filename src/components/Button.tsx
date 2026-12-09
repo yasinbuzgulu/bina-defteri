@@ -30,9 +30,6 @@ type Props = {
   testID?: string;
 };
 
-/**
- * Ekranda en fazla bir "primary" (kehribar) buton olur. Diğer aksiyonlar secondary/tinted/plain.
- */
 export function Button({
   title,
   onPress,

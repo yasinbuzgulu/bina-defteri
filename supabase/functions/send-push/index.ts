@@ -1,8 +1,3 @@
-// send-push: yeni duyuruyu ilgili sakinlere Expo push ile bildirir.
-// Çağıran: duyuruyu yayınlayan istemci (kendi JWT'si ile). Yalnız duyurunun yazarı tetikleyebilir
-// ve her duyuru en fazla bir kez gönderilir (announcements.push_gonderildi_at).
-// Alıcılar: apartmanın aktif üyeleri (yazar hariç); hedefli duyuruda yalnız o dairelerin aktif sakinleri;
-// yazarı engelleyenler (blocks) hariç.
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
@@ -34,13 +29,11 @@ Deno.serve(async (req) => {
   try {
     announcementId = (await req.json())?.announcement_id;
   } catch {
-    /* boş gövde */
   }
   if (!announcementId || !/^[0-9a-f-]{36}$/i.test(announcementId)) {
     return json({ error: 'gecersiz_istek' }, 400);
   }
 
-  // Tek seferlik işaret: yalnız yazar ve yalnız henüz gönderilmemişse.
   const { data: ann, error: annErr } = await admin
     .from('announcements')
     .update({ push_gonderildi_at: new Date().toISOString() })

@@ -2,10 +2,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { DEMO_EMAIL } from '@/lib/supabase';
 
-/**
- * TF-03: bu cihazda giriş yapılmış e-postalar (yalnız adres; şifre/belirteç tutulmaz).
- * Giriş ekranında tek dokunuşla "Kod gönder" için.
- */
 export const RECENT_EMAILS_KEY = 'bina-defteri:son-epostalar';
 const MAX = 3;
 

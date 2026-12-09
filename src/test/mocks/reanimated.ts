@@ -1,8 +1,3 @@
-/**
- * Testte react-native-reanimated: yerel worklets katmanı jest'te yüklenmediği için uygulamanın
- * kullandığı API açıkça taklit edilir. Yeni bir reanimated API'si kullanılırsa buraya eklenmeli
- * (eklenmezse ilgili test "... is not a function" ile hemen kırılır).
- */
 import { View } from 'react-native';
 
 const layoutBuilder: Record<string, unknown> = new Proxy(

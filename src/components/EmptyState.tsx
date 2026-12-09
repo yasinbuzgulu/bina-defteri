@@ -16,7 +16,6 @@ type Props = {
   actionVariant?: 'primary' | 'tinted';
 };
 
-/** Boş durum: tek cümle + tek aksiyonla yönlendirir. */
 export function EmptyState({
   icon,
   title,

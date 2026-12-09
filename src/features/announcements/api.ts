@@ -29,7 +29,6 @@ export type NewAnnouncement = {
   foto: { uri: string; mimeType?: string | null } | null;
 };
 
-/** DY-01: duyuru yayınla. Yazar adı, hedef doğrulaması ve "önemli" yetkisi sunucuda (migration 008). */
 export function usePublishAnnouncement(buildingId: string, userId: string | null) {
   const qc = useQueryClient();
   return useMutation({
@@ -60,7 +59,7 @@ export function usePublishAnnouncement(buildingId: string, userId: string | null
         .select('id')
         .single();
       if (error) throw error;
-      // Push başarısız olsa da duyuru yayınlanmıştır; sessizce devam.
+      // Bildirim gitmese de duyuru yayınlanmıştır.
       await supabase.functions
         .invoke('send-push', { body: { announcement_id: data.id } })
         .catch(() => undefined);
@@ -73,7 +72,6 @@ export function usePublishAnnouncement(buildingId: string, userId: string | null
   });
 }
 
-/** Duyuru fotoğrafı için 1 saatlik imzalı bağlantı (özel bucket). */
 export function useAnnouncementPhoto(path: string | null) {
   return useQuery({
     queryKey: ['announcement-photo', path],
@@ -89,7 +87,6 @@ export function useAnnouncementPhoto(path: string | null) {
   });
 }
 
-/** DY-02: okunmamış duyuru sayısı (sekme rozeti). Kendi yazdıkları sayılmaz. */
 export function useUnreadAnnouncements(buildingId: string | undefined, userId: string | null) {
   return useQuery({
     queryKey: ['announcements', buildingId, 'unread', userId],
@@ -117,7 +114,6 @@ export function useUnreadAnnouncements(buildingId: string | undefined, userId: s
   });
 }
 
-/** DY-02: ekranda görülen duyuruları okundu işaretle (tekrar işaretleme yok sayılır). */
 export function useMarkAnnouncementsRead(buildingId: string | undefined, userId: string | null) {
   const qc = useQueryClient();
   return useMutation({
@@ -133,10 +129,6 @@ export function useMarkAnnouncementsRead(buildingId: string | undefined, userId:
   });
 }
 
-/**
- * DY-02 (yönetim): duyuru başına okuyan kişi sayısı ve olası okuyucu sayısı.
- * Olası okuyucu: tüm apartmana gidenlerde yazar hariç aktif üyeler; hedeflilerde o dairelerin aktif sakinleri.
- */
 export function useReadStats(buildingId: string | undefined, enabled: boolean) {
   return useQuery({
     queryKey: ['announcements', buildingId, 'read-stats'],
@@ -178,7 +170,6 @@ export function useReadStats(buildingId: string | undefined, enabled: boolean) {
   });
 }
 
-/** DY-03: engellediğim kişiler (duyuruları bana gösterilmez). */
 export function useBlocks(userId: string | null) {
   return useQuery({
     queryKey: ['blocks', userId],
@@ -204,7 +195,6 @@ function useInvalidateAnnouncements() {
     ]);
 }
 
-/** DY-03: "Uygunsuz içerik bildir" — yönetim şikâyeti görür. */
 export function useReportAnnouncement(userId: string | null) {
   return useMutation({
     mutationFn: async (v: { announcementId: string; buildingId: string; neden: string }) => {
@@ -214,13 +204,11 @@ export function useReportAnnouncement(userId: string | null) {
         reporter: userId!,
         neden: v.neden.slice(0, 500),
       });
-      // aynı duyuruyu ikinci kez bildirmek hata değildir
       if (error && error.code !== '23505') throw error;
     },
   });
 }
 
-/** DY-03: "Bu kişinin duyurularını gizle" / geri al. */
 export function useBlockUser(userId: string | null) {
   const invalidate = useInvalidateAnnouncements();
   return useMutation({
@@ -234,7 +222,6 @@ export function useBlockUser(userId: string | null) {
   });
 }
 
-/** DY-03: yönetim (ya da yazar) duyuruyu kaldırır; kayıt silinmez, gizlenir. */
 export function useRemoveAnnouncement() {
   const invalidate = useInvalidateAnnouncements();
   return useMutation({
@@ -249,7 +236,6 @@ export function useRemoveAnnouncement() {
   });
 }
 
-/** Yönetim için duyuru başına şikâyet sayısı. */
 export function useReportCounts(buildingId: string | undefined, enabled: boolean) {
   return useQuery({
     queryKey: ['announcements', buildingId, 'reports'],
@@ -267,7 +253,6 @@ export function useReportCounts(buildingId: string | undefined, enabled: boolean
   });
 }
 
-/** DY-04 (yönetim): duyuru yetkisi olan sakinlerin kullanıcı kimlikleri. */
 export function usePosters(buildingId: string | undefined, enabled: boolean) {
   return useQuery({
     queryKey: ['memberships', buildingId, 'posters'],
@@ -285,7 +270,6 @@ export function usePosters(buildingId: string | undefined, enabled: boolean) {
   });
 }
 
-/** DY-04: duyuru yetkisi ver / geri al. */
 export function useSetPostPermission(buildingId: string) {
   const qc = useQueryClient();
   return useMutation({

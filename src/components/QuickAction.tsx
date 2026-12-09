@@ -6,7 +6,6 @@ import { cardShadow, spacing, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
 
-/** Bankacılık uygulamalarındaki gibi yuvarlak ikonlu hızlı işlem. */
 export function QuickAction({
   icon,
   label,

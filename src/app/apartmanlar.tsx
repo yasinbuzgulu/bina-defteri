@@ -5,7 +5,6 @@ import { BuildingAvatar, Icon, ListRow, ListSection, ModalCancel, Screen } from 
 import { useBuilding } from '@/features/building/BuildingProvider';
 import { tr } from '@/i18n/tr';
 
-/** AP-04: apartman seçici. */
 export default function Buildings() {
   const { memberships, active, setActive } = useBuilding();
   const choose = (id: string) => {

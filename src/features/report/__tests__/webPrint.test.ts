@@ -1,6 +1,5 @@
 import { printHtmlInFrame } from '../webPrint';
 
-/** Tarayıcı belgesinin rapor için gereken küçük bir taklidi. */
 function fakeDocument() {
   const written: string[] = [];
   const printed: number[] = [];

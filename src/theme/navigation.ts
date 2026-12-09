@@ -1,6 +1,5 @@
 import type { ThemeColors } from './tokens';
 
-/** Native stack başlıkları: kâğıt zemin, çizgisiz, lacivert vurgu. */
 export function stackScreenOptions({ colors }: { colors: ThemeColors }) {
   return {
     headerStyle: { backgroundColor: colors.background },

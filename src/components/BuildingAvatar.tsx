@@ -5,7 +5,6 @@ import { radius, useTheme } from '@/theme';
 
 import { AppText } from './AppText';
 
-/** Apartman logosu; yoksa baş harfler. */
 export function BuildingAvatar({
   name,
   uri,

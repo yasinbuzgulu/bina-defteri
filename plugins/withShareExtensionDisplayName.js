@@ -1,14 +1,9 @@
-// DK-03: expo-share-intent, eklenti adını Xcode hedef adı olarak da kullanıyor;
-// "Bina Defteri" ana hedefle çakıştığı için hedef "ShareExtension" kalır,
-// paylaşım menüsünde görünen ad burada, tüm değişikliklerden sonra "Bina Defteri" yapılır.
-// TF-05: bazı banka uygulamaları dekont PDF'ini dosya yolu değil veri (Data) olarak paylaşır;
-// expo-share-intent bu durumda "Cannot load pdf content" deyip kapanıyor. Veri geçici bir
-// .pdf dosyasına yazılır ve normal dosya akışına verilir.
 const fs = require('fs');
 const path = require('path');
 const { withFinalizedMod } = require('@expo/config-plugins');
 const plist = require('@expo/plist').default;
 
+// Bazı banka uygulamaları PDF'i dosya değil veri olarak paylaşıyor; expo-share-intent bunu açamıyor.
 const MARK = '// bina-defteri: pdf-data';
 
 function patchPdfHandler(src) {
@@ -37,6 +32,7 @@ ${needle}`,
   return src.slice(0, start) + patched + src.slice(end);
 }
 
+// Hedef adı "ShareExtension" kalmalı ("Bina Defteri" ana hedefle çakışır); görünen ad sonradan yazılır.
 function withShareExtensionDisplayName(config, { displayName }) {
   return withFinalizedMod(config, [
     'ios',

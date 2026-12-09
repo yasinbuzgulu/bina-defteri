@@ -4,7 +4,6 @@ import { tr } from '@/i18n/tr';
 
 export type SheetAction = { label: string; onPress: () => void; destructive?: boolean };
 
-/** iOS'ta yerel eylem menüsü, diğerlerinde Alert ile aynı seçenekler. */
 export function showActions(title: string, actions: SheetAction[], message?: string) {
   if (Platform.OS === 'ios') {
     const destructiveButtonIndex = actions
@@ -25,7 +24,6 @@ export function showActions(title: string, actions: SheetAction[], message?: str
     return;
   }
   if (Platform.OS === 'web') {
-    // Web önizlemesinde basit seçim: ilk eylem değil, liste ile sor.
     const choice = window.prompt(
       `${title}\n${actions.map((a, i) => `${i + 1}) ${a.label}`).join('\n')}`,
       '1',
@@ -44,7 +42,6 @@ export function showActions(title: string, actions: SheetAction[], message?: str
   ]);
 }
 
-/** Onay sorusu (geri alınamayan ya da önemli işlemler için). */
 export function confirm(
   title: string,
   message: string,
@@ -62,7 +59,7 @@ export function confirm(
   ]);
 }
 
-/** Kısa metin sor (ör. ret nedeni). Android'de Alert.prompt olmadığından varsayılan metin kullanılır. */
+// Android'de Alert.prompt yok; orada varsayılan metin kullanılır.
 export function askText(
   title: string,
   message: string,

@@ -4,7 +4,6 @@ import { useTheme } from '@/theme';
 
 import { AppText } from './AppText';
 
-/** Ad soyaddan baş harfler. */
 function initialsOf(name: string) {
   return (
     name
@@ -16,7 +15,6 @@ function initialsOf(name: string) {
   );
 }
 
-/** Yuvarlak kişi avatarı (baş harfler). Dekoratiftir; adı yanında yazılıdır. */
 export function PersonAvatar({
   name,
   size = 36,
@@ -24,7 +22,6 @@ export function PersonAvatar({
 }: {
   name: string;
   size?: number;
-  /** Koyu zemin üstünde: beyaz daire, lacivert harf. */
   inverted?: boolean;
 }) {
   const { colors, scheme } = useTheme();

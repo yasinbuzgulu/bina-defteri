@@ -39,7 +39,6 @@ import { errorMessage } from '@/lib/errors';
 import { formatDate } from '@/lib/date';
 import { hitSlop, radius, spacing, useTheme } from '@/theme';
 
-/** Duyuru akışı; duyuru yetkisi olanlar sağ üstten yazar (DY-01). */
 export function AnnouncementsScreen() {
   const { building, isManager, canPost } = useBuilding();
   const { userId } = useAuth();
@@ -49,9 +48,8 @@ export function AnnouncementsScreen() {
   const stats = useReadStats(building?.id, isManager);
   const unreadIds = unread.data;
   const { mutate: mark } = markRead;
-  // Ekran görüldüğünde okunmamışları okundu say; rozet sekmeden ayrılınca değil, burada iner.
-  // Bu ziyarette yeni olanlar, okundu işaretlendikten sonra da noktayla gösterilir.
   const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
+  // Okundu işaretlendikten sonra da bu ziyarette yeni olanlar noktayla görünsün.
   useFocusEffect(
     useCallback(() => {
       if (!unreadIds?.length) return;

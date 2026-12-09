@@ -1,7 +1,3 @@
-/**
- * RP-03: tüm PDF raporlarının ortak düzeni (A4, marka şeridi, başlık, gizlilik uyarısı, alt bilgi).
- * Saf fonksiyonlar; kullanıcı metinleri her zaman `escapeHtml` ile kaçışlanır.
- */
 import { tr } from '@/i18n/tr';
 import { formatDate } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
@@ -15,14 +11,12 @@ export function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;');
 }
 
-/** Para (kaçışlanmış). */
 export const money = (k: number, decimals = true) => escapeHtml(formatMoney(k, { decimals }));
 
-/** Yalnız gösterim içindir (yüzde); para hesabında kullanılmaz. */
+// Yalnız gösterim; para hesabında kullanılmaz.
 export const pct = (part: number, whole: number) =>
   whole > 0 ? Math.round((part * 100) / whole) : 0;
 
-/** "Lale Apartmanı", "Aralık 2026", "rapor" → "lale-apartmani-aralik-2026-rapor.pdf" */
 export function pdfFileName(...parts: string[]): string {
   const slug = parts
     .join(' ')
@@ -60,7 +54,6 @@ export function section(title: string, body: string, opts: { note?: string } = {
   </section>`;
 }
 
-/** Yatay oran çubuğu (gösterim). */
 export const bar = (percent: number, tone: 'ink' | 'green' | 'amber' | 'red' = 'ink') =>
   `<div class="track"><div class="fill ${tone}" style="width:${Math.max(0, Math.min(100, percent))}%"></div></div>`;
 
@@ -69,16 +62,12 @@ export const emptyNote = (text: string) => `<p class="empty">${escapeHtml(text)}
 const LOGO = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1B355C"/><path d="M7 18V8.5L12 6l5 2.5V18" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 11h1.5M12.5 11H14M10 14h1.5M12.5 14H14" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><rect x="10.8" y="15.8" width="2.4" height="2.2" rx=".4" fill="#E89C34"/></svg>`;
 
 export type ShellInput = {
-  /** "Aylık rapor", "Aidat çizelgesi" ... */
   docType: string;
   building: { ad: string; adres?: string | null };
-  /** "Kasım 2026", "2026", "Daire 4" ... */
   period: string;
   body: string;
   generatedAt: Date;
-  /** Kişisel veri içerir: üstte uyarı şeridi. */
   confidential?: boolean;
-  /** Gizli raporun kime gösterilebileceği (varsayılan: yalnız yönetim). */
   confidentialNote?: string;
   landscape?: boolean;
 };
@@ -169,7 +158,6 @@ export function reportShell(r: ShellInput): string {
 </body></html>`;
 }
 
-/** Çizelge hücreleri gibi rapora özgü stiller (tek yerde, tüm raporlarda aynı). */
 const EXTRA_CSS = `
   .matrix { table-layout: fixed; }
   .matrix th, .matrix td { padding: 4px 3px; }

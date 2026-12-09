@@ -1,7 +1,3 @@
-/**
- * RP-03: web'de expo-print raporu değil o anki ekranı yazdırır (window.print). Bunun yerine
- * rapor HTML'i görünmez bir çerçeveye yazılır ve yalnız o çerçeve yazdırılır (PDF olarak kaydet).
- */
 type FrameLike = {
   style: Record<string, string>;
   setAttribute: (k: string, v: string) => void;
@@ -17,6 +13,7 @@ type DocLike = {
   body: { appendChild: (n: FrameLike) => void };
 };
 
+// expo-print web'de raporu değil o anki ekranı yazdırıyor.
 export function printHtmlInFrame(
   html: string,
   doc: DocLike = globalThis.document as any,
@@ -42,11 +39,10 @@ export function printHtmlInFrame(
   win.document.write(html);
   win.document.close();
   return new Promise((resolve) => {
-    // Yazı tipleri ve SVG'nin yerleşmesi için kısa bekleme; ardından yalnız çerçeve yazdırılır.
+    // Yazı tipleri ve SVG yerleşmeden yazdırılırsa sayfa eksik çıkıyor.
     setTimeout(() => {
       win.focus();
       win.print();
-      // Yazdırma penceresi kapanana kadar çerçeve kalsın; sonra temizlenir.
       setTimeout(() => frame.remove(), 60_000);
       resolve();
     }, 250);

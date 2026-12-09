@@ -9,7 +9,6 @@ import type { AnnualMonth } from './annual';
 
 import type { ReportInput, ReportKind, ReportUnitRow } from './html';
 
-/** RP-01: rapor için gereken veriler (kasa özeti, ayın giderleri, aidat; yönetici türünde daire dökümü). */
 export function useReportData(
   building: { id: string; ad: string; adres: string | null } | null,
   donem: string,
@@ -67,7 +66,7 @@ export function useReportData(
         paidUnits: dues.filter((c) => (c.kalan ?? 0) === 0).length,
         unitCount: units.data.length,
       },
-      // Paylaşım raporuna daire dökümü hiç girmez (yalnız yönetici türü).
+      // Paylaşım raporu kişisel veri içermez.
       units: kind === 'yonetici' ? unitRows : undefined,
     };
   }
@@ -79,7 +78,6 @@ export function useReportData(
   };
 }
 
-/** RP-04 / RP-07: bir yılın tüm (iptal edilmemiş) borçları, ödenenleriyle. */
 export function useYearCharges(buildingId: string | undefined, year: number) {
   return useQuery({
     queryKey: ['report', buildingId, 'year-charges', year],
@@ -106,7 +104,6 @@ export function useYearCharges(buildingId: string | undefined, year: number) {
   });
 }
 
-/** RP-05: kalan borcu olan bütün kalemler. */
 export function useOpenCharges(buildingId: string | undefined, enabled: boolean) {
   return useQuery({
     queryKey: ['report', buildingId, 'open-charges'],
@@ -129,7 +126,6 @@ export function useOpenCharges(buildingId: string | undefined, enabled: boolean)
   });
 }
 
-/** RP-07: yılın her ayı için kasa özeti (içinde bulunulan aya kadar). */
 export function useYearCash(buildingId: string | undefined, year: number, enabled: boolean) {
   return useQuery({
     queryKey: ['report', buildingId, 'year-cash', year],
@@ -151,7 +147,6 @@ export function useYearCash(buildingId: string | undefined, year: number, enable
   });
 }
 
-/** Rapor satırlarında sakin adları: "Ayşe Kaya, Ali Kaya". */
 export function residentNames(u: Parameters<typeof activeOccupants>[0]): string {
   return activeOccupants(u)
     .map((o) => `${o.ad} ${o.soyad}`.trim())

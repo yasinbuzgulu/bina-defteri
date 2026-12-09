@@ -11,7 +11,6 @@ import { toISODate } from '@/lib/date';
 import { errorMessage } from '@/lib/errors';
 import { spacing } from '@/theme';
 
-/** DV-03: sakini taşındı olarak işaretle; geçmiş kayıtlar korunur. */
 export default function MoveOut() {
   const { occupancy, name = '' } = useLocalSearchParams<{ occupancy: string; name?: string }>();
   const buildingId = useBuildingId();

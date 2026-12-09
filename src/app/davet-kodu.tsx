@@ -7,7 +7,6 @@ import { INVITE_CODE_RE, normalizeInviteCode } from '@/features/invites/api';
 import { tr } from '@/i18n/tr';
 import { spacing } from '@/theme';
 
-/** DV-02: "Davet kodum var" — 8 karakterli kodu elle gir. */
 export default function EnterInviteCode() {
   const [code, setCode] = useState('');
   const valid = INVITE_CODE_RE.test(code);

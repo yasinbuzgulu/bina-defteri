@@ -30,7 +30,6 @@ const schema = z.object({
 });
 type Form = z.infer<typeof schema>;
 
-/** GR-01: e-posta ile giriş kodu iste. Demo e-postası kod göndermez; sabit kodla girer. */
 export default function SignIn() {
   const [sending, setSending] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -39,7 +38,6 @@ export default function SignIn() {
     defaultValues: { email: '' },
   });
 
-  // TF-03: bu cihazda daha önce giriş yapılan hesaplar
   const [recent, setRecent] = useState<string[]>([]);
   useEffect(() => {
     getRecentEmails().then(setRecent);

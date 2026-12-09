@@ -11,7 +11,6 @@ import { Icon } from './Icon';
 
 const ToastContext = createContext<(message: string) => void>(() => {});
 
-/** Kısa onay mesajı ("Kopyalandı"). VoiceOver için canlı bölge. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [message, setMessage] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);

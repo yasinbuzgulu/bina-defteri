@@ -1,14 +1,7 @@
-/**
- * Para yardımcıları. Tüm tutarlar KURUŞ cinsinden tam sayıdır (1 TL = 100 kuruş).
- * Float ile para hesabı yapılmaz; ayrıştırma metin üzerinden yapılır.
- */
-
 export type Kurus = number;
 
 type FormatOptions = {
-  /** false ise kuruş kısmı sıfırsa gösterilmez (1.250 ₺). Varsayılan: true */
   decimals?: boolean;
-  /** false ise ₺ işareti eklenmez. Varsayılan: true */
   symbol?: boolean;
 };
 
@@ -37,10 +30,6 @@ export function formatMoney(kurus: Kurus, options: FormatOptions = {}): string {
   return symbol ? `${text} ₺` : text;
 }
 
-/**
- * Kullanıcı girdisini kuruşa çevirir. Türkçe biçim: nokta binlik, virgül ondalık.
- * "1.250,50" → 125050, "1250" → 125000. Geçersizse null.
- */
 export function parseMoney(input: string): Kurus | null {
   const cleaned = input.replace(/₺|TL|\s/gi, '');
   if (!cleaned) return null;
@@ -52,7 +41,6 @@ export function parseMoney(input: string): Kurus | null {
   return Number.isSafeInteger(value) ? value : null;
 }
 
-/** Tutarı n eşit parçaya böler; kalan kuruşlar ilk parçalara eklenir, toplam korunur. */
 export function splitEvenly(total: Kurus, parts: number): Kurus[] {
   assertKurus(total);
   if (!Number.isInteger(parts) || parts < 1) throw new Error('Parça sayısı en az 1 olmalı');

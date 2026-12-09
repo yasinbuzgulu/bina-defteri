@@ -29,10 +29,6 @@ import { errorMessage } from '@/lib/errors';
 import { formatMoney, parseMoney } from '@/lib/money';
 import { radius, spacing, useTheme } from '@/theme';
 
-/**
- * AD-04: sakin ödemeyi bildirir, dekont ekler; yönetici onaylayınca borca sayılır.
- * DK-01: dekont PDF de olabilir. DK-02: ödeme hangi aylar için, seçilebilir.
- */
 export default function IPaid() {
   const { colors } = useTheme();
   const { userId } = useAuth();
@@ -42,7 +38,6 @@ export default function IPaid() {
   const [tutar, setTutar] = useState('');
   const [tarih, setTarih] = useState(toISODate());
   const [yontem, setYontem] = useState<'havale' | 'nakit'>('havale');
-  // DK-03: başka uygulamadan paylaşılan dekont seçili gelir.
   const shared = useLocalSearchParams<{
     dekontUri?: string;
     dekontType?: string;

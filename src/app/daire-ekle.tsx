@@ -22,7 +22,6 @@ import { spacing } from '@/theme';
 
 type Mode = 'toplu' | 'tek';
 
-/** AP-02: daireleri toplu ("1'den 12'ye") ya da tek tek ekle. */
 export default function AddUnits() {
   const buildingId = useBuildingId();
   const [mode, setMode] = useState<Mode>('toplu');

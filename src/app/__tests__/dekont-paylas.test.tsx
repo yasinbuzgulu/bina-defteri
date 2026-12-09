@@ -7,7 +7,6 @@ import { tr } from '@/i18n/tr';
 import { managerDb, residentDb } from '@/test/factories';
 import { renderScreen } from '@/test/render';
 
-// Paylaşım menüsünden gelen dosya; her test kendi değerini atar.
 let mockFiles: unknown[] | null = null;
 const mockReset = jest.fn();
 jest.mock('expo-share-intent', () => ({
@@ -21,7 +20,6 @@ jest.mock('expo-share-intent', () => ({
   }),
 }));
 
-/** Ödedim yerine yönlendirmeyi ve parametreleri gösteren yer tutucu. */
 function IPaidProbe() {
   const p = useLocalSearchParams();
   return <Text>{`odedim:${p.dekontUri}|${p.dekontType}|${p.dekontAd}`}</Text>;

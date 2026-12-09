@@ -33,7 +33,6 @@ function inDays(n: number) {
   return toISODate(d);
 }
 
-/** AD-02: ek borç (tüm dairelere ya da seçili dairelere; daire başı ya da toplamı eşit böl). */
 export default function ExtraCharge() {
   const { building } = useBuilding();
   const units = useUnits(building?.id);

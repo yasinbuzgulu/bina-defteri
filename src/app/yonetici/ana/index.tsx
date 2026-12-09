@@ -42,7 +42,6 @@ import { errorMessage } from '@/lib/errors';
 import { formatMoney } from '@/lib/money';
 import { radius, spacing, useTheme } from '@/theme';
 
-/** DB-01 (iskelet): yöneticinin bu ayki tahsilat özeti ve bekleyen işleri. */
 export default function ManagerHome() {
   const { building } = useBuilding();
   const q = useManagerDashboard(building?.id);

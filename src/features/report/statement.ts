@@ -1,7 +1,3 @@
-/**
- * RP-06: daire ekstresi — dairenin borç ve ödeme hareketleri, yürüyen bakiye.
- * Kişisel veri içerir; yalnız o dairenin sakiniyle bire bir paylaşılır.
- */
 import { tr } from '@/i18n/tr';
 import { formatDate, formatPeriod } from '@/lib/date';
 

@@ -4,7 +4,6 @@ import { radius, useTheme } from '@/theme';
 
 import { AppText } from './AppText';
 
-/** Daire numarası "kapı plakası" gibi küçük kare. */
 export type UnitTileTone = 'success' | 'warning' | 'danger' | 'neutral';
 
 export function UnitTile({
@@ -14,7 +13,6 @@ export function UnitTile({
 }: {
   name: string;
   size?: number;
-  /** Durum tonu; yanında her zaman yazılı rozet olur. */
   tone?: UnitTileTone;
 }) {
   const { colors } = useTheme();

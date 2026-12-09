@@ -9,7 +9,6 @@ import { AppText } from './AppText';
 import type { AppTab, AppTabsProps } from './AppTabs.types';
 import { Icon } from './Icon';
 
-/** Web önizlemesi: iOS sekme çubuğuna benzeyen basit alt çubuk. */
 export function AppTabs({ tabs }: AppTabsProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();

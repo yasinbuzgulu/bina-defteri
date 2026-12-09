@@ -5,7 +5,6 @@ import { z } from 'zod';
 import { addMonths, currentPeriod, periodOf } from '@/lib/date';
 import { supabase, type Tables } from '@/lib/supabase';
 
-/** AD-01: dönemin aidatını tüm dairelere yazar (aynı dönem ikinci kez oluşturulamaz). */
 export function useCreateMonthlyCharges(buildingId: string) {
   const qc = useQueryClient();
   return useMutation({
@@ -98,10 +97,6 @@ const monthSchema = z.object({
 });
 export type CashMonth = z.infer<typeof monthSchema> & { expenses: Tables<'expenses'>[] | null };
 
-/**
- * GD-02: seçilen ayın gelir-gider özeti (yalnız toplamlar, `cash_summary` RPC'si).
- * Yönetici için o ayın gider kayıtları da gelir; sakin yalnız toplamları görür.
- */
 export function useCashMonth(buildingId: string | undefined, donem: string, withExpenses: boolean) {
   return useQuery({
     queryKey: ['dashboard', buildingId, 'cash-month', donem, withExpenses],
@@ -138,7 +133,6 @@ function useInvalidateMoney(buildingId: string) {
     ]);
 }
 
-/** AD-04 (yönetici tarafı): "Ödedim" bildirimini onayla. */
 export function useApprovePayment(buildingId: string) {
   const invalidate = useInvalidateMoney(buildingId);
   return useMutation({
@@ -174,7 +168,6 @@ export type NewPayment = {
   not?: string;
 };
 
-/** AD-03: yöneticinin ödeme kaydı; sunucu en eski borçtan başlayarak dağıtır, fazlası alacak olur. */
 export function useRecordPayment(buildingId: string) {
   const invalidate = useInvalidateMoney(buildingId);
   return useMutation({
@@ -206,7 +199,6 @@ export function useCancelPayment(buildingId: string) {
   });
 }
 
-/** Özel `receipts` kovasına yükler ve depolama yolunu döner (görüntülemek için imzalı URL gerekir). */
 async function uploadReceipt(
   folder: string,
   uri: string,
@@ -237,7 +229,6 @@ export type NewExpense = {
   fis?: { uri: string; mimeType?: string | null } | null;
 };
 
-/** GD-01: gider kaydı (fiş fotoğrafı isteğe bağlı). */
 export function useAddExpense(buildingId: string, userId: string | null) {
   const invalidate = useInvalidateMoney(buildingId);
   return useMutation({
@@ -260,7 +251,6 @@ export function useAddExpense(buildingId: string, userId: string | null) {
   });
 }
 
-/** AD-02: ek borç. `esitBol`: toplam tutar daireler arasında kuruşu kuruşuna bölünür. */
 export function useCreateExtraCharge(buildingId: string) {
   const invalidate = useInvalidateMoney(buildingId);
   return useMutation({
@@ -286,7 +276,6 @@ export function useCreateExtraCharge(buildingId: string) {
   });
 }
 
-/** AD-04: sakinin "Ödedim" bildirimi; yönetici onaylayınca borca sayılır. */
 export function useSubmitPayment(buildingId: string) {
   const invalidate = useInvalidateMoney(buildingId);
   return useMutation({
@@ -318,7 +307,6 @@ export function useSubmitPayment(buildingId: string) {
   });
 }
 
-/** DK-01: onay bekleyen bildirimin dekontunu değiştirir (eski dosya kayıt için saklanır). */
 export function useUpdatePaymentReceipt(buildingId: string) {
   const invalidate = useInvalidateMoney(buildingId);
   return useMutation({

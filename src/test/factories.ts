@@ -1,7 +1,3 @@
-/**
- * Test verisi üreticileri. Her test, ihtiyaç duyduğu durumu açıkça kurar;
- * paylaşılan büyük fixture yerine küçük ve okunur senaryolar.
- */
 import type { Db, FakeUser, Row } from './fakeBackend';
 
 export const USER: FakeUser = { id: 'user-1', email: 'sakin@ornek.test' };
@@ -76,7 +72,6 @@ export const occupancy = (o: Row = {}): Row => ({
 });
 
 let chargeSeq = 0;
-/** Aidat kalemi (charge_balances görünümü satırı). */
 export const charge = (donem: string, o: Row = {}): Row => {
   const tutar = o.tutar ?? 150000;
   const odenen = o.odenen ?? 0;
@@ -130,7 +125,6 @@ const balanceOf = (charges: Row[]): Row => ({
   en_eski_son_odeme: charges[0]?.son_odeme ?? null,
 });
 
-/** Tek dairede oturan sakin; verilen aidat kalemleri ve ödemelerle. */
 export function residentDb(opts: { charges?: Row[]; payments?: Row[]; building?: Row } = {}): Db {
   const charges = opts.charges ?? [];
   return {
@@ -149,7 +143,6 @@ export function residentDb(opts: { charges?: Row[]; payments?: Row[]; building?:
   };
 }
 
-/** Yönetici (dairesi yok) + verilen daireler/ödemeler. */
 export function managerDb(opts: { units?: Row[]; payments?: Row[]; building?: Row } = {}): Db {
   return {
     profiles: [profile({ ad: 'Mehmet', soyad: 'Yılmaz' })],

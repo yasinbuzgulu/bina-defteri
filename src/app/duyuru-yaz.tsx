@@ -27,7 +27,6 @@ import { spacing } from '@/theme';
 
 type Target = 'tumu' | 'secili';
 
-/** DY-01: duyuru yaz. Hedef tüm apartman ya da seçili daireler; "önemli" yalnız yönetimde. */
 export default function ComposeAnnouncement() {
   const { building, isManager, canPost } = useBuilding();
   const { userId } = useAuth();

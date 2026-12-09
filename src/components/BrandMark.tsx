@@ -18,10 +18,6 @@ const CREAM = '#FDF7E8';
 
 type Props = { size?: number; variant?: 'light' | 'dark' | 'tile' };
 
-/**
- * Bina Defteri marka işareti (bina + açık defter). `tile`: lacivert kare ikon,
- * `light`: açık zemin için (lacivert sayfalar), `dark`: koyu zemin için (krem sayfalar).
- */
 export function BrandMark({ size = 48, variant = 'light' }: Props) {
   if (variant === 'tile') {
     return (

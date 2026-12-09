@@ -1,5 +1,3 @@
-/** Tarih ve dönem yardımcıları (tr-TR). Dönem biçimi: YYYY-MM. */
-
 export type Period = string;
 
 const MONTHS = [
@@ -71,7 +69,7 @@ export function formatPeriod(p: Period, opts: { short?: boolean } = {}): string 
   return `${(opts.short ? MONTHS_SHORT : MONTHS)[m - 1]} ${y}`;
 }
 
-/** "2026-12-08" ya da Date → yerel gün bileşenleri. ISO tarihleri saat dilimi kaydırmadan okunur. */
+// ISO tarih Date ile okunursa saat dilimi günü kaydırıyor.
 function toParts(input: string | Date): { y: number; m: number; d: number } {
   if (input instanceof Date) {
     return { y: input.getFullYear(), m: input.getMonth() + 1, d: input.getDate() };
@@ -99,7 +97,6 @@ export function periodOf(isoDate: string): Period {
   return isoDate.slice(0, 7);
 }
 
-/** Ay listesini kısa yazar: ["2026-11","2026-12","2027-01"] → "Kas, Ara 2026 · Oca 2027". */
 export function formatPeriodList(periods: Period[]): string {
   const byYear = new Map<number, string[]>();
   for (const p of [...periods].sort()) {

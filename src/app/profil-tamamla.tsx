@@ -20,7 +20,6 @@ const schema = z.object({
 });
 type Form = z.infer<typeof schema>;
 
-/** GR-01: ilk girişte ad, soyad (zorunlu), telefon (isteğe bağlı) ve KVKK açık rıza. */
 export default function CompleteProfile() {
   const { userId, profile, profileComplete, refetchProfile } = useAuth();
   const [editing] = useState(profileComplete);

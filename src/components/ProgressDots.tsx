@@ -4,7 +4,6 @@ import { radius, spacing, useTheme } from '@/theme';
 
 import { AppText } from './AppText';
 
-/** Sihirbaz adım göstergesi: ince çubuklar + "Adım 1 / 3". */
 export function ProgressSteps({
   step,
   total,

@@ -6,16 +6,11 @@ import { formatMoney } from '@/lib/money';
 import { AppText, type AppTextProps } from './AppText';
 
 type Props = Omit<AppTextProps, 'children'> & {
-  /** kuruş (tam sayı) */
   value: number;
   decimals?: boolean;
   duration?: number;
 };
 
-/**
- * Tutar ilk göründüğünde 0'dan sayarak gelir (yalnız gösterim; ara değerler tam sayı kuruştur).
- * "Hareketi azalt" açıksa doğrudan son değeri gösterir. Ekran okuyucu her zaman son değeri okur.
- */
 export function CountUpMoney({ value, decimals = false, duration = 700, ...rest }: Props) {
   const [shown, setShown] = useState(value);
   const from = useRef(0);

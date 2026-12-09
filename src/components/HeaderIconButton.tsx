@@ -5,7 +5,6 @@ import { hitSlop, minTouch } from '@/theme';
 
 import { Icon } from './Icon';
 
-/** Gezinme çubuğu ikon butonu; erişilebilirlik etiketi zorunlu. */
 export function HeaderIconButton({
   icon,
   label,

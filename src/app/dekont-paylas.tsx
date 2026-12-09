@@ -12,10 +12,6 @@ import { toSharedReceipt } from '@/features/share/sharedFile';
 import { tr } from '@/i18n/tr';
 import { spacing } from '@/theme';
 
-/**
- * DK-03: banka uygulamasında "Paylaş → Bina Defteri" ile gelen dekontu karşılar.
- * Sakinse dosya seçili hâlde "Ödedim" ekranını açar; ay ve tutarı orada seçer.
- */
 export default function SharedReceipt() {
   const { isReady, hasShareIntent, shareIntent, resetShareIntent } = useShareIntentContext();
   const { session, userId } = useAuth();

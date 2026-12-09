@@ -4,7 +4,6 @@ import { useTheme } from '@/theme';
 
 import type { AppTabsProps } from './AppTabs.types';
 
-/** iOS/Android: sistem sekme çubuğu (SF Symbols, Liquid Glass). */
 export function AppTabs({ tabs }: AppTabsProps) {
   const { colors } = useTheme();
   return (

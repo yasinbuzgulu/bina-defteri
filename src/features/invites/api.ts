@@ -6,7 +6,6 @@ import { supabase, type Enums } from '@/lib/supabase';
 
 export const INVITE_CODE_RE = /^[A-HJ-NP-Z2-9]{8}$/;
 
-/** Kullanıcının yazdığı kodu normalleştirir: boşluk/tire atılır, büyük harfe çevrilir. */
 export function normalizeInviteCode(input: string): string {
   return input.replace(/[\s-]/g, '').toLocaleUpperCase('en-US');
 }

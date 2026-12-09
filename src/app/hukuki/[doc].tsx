@@ -7,7 +7,6 @@ import { tr } from '@/i18n/tr';
 import { legalDocs, type LegalDocKey } from '@/legal/docs';
 import { spacing } from '@/theme';
 
-/** Hukuki metin görüntüleyici: /hukuki/kvkk, /hukuki/gizlilik, /hukuki/sartlar */
 export default function LegalDocScreen() {
   const { doc } = useLocalSearchParams<{ doc: string }>();
   const d = legalDocs[doc as LegalDocKey];

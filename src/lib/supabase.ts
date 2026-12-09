@@ -7,7 +7,7 @@ import type { Database } from './database.types';
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const key = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '';
 
-// Testlerde: oturum kilidi ve otomatik yenileme zamanlayıcıları testler arasında askıda kalmasın.
+// Testte oturum kilidi ve yenileme zamanlayıcıları testler arasında askıda kalıyor.
 const isTest = process.env.NODE_ENV === 'test';
 
 export const supabase = createClient<Database>(
@@ -26,7 +26,6 @@ export const supabase = createClient<Database>(
   },
 );
 
-// Uygulama ön plandayken token yenilensin, arka planda dursun.
 if (Platform.OS !== 'web') {
   AppState.addEventListener('change', (state) => {
     if (state === 'active') supabase.auth.startAutoRefresh();

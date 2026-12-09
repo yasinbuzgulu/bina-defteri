@@ -101,7 +101,6 @@ describe('Kasa — onay bekleyen ödemeler (AD-04, DK-01, DK-02)', () => {
     expect(await screen.findByText(tr.errors.yetki_yok)).toBeTruthy();
   });
 
-  // TF-06: dekont menüsü yerine inceleme ekranı açılır (görüntüle + paylaş + uyarı + onay/ret tek ekranda).
   it('dekont düğmesi inceleme ekranını açar: dekont, paylaş ve uyarı orada', async () => {
     await renderScreen('/yonetici/kasa', routes, {
       db: pendingDb(),

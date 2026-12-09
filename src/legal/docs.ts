@@ -1,8 +1,4 @@
 import { SUPPORT_EMAIL } from '@/lib/site';
-/**
- * Hukuki metinler (taslak). Yayından önce bir hukukçuya okutulmalı ve veri sorumlusu
- * bilgileri tamamlanmalı (docs/QUESTIONS.md #11). Statik site (`web/`) aynı metni kullanır.
- */
 export type LegalDocKey = 'gizlilik' | 'kvkk' | 'sartlar';
 export type LegalDoc = {
   title: string;

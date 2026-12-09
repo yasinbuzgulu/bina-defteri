@@ -6,7 +6,6 @@ import { unregisterPushToken } from '@/features/push/push';
 import { supabase, type Tables } from '@/lib/supabase';
 
 type AuthState = {
-  /** undefined: henüz yüklenmedi */
   session: Session | null | undefined;
   userId: string | null;
   email: string | null;

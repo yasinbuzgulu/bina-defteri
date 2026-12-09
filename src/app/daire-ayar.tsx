@@ -11,7 +11,6 @@ import { errorMessage } from '@/lib/errors';
 import { formatMoney, parseMoney } from '@/lib/money';
 import { spacing } from '@/theme';
 
-/** AP-02: daire adı, kat ve daireye özel aidat. Kaydı olmayan daire silinebilir. */
 export default function UnitSettings() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { building } = useBuilding();

@@ -12,7 +12,6 @@ import { spacing } from '@/theme';
 
 const RESEND_SECONDS = 60;
 
-/** GR-01: 6 haneli kodu doğrula. 6. hane girilince kendiliğinden dener. */
 export default function VerifyCode() {
   const { email = '' } = useLocalSearchParams<{ email: string }>();
   const [code, setCode] = useState('');

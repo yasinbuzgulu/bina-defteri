@@ -9,7 +9,6 @@ import { AppText } from './AppText';
 
 type Props = {
   label: string;
-  /** YYYY-MM-DD */
   value: string;
   onChange: (iso: string) => void;
   maximumDate?: Date;
@@ -22,7 +21,6 @@ function parse(iso: string): Date {
   return new Date(y, (m ?? 1) - 1, d ?? 1, 12);
 }
 
-/** Tarih seçimi: iOS'ta kompakt yerel seçici, Android'de diyalog. */
 export function DateField({ label, value, onChange, maximumDate, minimumDate, style }: Props) {
   const { colors, scheme } = useTheme();
   const [open, setOpen] = useState(false);

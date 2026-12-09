@@ -1,9 +1,3 @@
-/**
- * Ekranı gerçek sağlayıcılar (tema, react-query, oturum, apartman, toast) ve
- * expo-router ile açar. Ağ istekleri bellek içi sahte arka uca gider.
- *
- *   const { backend } = await renderScreen('/odedim', { odedim: IPaid }, { db: residentDb() });
- */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
@@ -30,7 +24,6 @@ export type RenderScreenOptions = {
   db?: Db;
   user?: FakeUser | null;
   rpc?: Record<string, RpcHandler>;
-  /** Cihazda önceden kayıtlı değerler (AsyncStorage), ör. son kullanılan e-postalar. */
   storage?: Record<string, string>;
 };
 
@@ -88,10 +81,7 @@ export async function renderScreen(
   }
 
   const router = await renderRouter({ _layout: RootLayout, ...routes }, { initialUrl });
-  // renderRouter kendi içinde jest.useFakeTimers() açıyor ve kapatmıyor. Ağ yanıtları ve
-  // react-query bildirimleri (setTimeout) gerçek zaman ister: çizimden hemen sonra geri döneriz.
-  // Sahte yanıtlar yalnız Promise kullandığı için çizim sırasında başlayan istekler de tamamlanır.
+  // renderRouter sahte zamanlayıcı açıp kapatmıyor; ağ yanıtları gerçek zaman ister.
   jest.useRealTimers();
   return { backend, router };
 }
-

@@ -1,14 +1,10 @@
-/**
- * Bina Defteri tasarım token'ları. "Defter" motifi: sıcak kâğıt zemin, mürekkep lacivert,
- * yalnız birincil aksiyonda kehribar. Durum renkleri her zaman yazıyla birlikte kullanılır.
- */
 import { Platform, type TextStyle } from 'react-native';
 
 const palette = {
   ink900: '#12243F',
-  ink800: '#1B355C', // logo laciverti — ana renk
+  ink800: '#1B355C',
   ink700: '#2A4A77',
-  amber: '#E89C34', // logo kehribarı — yalnız birincil buton
+  amber: '#E89C34',
   amberDeep: '#8F5400',
   amberSoft: '#FCEFD9',
   green: '#1E7A4C',
@@ -95,7 +91,6 @@ export const spacing = {
 
 export const radius = { sm: 8, md: 12, lg: 16, xl: 22, pill: 999 } as const;
 
-/** iOS metin stilleri (Dynamic Type ile ölçeklenir). */
 export const type = {
   largeTitle: { fontSize: 34, lineHeight: 41, fontWeight: '700', letterSpacing: 0.37 },
   title1: { fontSize: 28, lineHeight: 34, fontWeight: '700', letterSpacing: 0.36 },

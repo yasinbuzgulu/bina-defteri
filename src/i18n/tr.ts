@@ -1,4 +1,3 @@
-/** Kullanıcıya görünen tüm metinler. "Siz" hitabı, sade dil, teknik terim yok. */
 export const tr = {
   common: {
     appName: 'Bina Defteri',
@@ -284,7 +283,7 @@ export const tr = {
     open: 'Dekontu incele',
     receiptImage: 'Dekont görseli',
     zoomHint: 'Büyütmek için dokunun',
-    openPdf: "PDF dekontu aç",
+    openPdf: 'PDF dekontu aç',
     noReceipt: 'Bu ödemeye dekont eklenmemiş.',
     rejected: 'Ödeme reddedildi',
   },
@@ -328,7 +327,6 @@ export const tr = {
     noDebt: 'Yok',
     footer: (d: string) =>
       `Bina Defteri ile ${d} tarihinde hazırlandı. Tutarlar yönetimin girdiği kayıtlara dayanır.`,
-    // RP-03..07
     typeLabel: 'Rapor türü',
     personalBadge: 'Kişisel veri',
     types: {

@@ -15,10 +15,6 @@ type Props = {
   testID?: string;
 };
 
-/**
- * Ekran kabı. Native başlıklı (large title) ekranlarda içerik otomatik olarak başlığın altına
- * yerleşir (contentInsetAdjustmentBehavior). `footer` alt güvenli alana yapışan aksiyon alanıdır.
- */
 export function Screen({
   children,
   scroll = true,

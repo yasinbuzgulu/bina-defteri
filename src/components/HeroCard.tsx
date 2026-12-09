@@ -5,10 +5,6 @@ import Svg, { Rect } from 'react-native-svg';
 
 import { radius, spacing, useTheme } from '@/theme';
 
-/**
- * Ana ekranın lacivert özet kartı ("defter kapağı").
- * Sağ altta çok soluk bir apartman cephesi (pencere ızgarası) deseni vardır.
- */
 export function HeroCard({ children, pattern = true }: { children: ReactNode; pattern?: boolean }) {
   const { colors } = useTheme();
   return (
@@ -25,7 +21,6 @@ export function HeroCard({ children, pattern = true }: { children: ReactNode; pa
   );
 }
 
-/** Pencere ızgarası: 4 sütun × 5 kat; bazı pencereler "yanık" (biraz daha parlak). */
 function FacadePattern() {
   const cols = 4;
   const rows = 5;
@@ -68,10 +63,6 @@ function FacadePattern() {
 
 export type UnitStripStatus = 'paid' | 'partial' | 'open';
 
-/**
- * Daire şeridi: her daire bir dilim. Dolu = ödedi, yarı saydam = kısmen, soluk = ödemedi.
- * Renk tek başına bilgi taşımaz; altında "7/12 daire ödedi" yazısı her zaman vardır.
- */
 export function UnitStrip({ statuses }: { statuses: UnitStripStatus[] }) {
   const paid = statuses.filter((s) => s === 'paid').length;
   return (

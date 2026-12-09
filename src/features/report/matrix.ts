@@ -1,7 +1,3 @@
-/**
- * RP-04: yıllık aidat çizelgesi — satırda daireler, sütunda aylar; her hücre o ayın borcunun durumu.
- * Kişisel veri içerir (kimin ödemediği görünür): yalnız yönetim içindir.
- */
 import { tr } from '@/i18n/tr';
 import { formatPeriod } from '@/lib/date';
 
@@ -35,7 +31,6 @@ export type DuesMatrix = {
   totals: { charged: number; paid: number; remaining: number; rate: number | null };
 };
 
-/** Bir ayın (o daireye ait) borçlarından hücre durumu. `today`: YYYY-MM-DD. */
 export function cellStatus(charges: MatrixCharge[], today: string): CellStatus {
   if (charges.length === 0) return 'yok';
   const tutar = charges.reduce((s, c) => s + c.tutar, 0);

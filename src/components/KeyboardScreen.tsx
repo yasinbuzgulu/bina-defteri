@@ -13,15 +13,12 @@ import { spacing, useTheme } from '@/theme';
 
 type Props = {
   children: ReactNode;
-  /** Klavyenin hemen üstünde duran aksiyon alanı (birincil buton). */
   footer?: ReactNode;
   edges?: Edge[];
   contentStyle?: ViewStyle;
-  /** Başlıklı stack ekranında header yüksekliği kadar kaydırma. */
   headerOffset?: number;
 };
 
-/** Form ekranları: içerik kayar, birincil buton klavyenin üstünde kalır. */
 export function KeyboardScreen({
   children,
   footer,

@@ -25,7 +25,6 @@ import { spacing } from '@/theme';
 
 const OTHER = '__baska__';
 
-/** AD-03: ödeme kaydı (tutar, yöntem, tarih, ödeyen). Dağıtım sunucuda tek transaction'da yapılır. */
 export default function RecordPayment() {
   const params = useLocalSearchParams<{ unit?: string }>();
   const { building } = useBuilding();

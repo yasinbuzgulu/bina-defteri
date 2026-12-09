@@ -25,7 +25,6 @@ type Props = {
   testID?: string;
 };
 
-/** iOS tarzı liste satırı. Gruplu bölüm (ListSection) içinde kullanılır. */
 export function ListRow({
   title,
   subtitle,

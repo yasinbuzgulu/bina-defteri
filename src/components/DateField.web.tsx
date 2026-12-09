@@ -7,7 +7,6 @@ import { AppText } from './AppText';
 
 type Props = { label: string; value: string; onChange: (iso: string) => void; style?: ViewStyle };
 
-/** Web önizlemesi: tarayıcının tarih alanı. */
 export function DateField({ label, value, onChange, style }: Props) {
   const { colors } = useTheme();
   return (

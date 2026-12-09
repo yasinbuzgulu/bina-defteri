@@ -66,7 +66,6 @@ const TYPES: { value: ReportType; icon: LucideIcon; personal: boolean }[] = [
   { value: 'yillik', icon: CalendarRange, personal: false },
 ];
 
-/** Paylaşılacak hazır rapor: HTML'i basma anında üretilir (tarih o an). */
 type Ready = {
   build: () => { html: string; fileName: string; title: string; landscape?: boolean };
   period: string;
@@ -74,10 +73,8 @@ type Ready = {
   extra?: ReactNode;
 };
 
-/** RP-01, RP-03..07: rapor türü seç, dönemi/daireyi belirle, PDF oluştur ve paylaş. */
 export default function ReportScreen() {
   const { building, isManager } = useBuilding();
-  // RP-02: "rapor hazır" bildirimi ilgili ayla açar.
   const params = useLocalSearchParams<{ donem?: string }>();
   const [type, setType] = useState<ReportType>('aylik');
   const [donem, setDonem] = useState(
@@ -117,7 +114,7 @@ export default function ReportScreen() {
     const r = monthly.input;
     if (r) {
       ready = {
-        build: () => ({ html: '', fileName: '', title: '' }), // aylık rapor shareReportPdf ile
+        build: () => ({ html: '', fileName: '', title: '' }),
         period: formatPeriod(donem),
         lines: [
           { label: t.balance, value: formatMoney(r.cash.bakiye), strong: true },
@@ -479,7 +476,6 @@ function YearSwitcher({
   );
 }
 
-/** Aidat çizelgesinin uygulama içi küçük önizlemesi (en çok 12 daire). */
 function MiniMatrix({
   label,
   rows,

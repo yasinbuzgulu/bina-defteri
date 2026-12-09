@@ -31,7 +31,6 @@ import { radius, spacing, useTheme } from '@/theme';
 
 type Row = Tables<'payments'> & { unit: { ad: string } | null };
 
-/** TF-06: yönetici sakinin bildirdiği ödemeyi dekontuyla birlikte tek ekranda inceler, onaylar ya da reddeder. */
 export default function ReceiptReview() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { building, isManager } = useBuilding();

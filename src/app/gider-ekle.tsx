@@ -35,7 +35,6 @@ const KATEGORILER: Kategori[] = [
   'diger',
 ];
 
-/** GD-01: gider kaydı. Fiş fotoğrafı özel depoya yüklenir. */
 export default function AddExpense() {
   const buildingId = useBuildingId();
   const { userId } = useAuth();

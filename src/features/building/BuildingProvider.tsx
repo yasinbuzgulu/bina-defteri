@@ -23,7 +23,6 @@ type BuildingState = {
   building: Tables<'buildings'> | null;
   role: Enums<'member_role'> | null;
   isManager: boolean;
-  /** Duyuru yazabilir: yönetim ya da duyuru yetkisi verilmiş sakin (DY-04). */
   canPost: boolean;
   setActive: (buildingId: string) => void;
   refetch: () => Promise<unknown>;
@@ -89,7 +88,6 @@ export function useBuilding(): BuildingState {
   return ctx;
 }
 
-/** Aktif apartman kimliği; yalnız apartman seçiliyken render edilen ekranlarda kullanın. */
 export function useBuildingId(): string {
   const { building } = useBuilding();
   return building?.id ?? '';

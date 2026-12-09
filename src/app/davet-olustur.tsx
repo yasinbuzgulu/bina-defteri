@@ -26,7 +26,6 @@ import { radius, spacing, useTheme } from '@/theme';
 
 type Tip = Enums<'occupancy_type'>;
 
-/** DV-01: davet oluştur ve sistem paylaşım menüsüyle gönder. DV-04'teki sakini bağlamak için de kullanılır. */
 export default function CreateInvite() {
   const p = useLocalSearchParams<{
     unit: string;

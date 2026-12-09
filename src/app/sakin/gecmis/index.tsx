@@ -21,10 +21,6 @@ import { showActions } from '@/lib/actionSheet';
 import { errorMessage } from '@/lib/errors';
 import type { Tables } from '@/lib/supabase';
 
-/**
- * DB-02: sakinin kendi döneminin borç ve ödeme geçmişi.
- * DK-01: dekontlu ödemeye dokununca görüntüle / indir-paylaş; onay bekliyorsa değiştir.
- */
 export default function History() {
   const { userId } = useAuth();
   const { building } = useBuilding();

@@ -10,10 +10,6 @@ import { configureNotificationHandler, registerPushToken } from './push';
 
 configureNotificationHandler();
 
-/**
- * Oturum açıkken, izin daha önce verildiyse token'ı sessizce yeniler.
- * Bildirime dokunulunca ilgili apartmanın duyurular sekmesini açar.
- */
 export function PushBootstrap() {
   const { userId } = useAuth();
   const { memberships, setActive } = useBuilding();
@@ -31,7 +27,6 @@ export function PushBootstrap() {
       setActive(m.building_id);
       const manager = m.rol === 'yonetici' || m.rol === 'yardimci';
       if (data.tur === 'rapor') {
-        // RP-02: "rapor hazır" → ilgili ayın rapor ekranı
         if (manager)
           router.push({
             pathname: '/rapor',

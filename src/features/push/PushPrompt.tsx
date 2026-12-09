@@ -14,10 +14,6 @@ import {
   type PushStatus,
 } from './push';
 
-/**
- * Bildirim izni bağlamında istenir: duyurular ekranında, gerekçesiyle.
- * İlk açılışta sistem penceresi çıkmaz; kullanıcı "Bildirimleri aç"a dokunursa sorulur.
- */
 export function PushPrompt() {
   const { colors } = useTheme();
   const [status, setStatus] = useState<PushStatus | null>(null);

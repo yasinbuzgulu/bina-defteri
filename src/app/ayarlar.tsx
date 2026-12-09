@@ -29,7 +29,6 @@ import { formatMoney, parseMoney } from '@/lib/money';
 import type { Tables } from '@/lib/supabase';
 import { spacing } from '@/theme';
 
-/** AP-03: apartman bilgileri, aidat ve şeffaflık ayarları. */
 export default function BuildingSettings() {
   const { building } = useBuilding();
   if (!building) return <ModalCancel />;

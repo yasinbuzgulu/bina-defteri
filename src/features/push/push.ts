@@ -11,7 +11,6 @@ const DISMISS_KEY = 'bina-defteri:push-sorma';
 
 export type PushStatus = 'unsupported' | 'undetermined' | 'granted' | 'denied';
 
-/** Uygulama açıkken gelen bildirim de banner olarak görünsün. */
 export function configureNotificationHandler() {
   if (Platform.OS === 'web') return;
   Notifications.setNotificationHandler({
@@ -35,10 +34,6 @@ function projectId(): string | undefined {
   return extra?.eas?.projectId ?? Constants.easConfig?.projectId;
 }
 
-/**
- * İzin verilmişse Expo push token'ını alır ve sunucuya kaydeder.
- * EAS projectId yoksa (henüz `eas init` yapılmadıysa) sessizce vazgeçer.
- */
 export async function registerPushToken(): Promise<boolean> {
   if ((await getPushStatus()) !== 'granted') return false;
   const id = projectId();
@@ -57,7 +52,6 @@ export async function registerPushToken(): Promise<boolean> {
   }
 }
 
-/** Kullanıcı "Bildirimleri aç"a dokunduğunda: sistem izni + token kaydı. */
 export async function enablePush(): Promise<PushStatus> {
   if (Platform.OS === 'web' || !Device.isDevice) return 'unsupported';
   const { status } = await Notifications.requestPermissionsAsync();
@@ -66,7 +60,7 @@ export async function enablePush(): Promise<PushStatus> {
   return 'granted';
 }
 
-/** Çıkışta bu cihazın token'ını hesaptan ayır (başka hesabın bildirimi bu cihaza gelmesin). */
+// Başka hesabın bildirimi bu cihaza gelmesin.
 export async function unregisterPushToken(): Promise<void> {
   const token = await AsyncStorage.getItem(TOKEN_KEY);
   if (!token) return;

@@ -1,7 +1,3 @@
-/**
- * RP-05: borçlu listesi — borcu olan daireler, açık dönemleri ve gecikmiş tutarları.
- * Kişisel veri içerir: yalnız yönetim içindir.
- */
 import { tr } from '@/i18n/tr';
 import { formatDate, formatPeriodList } from '@/lib/date';
 

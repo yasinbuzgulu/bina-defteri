@@ -16,7 +16,6 @@ const MAX_BYTES = 10 * 1024 * 1024;
 
 export type ReceiptSource = 'camera' | 'library' | 'file';
 
-/** Kamera, galeri ya da dosyalardan (PDF/görsel) tek bir dekont seçtirir. Vazgeçilirse null. */
 export async function pickReceipt(source: ReceiptSource): Promise<PickedImage | 'tooLarge' | null> {
   if (source === 'file') {
     const res = await DocumentPicker.getDocumentAsync({
@@ -41,10 +40,6 @@ export async function pickReceipt(source: ReceiptSource): Promise<PickedImage | 
   return a ? { uri: a.uri, mimeType: a.mimeType } : null;
 }
 
-/**
- * Fiş/dekont: kamera, galeri ya da (allowDocument ile) PDF dosyası.
- * İzin, kullanıcı seçtiği anda istenir.
- */
 export function ReceiptPicker({
   label,
   value,

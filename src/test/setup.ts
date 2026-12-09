@@ -1,18 +1,14 @@
-/* Ekran testleri için ortak kurulum (jest setupFiles). */
 import { backendFetch } from './backend';
 
 process.env.EXPO_PUBLIC_SUPABASE_URL = 'http://supabase.test';
 process.env.EXPO_PUBLIC_SUPABASE_KEY = 'test-anon-key';
 
-// supabase-js global fetch'i istemci oluşurken yakalar: yönlendirme en başta kurulmalı.
+// supabase-js fetch'i istemci oluşurken yakalıyor; yönlendirme en başta kurulmalı.
 globalThis.fetch = backendFetch as typeof fetch;
 
-// Animasyonlar: bkz. src/test/mocks/reanimated.ts. expo-router/testing-library de reanimated'i
-// `react-native-reanimated/mock` ile taklit eder; o yol package.json moduleNameMapper ile aynı dosyaya gider.
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 jest.mock('react-native-reanimated', () => require('./mocks/reanimated'));
 
-// Yerel modüller: testte gerçek cihaz davranışı yok; çağrılar kaydedilir.
 jest.mock('expo-haptics', () => ({
   notificationAsync: jest.fn(() => Promise.resolve()),
   impactAsync: jest.fn(() => Promise.resolve()),
@@ -37,8 +33,7 @@ jest.mock('expo-share-intent', () => ({
   getShareExtensionKey: () => 'binadefteriShareKey',
 }));
 
-// react-query sonuçları bileşenlere varsayılan olarak setTimeout(0) ile bildirir; expo-router testleri
-// sahte zamanlayıcı açtığında bu bildirimler kaybolur. Testte bildirim mikro görevle yapılır.
+// react-query setTimeout ile bildiriyor; renderRouter'ın sahte zamanlayıcısında bu bildirimler kayboluyor.
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 require('@tanstack/react-query').notifyManager.setScheduler((cb: () => void) =>
   Promise.resolve().then(cb),

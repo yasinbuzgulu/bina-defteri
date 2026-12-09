@@ -16,7 +16,6 @@ import { hitSlop, minTouch, radius, spacing, useTheme } from '@/theme';
 
 import type { CashMonth } from './api';
 
-/** ‹ Aralık 2026 › — gelecek aylara gidilmez. */
 export function MonthSwitcher({
   donem,
   onChange,
@@ -58,7 +57,6 @@ export function MonthSwitcher({
   );
 }
 
-/** GD-02: ayın kasa bakiyesi + gelir/gider (lacivert kart). Yalnız toplamlar. */
 export function CashMonthCard({ data }: { data: CashMonth }) {
   const isCurrent = data.donem === currentPeriod();
   const net = data.gelir - data.gider;
@@ -102,10 +100,8 @@ function FlowPill({ icon, label, value }: { icon: LucideIcon; label: string; val
   );
 }
 
-/** Kategori renkleri: ana rengin tonları (renk tek başına bilgi taşımaz, etiket her zaman yazılı). */
 const SHADES = [1, 0.72, 0.5, 0.34, 0.22, 0.14, 0.09];
 
-/** Gider kategorileri: üstte tek parça oran şeridi, altında etiketli satırlar. */
 export function CategoryBars({ data }: { data: CashMonth }) {
   const { colors } = useTheme();
   if (!data.kategoriler.length) return null;
@@ -128,7 +124,6 @@ export function CategoryBars({ data }: { data: CashMonth }) {
           ))}
         </View>
         {data.kategoriler.map((k, i) => {
-          // yüzde gösterim içindir; para hesabı değildir
           const pct = data.gider > 0 ? Math.round((k.tutar * 100) / data.gider) : 0;
           return (
             <View

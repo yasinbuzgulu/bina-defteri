@@ -11,7 +11,6 @@ import { tr } from '@/i18n/tr';
 import { currentPeriod } from '@/lib/date';
 import { spacing } from '@/theme';
 
-/** GD-02 (sakin): apartman kasasının aylık özeti. Yönetici "sakinler kasayı görsün" açtıysa. */
 export default function ResidentCash() {
   const { building } = useBuilding();
   const [donem, setDonem] = useState(currentPeriod);

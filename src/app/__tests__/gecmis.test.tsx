@@ -6,7 +6,6 @@ import { captureDialogs } from '@/test/dialogs';
 import { charge, payment, residentDb, USER } from '@/test/factories';
 import { renderScreen } from '@/test/render';
 
-// Seçilecek dosya; her test kendi değerini atar.
 let mockPicked: unknown = { canceled: true, assets: null };
 jest.mock('expo-document-picker', () => ({
   getDocumentAsync: () => Promise.resolve(mockPicked),

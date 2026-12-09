@@ -8,7 +8,6 @@ import { useBuilding } from '@/features/building/BuildingProvider';
 import { pendingInvite } from '@/features/invites/pending';
 import { useTheme } from '@/theme';
 
-/** Giriş kapısı: oturum → profil → bekleyen davet → apartman → role göre sekmeler. */
 export default function Gate() {
   const { session, profile, profileComplete } = useAuth();
   const { memberships, isLoading, error, isManager, refetch } = useBuilding();

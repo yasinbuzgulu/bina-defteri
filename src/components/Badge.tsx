@@ -18,7 +18,6 @@ export type BadgeStatus =
 
 type Props = { status: BadgeStatus; label?: string };
 
-/** Durum rozeti: renk her zaman yazıyla birlikte (renk körü kullanıcılar için). */
 export function Badge({ status, label }: Props) {
   const { colors } = useTheme();
   const map = {

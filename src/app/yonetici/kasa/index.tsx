@@ -33,7 +33,6 @@ import { errorMessage } from '@/lib/errors';
 import { formatMoney } from '@/lib/money';
 import { spacing, useTheme } from '@/theme';
 
-/** Kasa (GD-02): ay seçimi, ay sonu kasa bakiyesi, gider dağılımı, onay bekleyenler, ayın giderleri. */
 export default function Cash() {
   const { building } = useBuilding();
   const [donem, setDonem] = useState(currentPeriod);
