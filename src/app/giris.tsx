@@ -59,7 +59,8 @@ export default function SignIn() {
       options: { shouldCreateUser: true },
     });
     setSending(false);
-    if (error) {
+    // Aynı adrese 60 saniye içinde ikinci kod istenince Supabase 429 döner; ilk kod geçerli olduğu için kod ekranına geçilir.
+    if (error && error.code !== 'over_email_send_rate_limit') {
       setServerError(errorMessage(error));
       return;
     }

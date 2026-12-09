@@ -16,5 +16,17 @@ describe('errorMessage', () => {
       tr.errors.notConfigured,
     ));
 
+  it('Supabase bekleme süresi hatası "bir şeyler ters gitti" yerine bekleme mesajı olur', () =>
+    expect(
+      errorMessage(
+        Object.assign(
+          new Error('For security purposes, you can only request this after 46 seconds.'),
+          {
+            status: 429,
+          },
+        ),
+      ),
+    ).toBe(tr.auth.tooMany));
+
   it('bilinmeyen hata', () => expect(errorMessage(null)).toBe(tr.common.unknownError));
 });
