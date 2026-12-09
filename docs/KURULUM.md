@@ -86,3 +86,5 @@ Değişirse: `npx eas-cli env:create --environment production --name EXPO_PUBLIC
 ### Giriş e-postası ayarı (tek komut)
 `node scripts/setup-auth.mjs` Supabase Auth ayarlarını yapar: Gmail SMTP (binadefteri.app@gmail.com), 6 haneli kodlu e-posta şablonları, 10 dk kod süresi, saatlik 30 e-posta sınırı ve `binadefteri://` yönlendirmesi.
 İki gizli bilgi sorar (ekranda görünmez, kaydedilmez): Supabase kişisel erişim anahtarı (supabase.com/dashboard/account/tokens) ve Gmail uygulama şifresi (myaccount.google.com/apppasswords). Ortam değişkeniyle de verilebilir: `SUPABASE_ACCESS_TOKEN`, `GMAIL_APP_PASSWORD`. İş bitince Supabase anahtarını silin.
+
+Derleme başında `scripts/check-supabase-env.mjs` adres ile anahtarın aynı projeye ait olduğunu doğrular; uyuşmazsa derleme durur. (9 Ara: Expo panelindeki Supabase entegrasyonu adresi ABD'de açtığı yeni bir projeye çevirmiş, Build 3'te giriş çalışmamıştı.)

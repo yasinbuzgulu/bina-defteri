@@ -72,7 +72,8 @@
     "test:db": "bash scripts/test-db.sh",
     "db:start": "supabase db start",
     "check": "npm run typecheck && npm run lint && npm test -- --ci --coverage --coverageReporters=text-summary",
-    "test:e2e": "node e2e/smoke.mjs"
+    "test:e2e": "node e2e/smoke.mjs",
+    "eas-build-pre-install": "node scripts/check-supabase-env.mjs"
   },
   "private": true,
   "jest": {
