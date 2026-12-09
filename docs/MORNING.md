@@ -1,6 +1,15 @@
 # Günaydın Yasin — Sabah raporu
 
-_Son güncelleme: 8 Aralık 2026 — Faz 0–4 görev listesi tamam_
+_Son güncelleme: 9 Aralık 2026 — TestFlight Build 8_
+
+## 9 Aralık: TestFlight düzeltmeleri (Build 4–8)
+
+- Build 4: EAS'taki Supabase adresi yanlış projeye çevrilmişti; derleme başında adres/anahtar kontrolü eklendi.
+- Build 6: ad-soyad formu kaydedince ikinci kez açılıyordu (react-query bildirim gecikmesi); doğrulandı, düzeldi.
+- Build 7: başlangıç ekranından çıkış; "Bu cihazdaki hesaplar"da sola kaydırıp kaldırma. Yasin telefonda denedi, ikisi de çalışıyor.
+- Build 8: 60 sn içinde ikinci kod isteğinde "Bir şeyler ters gitti" yerine kod ekranına geçiş.
+- Her hata için otomatik kontrol ve `docs/HATALAR.md` satırı; `npm run unused` CI'da.
+- Yasin'den bekleyenler: Expo panelindeki Supabase entegrasyonunu kesmek; ABD'deki boş Supabase projesini silmek; TestFlight harici test incelemesi.
 
 ## Kod GitHub'da
 
