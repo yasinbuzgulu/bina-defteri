@@ -1,11 +1,21 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { UserRound } from 'lucide-react-native';
+import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import { z } from 'zod';
 
-import { AppText, BrandMark, Button, KeyboardScreen, TextField } from '@/components';
+import {
+  AppText,
+  BrandMark,
+  Button,
+  KeyboardScreen,
+  ListRow,
+  ListSection,
+  TextField,
+} from '@/components';
+import { getRecentEmails } from '@/features/auth/recentEmails';
 import { tr } from '@/i18n/tr';
 import { errorMessage } from '@/lib/errors';
 import { DEMO_EMAIL, supabase } from '@/lib/supabase';
@@ -29,7 +39,16 @@ export default function SignIn() {
     defaultValues: { email: '' },
   });
 
-  const onSubmit = handleSubmit(async ({ email }) => {
+  // TF-03: bu cihazda daha önce giriş yapılan hesaplar
+  const [recent, setRecent] = useState<string[]>([]);
+  useEffect(() => {
+    getRecentEmails().then(setRecent);
+  }, []);
+
+  const onSubmit = handleSubmit(({ email }) => sendCode(email));
+
+  const sendCode = async (email: string) => {
+    if (sending) return;
     setServerError(null);
     if (email === DEMO_EMAIL) {
       router.push({ pathname: '/kod', params: { email } });
@@ -46,7 +65,7 @@ export default function SignIn() {
       return;
     }
     router.push({ pathname: '/kod', params: { email } });
-  });
+  };
 
   return (
     <KeyboardScreen
@@ -74,6 +93,21 @@ export default function SignIn() {
           {tr.auth.welcomeBody}
         </AppText>
       </View>
+      {recent.length ? (
+        <ListSection header={tr.auth.recentTitle}>
+          {recent.map((e, i) => (
+            <ListRow
+              key={e}
+              icon={UserRound}
+              title={e}
+              subtitle={tr.auth.recentHint}
+              onPress={() => sendCode(e)}
+              accessibilityLabel={tr.auth.continueAs(e)}
+              isLast={i === recent.length - 1}
+            />
+          ))}
+        </ListSection>
+      ) : null}
       <Controller
         control={control}
         name="email"

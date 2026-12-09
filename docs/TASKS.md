@@ -93,8 +93,8 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 
 - [x] TF-01 PDF raporlarda sol/sağ kenar boşluğu (iOS @page kenarını yok sayıyor; expo-print margins) — PDF_MARGINS ≈12 mm, share.test.ts
 - [x] TF-02 Apartman logosu kaydedilmiyor (Storage upsert RLS'e takılıyor: 400/403) — upsert kaldırıldı (canlıda denendi: upsert 403, upsertsiz 200); kurulumda logo yüklenemezse söylenir
-- [ ] TF-03 Girişi kolaylaştır: oturum açık kalır; son kullanılan hesaplar tek dokunuşla, hesap değiştirme
-- [ ] TF-04 Aynı kişi bir apartmanda yönetici, başka birinde sakin ya da birçok yerde yönetici: geçiş görünür ve kolay
+- [x] TF-03 Girişi kolaylaştır: oturum açık kalır; son kullanılan hesaplar tek dokunuşla, hesap değiştirme — oturum zaten kalıcı (çıkış yapılmadıkça kod istenmez); giriş ekranında "Bu cihazdaki hesaplar" (en çok 3, yalnız adres)
+- [x] TF-04 Aynı kişi bir apartmanda yönetici, başka birinde sakin ya da birçok yerde yönetici: geçiş görünür ve kolay — üyelik apartman başına rol (zaten vardı); başlıktaki geçiş düğmesi artık tek apartmanda da görünür (ekle / davetle katıl)
 - [ ] TF-05 Bankadan "Paylaş" ile dekont: paylaşım menüsünde Bina Defteri (uzantı doğrulaması, PDF/görsel/bağlantı)
 - [x] TF-06 Yönetici onay/ret ekranında dekontu uygulama içinde görür (tek ekranda dekont + Onayla/Reddet) — /dekont-incele: görsel tam genişlik (dokununca büyür), PDF'i aç, paylaş, Onayla/Reddet; Kasa'da "Dekontu incele"
 

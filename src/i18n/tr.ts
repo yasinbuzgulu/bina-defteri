@@ -34,6 +34,9 @@ export const tr = {
   occupancyType: { ev_sahibi: 'Ev sahibi', kiraci: 'Kiracı' },
   role: { yonetici: 'Yönetici', yardimci: 'Yardımcı yönetici', sakin: 'Sakin' },
   auth: {
+    recentTitle: 'Bu cihazdaki hesaplar',
+    recentHint: 'Dokunun, giriş kodu gönderilsin',
+    continueAs: (e: string) => `${e} ile giriş kodu gönder`,
     welcomeTitle: 'Apartmanınızın defteri, cebinizde',
     welcomeBody:
       'Aidat, ödeme ve duyurular tek yerde. Kim ödedi, para nereye gitti; herkes aynı defteri görür.',

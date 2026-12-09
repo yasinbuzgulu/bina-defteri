@@ -6,10 +6,13 @@ import { tr } from '@/i18n/tr';
 
 import { HeaderIconButton } from './HeaderIconButton';
 
-/** AP-04: birden fazla apartman varsa başlıkta seçici; tek apartmanda görünmez. */
+/**
+ * AP-04 / TF-04: başlıkta apartman ve rol seçici. Tek apartmanda da görünür: aynı kişi
+ * başka bir apartmanda yönetici ya da sakin olabilir (ekle / davet koduyla katıl buradan).
+ */
 export function BuildingSwitchButton() {
   const { memberships } = useBuilding();
-  if (!memberships || memberships.length < 2) return null;
+  if (!memberships || memberships.length === 0) return null;
   return (
     <HeaderIconButton
       icon={ArrowLeftRight}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText, Button, CodeInput, KeyboardScreen } from '@/components';
+import { rememberEmail } from '@/features/auth/recentEmails';
 import { tr } from '@/i18n/tr';
 import { errorMessage } from '@/lib/errors';
 import { DEMO_CODE, DEMO_EMAIL, supabase } from '@/lib/supabase';
@@ -45,6 +46,7 @@ export default function VerifyCode() {
       return;
     }
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+    rememberEmail(email).catch(() => undefined);
     router.dismissAll();
     router.replace('/');
   };

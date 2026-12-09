@@ -30,6 +30,8 @@ export type RenderScreenOptions = {
   db?: Db;
   user?: FakeUser | null;
   rpc?: Record<string, RpcHandler>;
+  /** Cihazda önceden kayıtlı değerler (AsyncStorage), ör. son kullanılan e-postalar. */
+  storage?: Record<string, string>;
 };
 
 function fakeJwt(sub: string): string {
@@ -63,6 +65,7 @@ export async function renderScreen(
   const backend = createFakeBackend({ db: opts.db, user, rpc: opts.rpc });
   setBackend(backend);
   await seedSession(user);
+  for (const [k, v] of Object.entries(opts.storage ?? {})) await AsyncStorage.setItem(k, v);
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false, gcTime: Infinity }, mutations: { retry: false } },
   });
