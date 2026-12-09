@@ -26,9 +26,8 @@ import {
   type PendingPayment,
 } from '@/features/cash/api';
 import { CashMonthCard, CategoryBars, MonthSwitcher } from '@/features/cash/CashMonthCard';
-import { openReceipt, shareReceipt } from '@/features/cash/receiptFile';
 import { tr } from '@/i18n/tr';
-import { askText, showActions } from '@/lib/actionSheet';
+import { askText } from '@/lib/actionSheet';
 import { currentPeriod, formatDate } from '@/lib/date';
 import { errorMessage } from '@/lib/errors';
 import { formatMoney } from '@/lib/money';
