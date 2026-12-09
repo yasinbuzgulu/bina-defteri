@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { router, Stack } from 'expo-router';
-import { useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { z } from 'zod';
@@ -24,6 +24,7 @@ export default function CompleteProfile() {
   const { userId, profile, profileComplete, refetchProfile } = useAuth();
   const [editing] = useState(profileComplete);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const soyadRef = useRef<ComponentRef<typeof TextInput>>(null);
   const telRef = useRef<ComponentRef<typeof TextInput>>(null);
@@ -36,6 +37,13 @@ export default function CompleteProfile() {
       kvkk: !!profile?.kvkk_onay_at,
     },
   });
+
+  // Yönlendirme, güncel profil ekranlara ulaştıktan sonra yapılır; yoksa giriş kapısı eski profili görüp formu yeniden açıyordu.
+  useEffect(() => {
+    if (!saved || !profileComplete) return;
+    if (editing) router.back();
+    else router.replace('/');
+  }, [saved, profileComplete, editing]);
 
   const onSubmit = handleSubmit(async (v) => {
     if (!userId) return;
@@ -56,9 +64,7 @@ export default function CompleteProfile() {
       return;
     }
     await refetchProfile();
-    setSaving(false);
-    if (editing) router.back();
-    else router.replace('/');
+    setSaved(true);
   });
 
   const e = formState.errors;
