@@ -276,6 +276,15 @@ export const tr = {
     remaining: (s: string) => `${s} kaldı`,
     payments: 'Ödemeler',
   },
+  review: {
+    title: 'Ödeme bildirimi',
+    open: 'Dekontu incele',
+    receiptImage: 'Dekont görseli',
+    zoomHint: 'Büyütmek için dokunun',
+    openPdf: "PDF dekontu aç",
+    noReceipt: 'Bu ödemeye dekont eklenmemiş.',
+    rejected: 'Ödeme reddedildi',
+  },
   report: {
     open: 'Raporlar (PDF)',
     screenTitle: 'Raporlar',

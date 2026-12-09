@@ -106,6 +106,7 @@ function RootStack() {
         <Stack.Screen name="odeme-kaydet" options={{ title: tr.payment.title, ...sheet }} />
         <Stack.Screen name="gider-ekle" options={{ title: tr.expense.title, ...sheet }} />
         <Stack.Screen name="ek-borc" options={{ title: tr.extra.title, ...sheet }} />
+        <Stack.Screen name="dekont-incele" options={{ title: tr.review.title, ...sheet }} />
         <Stack.Screen name="rapor" options={{ title: tr.report.screenTitle, ...sheet }} />
         <Stack.Screen name="hukuki/[doc]" options={{ title: '', ...sheet }} />
         <Stack.Screen name="duyuru-yaz" options={{ title: tr.announcements.compose, ...sheet }} />

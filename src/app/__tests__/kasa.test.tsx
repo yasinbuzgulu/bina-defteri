@@ -1,12 +1,13 @@
 import { fireEvent, screen, waitFor } from 'expo-router/testing-library';
 
+import Review from '@/app/dekont-incele';
 import Cash from '@/app/yonetici/kasa/index';
 import { tr } from '@/i18n/tr';
 import { captureDialogs } from '@/test/dialogs';
 import { managerDb, payment } from '@/test/factories';
 import { renderScreen } from '@/test/render';
 
-const routes = { 'yonetici/kasa/index': Cash, index: () => null };
+const routes = { 'yonetici/kasa/index': Cash, 'dekont-incele': Review, index: () => null };
 
 const cashSummary = () => ({
   donem: '2026-12',
@@ -100,17 +101,16 @@ describe('Kasa — onay bekleyen ödemeler (AD-04, DK-01, DK-02)', () => {
     expect(await screen.findByText(tr.errors.yetki_yok)).toBeTruthy();
   });
 
-  it('dekont menüsü görüntüle/paylaş seçeneklerini ve uyarıyı sunar', async () => {
-    const dialogs = captureDialogs();
+  // TF-06: dekont menüsü yerine inceleme ekranı açılır (görüntüle + paylaş + uyarı + onay/ret tek ekranda).
+  it('dekont düğmesi inceleme ekranını açar: dekont, paylaş ve uyarı orada', async () => {
     await renderScreen('/yonetici/kasa', routes, {
       db: pendingDb(),
       rpc: { cash_summary: cashSummary },
     });
-    await fireEvent.press(await screen.findByText(tr.iPaid.viewReceipt));
-    expect(dialogs.lastSheet()).toMatchObject({
-      options: [tr.receipt.view, tr.receipt.share, tr.common.cancel],
-      message: tr.receipt.disclaimerManager,
-    });
+    await fireEvent.press(await screen.findByText(tr.review.open));
+    expect(await screen.findByText(tr.review.openPdf)).toBeTruthy();
+    expect(screen.getByText(tr.receipt.share)).toBeTruthy();
+    expect(screen.getAllByText(tr.receipt.disclaimerManager).length).toBeGreaterThan(0);
   });
 
   it('dekontsuz ödemede dekont düğmesi yok', async () => {
@@ -119,6 +119,6 @@ describe('Kasa — onay bekleyen ödemeler (AD-04, DK-01, DK-02)', () => {
       rpc: { cash_summary: cashSummary },
     });
     await screen.findByText(tr.cash.approve);
-    expect(screen.queryByText(tr.iPaid.viewReceipt)).toBeNull();
+    expect(screen.queryByText(tr.review.open)).toBeNull();
   });
 });

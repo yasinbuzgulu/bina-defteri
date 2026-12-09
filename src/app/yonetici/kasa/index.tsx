@@ -171,25 +171,11 @@ function PendingRow({
       <View style={styles.actions}>
         {p.dekont_url ? (
           <Button
-            title={tr.iPaid.viewReceipt}
+            title={tr.review.open}
             variant="tinted"
             size="small"
             style={styles.action}
-            onPress={() => {
-              const path = p.dekont_url!;
-              const guard = (fn: () => Promise<boolean>) => () =>
-                fn()
-                  .then((ok) => (ok ? undefined : toast(tr.receipt.openFailed)))
-                  .catch(() => toast(tr.receipt.openFailed));
-              showActions(
-                tr.iPaid.receipt,
-                [
-                  { label: tr.receipt.view, onPress: guard(() => openReceipt(path)) },
-                  { label: tr.receipt.share, onPress: guard(() => shareReceipt(path, p.tarih)) },
-                ],
-                tr.receipt.disclaimerManager,
-              );
-            }}
+            onPress={() => router.push({ pathname: '/dekont-incele', params: { id: p.id } })}
           />
         ) : null}
         <Button
