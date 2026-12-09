@@ -63,8 +63,8 @@ export const tr = {
     phoneHint: 'Yalnız apartman yönetimi görür.',
     nameRequired: 'Bu alan zorunlu.',
     consent:
-      'Aydınlatma metnini okudum; verilerimin Bina Defteri hizmeti için yurt dışındaki (AB, Frankfurt) sunucularda işlenmesine açık rıza veriyorum.',
-    consentLink: 'KVKK aydınlatma metni',
+      'Aydınlatma metnini okudum, verilerimin bu metinde anlatıldığı şekilde işlenmesini kabul ediyorum.',
+    consentLink: 'Aydınlatma metni',
     consentRequired: 'Devam etmek için onay vermeniz gerekiyor.',
     finish: 'Başla',
   },

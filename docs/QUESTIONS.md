@@ -74,3 +74,9 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - **Sizden:**
   - Çizelgenin binada asılması ya da grupta paylaşılması isteniyorsa hukukçunuza sorun.
   - Sakin kendi ekstresini indirebilsin mi?
+
+## 20. Kayıttaki KVKK onay metni (9 Ara)
+- Yasin, profil ekranındaki onay cümlesinde "yurt dışındaki (AB, Frankfurt) sunucular" ifadesinin göze battığını ve kuşku uyandırdığını söyledi.
+- Yeni cümle: "Aydınlatma metnini okudum, verilerimin bu metinde anlatıldığı şekilde işlenmesini kabul ediyorum." Sunucunun yeri ve yurt dışı aktarım, bağlantısı hemen altında duran aydınlatma metninde anlatılmaya devam ediyor.
+- **Varsayım:** SPEC'teki "yurt dışı aktarım onayı kayıt sırasında" kararı korunuyor; onay hâlâ zorunlu ve aydınlatma metnine dayanıyor.
+- **Hukukçuya sorulacak:** 2024 KVKK değişikliğinden sonra düzenli yurt dışı aktarımın dayanağı çoğunlukla standart sözleşme (Kurula bildirimiyle); açık rıza yalnız arızi aktarım için kullanılabiliyor. Bu durumda onay kutusunun kapsamı ve Supabase/Expo ile standart sözleşme gerekip gerekmediği netleşmeli (#11 ile birlikte).

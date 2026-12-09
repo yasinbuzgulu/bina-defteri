@@ -58,6 +58,7 @@ it('seçilen ayları submit_payment ile iletir', async () => {
 - react-query bildirimleri testte mikro görevle yapılır (`notifyManager.setScheduler`), zamanlayıcıyla değil.
 - `src/test/setup*.ts` ve `src/test/backend.ts` hiçbir uygulama modülünü (`@/...`, `render.tsx`) import etmez. Ederse modül, test dosyasındaki `jest.mock(...)`'tan önce yüklenir ve taklit sessizce devreye girmez.
 - Yerel diyaloglar (eylem menüsü, metin sorusu, uyarı) `captureDialogs()` ile yakalanır (`src/test/dialogs.ts`); `src/lib/actionSheet.ts` gerçekten çalışır.
+- Bir dosyada `Redirect` ile gezinen bir testten sonraki test, önceki testin gezinme durumuyla başlayabiliyor (expo-router test aracı). Yönlendirme akışlarını ayrı dosyalara bölün ya da aynı testte doğrulayın.
 - `jest.mock` fabrikasında değişen dönüş değeri için `mock` önekli bir değişken kullanın (ör. `mockPicked`); `jest.fn()` taklitleri her testten sonra `restoreAllMocks` ile sıfırlanır.
 
 ## Kapsam eşiği

@@ -24,19 +24,19 @@ import { radius, spacing } from '@/theme';
 export default function InviteLanding() {
   const params = useLocalSearchParams<{ kod: string }>();
   const kod = normalizeInviteCode(params.kod ?? '');
-  const { session, profileComplete } = useAuth();
+  const { session, profile, profileComplete } = useAuth();
   const { setActive } = useBuilding();
   const preview = useInvitePreview(session ? kod : undefined);
   const accept = useAcceptInvite();
   const toast = useToast();
 
   useEffect(() => {
-    if (session === null || (session && !profileComplete)) {
-      pendingInvite.set(kod).then(() => router.replace(session ? '/profil-tamamla' : '/giris'));
-    } else if (session) {
+    if (session === null || (profile !== undefined && !profileComplete)) {
+      pendingInvite.set(kod).then(() => router.replace('/'));
+    } else if (profileComplete) {
       pendingInvite.clear();
     }
-  }, [session, profileComplete, kod]);
+  }, [session, profile, profileComplete, kod]);
 
   if (!session || !profileComplete) return null;
 
