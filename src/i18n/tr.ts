@@ -94,6 +94,8 @@ export const tr = {
     dueDayHint: (d: number) => `Her ayın ${d}. günü`,
     create: 'Apartmanı kur',
     created: 'Apartmanınız hazır',
+    createdLogoFailed:
+      "Apartmanınız hazır. Logo yüklenemedi; Ayarlar'dan yeniden ekleyebilirsiniz.",
     step1Title: 'Apartmanınızın adı ne?',
     step1Body: 'Yalnız ad zorunlu. Diğer bilgileri sonra da ekleyebilirsiniz.',
     step2Title: 'Adres ve banka bilgisi',
@@ -344,8 +346,7 @@ export const tr = {
         'Kimin ödemediği görünür; kişisel veri içerir. Yalnız yönetim içinde kullanın, ortak grupta paylaşmayın.',
       borclular:
         'Borçlu dairelerin listesi kişisel veri içerir. Hatırlatma için daireye bire bir yazın; grupta paylaşmayın.',
-      ekstre:
-        'Seçtiğiniz dairenin hesabı. Yalnız o dairenin sakiniyle bire bir paylaşın.',
+      ekstre: 'Seçtiğiniz dairenin hesabı. Yalnız o dairenin sakiniyle bire bir paylaşın.',
       yillik:
         'Yalnız toplamlar; kimin borçlu olduğu yazılmaz. Genel kurulda ya da grupta paylaşmaya uygundur.',
     },
@@ -355,8 +356,7 @@ export const tr = {
     unitLabel: (ad: string) => `Daire ${ad}`,
     preparedOn: (d: string) => `Hazırlanma: ${d}`,
     confidentialTag: 'Gizli · kişisel veri içerir',
-    confidentialNote:
-      'Yalnız apartman yönetimi içinde kullanın; ortak gruplarda paylaşmayın.',
+    confidentialNote: 'Yalnız apartman yönetimi içinde kullanın; ortak gruplarda paylaşmayın.',
     statementNote: 'Bu belgeyi yalnız bu dairenin sakiniyle paylaşın.',
     cell: {
       odendi: 'Ödendi',
@@ -667,7 +667,8 @@ export const tr = {
     neden_gerekli: 'Ret nedenini yazın.',
     zaten_iptal: 'Bu ödeme zaten iptal edilmiş.',
     network: 'İnternet bağlantısı yok gibi görünüyor.',
-    notConfigured: 'Uygulama sunucuya bağlanacak şekilde derlenmemiş. Lütfen geliştiriciye bildirin.',
+    notConfigured:
+      'Uygulama sunucuya bağlanacak şekilde derlenmemiş. Lütfen geliştiriciye bildirin.',
   },
 };
 

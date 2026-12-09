@@ -89,6 +89,15 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] RP-07 Yıllık faaliyet raporu (genel kurul): ay ay giren/çıkan/kasa, kategori toplamları, tahsilat oranı; kişisel veri yok
 - [x] YY-01 TestFlight: EAS projesi, iOS derlemesi, TestFlight'a yükleme (Apple girişi Yasin'de; gönderim Yasin'in onayıyla) — @yasobusan/bina-defteri, bundle com.yasinbuzgulu.binadefteri, ilk derleme (build 1) 8 Aralık; `eas build -p ios --profile production --submit`
 
+## Faz 8 — TestFlight geri bildirimi (Yasin, 9 Aralık)
+
+- [x] TF-01 PDF raporlarda sol/sağ kenar boşluğu (iOS @page kenarını yok sayıyor; expo-print margins) — PDF_MARGINS ≈12 mm, share.test.ts
+- [x] TF-02 Apartman logosu kaydedilmiyor (Storage upsert RLS'e takılıyor: 400/403) — upsert kaldırıldı (canlıda denendi: upsert 403, upsertsiz 200); kurulumda logo yüklenemezse söylenir
+- [ ] TF-03 Girişi kolaylaştır: oturum açık kalır; son kullanılan hesaplar tek dokunuşla, hesap değiştirme
+- [ ] TF-04 Aynı kişi bir apartmanda yönetici, başka birinde sakin ya da birçok yerde yönetici: geçiş görünür ve kolay
+- [ ] TF-05 Bankadan "Paylaş" ile dekont: paylaşım menüsünde Bina Defteri (uzantı doğrulaması, PDF/görsel/bağlantı)
+- [ ] TF-06 Yönetici onay/ret ekranında dekontu uygulama içinde görür (tek ekranda dekont + Onayla/Reddet)
+
 ## Faz 6 — Güvenlik denetimi (Yasin'in 8 Aralık isteği: yayından önce son adım, açık kalmasın)
 
 Yayın öncesi en son yapılır. Her madde bulgu + düzeltme + (mümkünse) kalıcı test/CI kontrolü ile kapanır. Rapor: `docs/SECURITY.md`.

@@ -71,12 +71,12 @@ export default function NewBuilding() {
         logo,
       },
       {
-        onSuccess: (id) => {
+        onSuccess: ({ id, logoFailed }) => {
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
             () => undefined,
           );
           setActive(id);
-          toast(tr.building.created);
+          toast(logoFailed ? tr.building.createdLogoFailed : tr.building.created);
           router.dismissAll();
           router.replace('/yonetici/ana');
           setTimeout(() => router.push('/daire-ekle'), 450);

@@ -30,9 +30,7 @@ export async function uploadLogo(
   const type = mimeType ?? 'image/jpeg';
   const ext = type.includes('png') ? 'png' : type.includes('webp') ? 'webp' : 'jpg';
   const path = `${buildingId}/logo-${Date.now()}.${ext}`;
-  const { error } = await supabase.storage
-    .from('logos')
-    .upload(path, body, { contentType: type, upsert: true });
+  const { error } = await supabase.storage.from('logos').upload(path, body, { contentType: type });
   if (error) throw error;
   return supabase.storage.from('logos').getPublicUrl(path).data.publicUrl;
 }
@@ -61,15 +59,17 @@ export function useCreateBuilding() {
       if (error) throw error;
       const patch: Partial<Tables<'buildings'>> = {};
       if (v.ibanAlici?.trim()) patch.iban_alici = v.ibanAlici.trim();
+      let logoFailed = false;
       if (v.logo) {
         try {
           patch.logo_url = await uploadLogo(id, v.logo.uri, v.logo.mimeType);
         } catch {
-          // Logo yüklenemese de apartman kurulmuş olur; ayarlardan tekrar denenebilir.
+          // Logo yüklenemese de apartman kurulmuş olur; kullanıcıya söylenir, ayarlardan tekrar dener.
+          logoFailed = true;
         }
       }
       if (Object.keys(patch).length) await supabase.from('buildings').update(patch).eq('id', id);
-      return id;
+      return { id, logoFailed };
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['memberships'] }),
   });
