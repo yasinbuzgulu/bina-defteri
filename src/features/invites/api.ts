@@ -26,7 +26,6 @@ const previewSchema = z.object({
   tip: z.enum(['ev_sahibi', 'kiraci']),
   durum: z.enum(['gecerli', 'iptal', 'kullanildi', 'suresi_doldu']),
 });
-export type InvitePreview = z.infer<typeof previewSchema>;
 
 export function useInvitePreview(code: string | undefined) {
   return useQuery({

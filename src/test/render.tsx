@@ -7,7 +7,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
-import { renderRouter, screen, waitFor } from 'expo-router/testing-library';
+import { renderRouter } from 'expo-router/testing-library';
 import type { ComponentType } from 'react';
 
 import { ToastProvider } from '@/components';
@@ -95,7 +95,3 @@ export async function renderScreen(
   return { backend, router };
 }
 
-/** Yükleme iskeleti bitene kadar bekler (metin görünene kadar). */
-export async function findText(text: string | RegExp) {
-  return waitFor(() => screen.getByText(text));
-}

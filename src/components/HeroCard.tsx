@@ -66,20 +66,6 @@ function FacadePattern() {
   );
 }
 
-/** İnce ilerleme çubuğu (koyu zemin üstünde). */
-export function HeroProgress({ value }: { value: number }) {
-  const pct = Math.max(0, Math.min(1, value));
-  return (
-    <View
-      style={styles.track}
-      accessibilityRole="progressbar"
-      accessibilityValue={{ min: 0, max: 100, now: Math.round(pct * 100) }}
-    >
-      <View style={[styles.fill, { width: `${pct * 100}%` }]} />
-    </View>
-  );
-}
-
 export type UnitStripStatus = 'paid' | 'partial' | 'open';
 
 /**
@@ -127,14 +113,6 @@ const styles = StyleSheet.create({
     borderRadius: 110,
     backgroundColor: 'rgba(255,255,255,0.06)',
   },
-  track: {
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-    overflow: 'hidden',
-    marginTop: spacing.sm,
-  },
-  fill: { height: 6, borderRadius: 3, backgroundColor: '#FFFFFF' },
   strip: { flexDirection: 'row', gap: 4, marginTop: spacing.md, height: 8 },
   segment: { flex: 1, borderRadius: 4 },
 });

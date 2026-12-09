@@ -21,7 +21,7 @@ export type StatementPayment = {
   yontem: string;
   durum: string;
 };
-export type StatementLine = {
+type StatementLine = {
   date: string;
   kind: 'charge' | 'payment';
   label: string;

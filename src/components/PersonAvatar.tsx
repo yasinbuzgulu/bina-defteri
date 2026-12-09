@@ -5,7 +5,7 @@ import { useTheme } from '@/theme';
 import { AppText } from './AppText';
 
 /** Ad soyaddan baş harfler. */
-export function initialsOf(name: string) {
+function initialsOf(name: string) {
   return (
     name
       .split(/\s+/)

@@ -3,7 +3,7 @@
  * Saf fonksiyonlar; kullanıcı metinleri her zaman `escapeHtml` ile kaçışlanır.
  */
 import { tr } from '@/i18n/tr';
-import { formatDate, formatPeriod } from '@/lib/date';
+import { formatDate } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
 
 export function escapeHtml(s: string): string {
@@ -37,8 +37,6 @@ export function pdfFileName(...parts: string[]): string {
     .replace(/^-|-$/g, '');
   return `${slug}.pdf`;
 }
-
-export const periodLabel = (donem: string) => formatPeriod(donem);
 
 export type Kpi = { label: string; value: string; tone?: 'green' | 'red' | 'muted'; sub?: string };
 

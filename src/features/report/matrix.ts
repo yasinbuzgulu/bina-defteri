@@ -18,8 +18,8 @@ export type MatrixCharge = {
 export type MatrixUnit = { id: string; ad: string; residents: string };
 
 export type CellStatus = 'odendi' | 'kismi' | 'gecikti' | 'bekliyor' | 'yok';
-export type MatrixCell = { status: CellStatus; tutar: number; odenen: number };
-export type MatrixRow = {
+type MatrixCell = { status: CellStatus; tutar: number; odenen: number };
+type MatrixRow = {
   unit: string;
   residents: string;
   cells: MatrixCell[];

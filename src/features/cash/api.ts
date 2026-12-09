@@ -207,7 +207,7 @@ export function useCancelPayment(buildingId: string) {
 }
 
 /** Özel `receipts` kovasına yükler ve depolama yolunu döner (görüntülemek için imzalı URL gerekir). */
-export async function uploadReceipt(
+async function uploadReceipt(
   folder: string,
   uri: string,
   mimeType?: string | null,

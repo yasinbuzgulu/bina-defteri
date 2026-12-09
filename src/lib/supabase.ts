@@ -7,8 +7,6 @@ import type { Database } from './database.types';
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const key = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '';
 
-export const isSupabaseConfigured = Boolean(url && key);
-
 // Testlerde: oturum kilidi ve otomatik yenileme zamanlayıcıları testler arasında askıda kalmasın.
 const isTest = process.env.NODE_ENV === 'test';
 

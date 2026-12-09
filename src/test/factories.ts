@@ -5,7 +5,7 @@
 import type { Db, FakeUser, Row } from './fakeBackend';
 
 export const USER: FakeUser = { id: 'user-1', email: 'sakin@ornek.test' };
-export const BUILDING_ID = 'bld-1';
+const BUILDING_ID = 'bld-1';
 
 export const building = (o: Row = {}): Row => ({
   id: BUILDING_ID,
@@ -26,7 +26,7 @@ export const building = (o: Row = {}): Row => ({
   ...o,
 });
 
-export const profile = (o: Row = {}): Row => ({
+const profile = (o: Row = {}): Row => ({
   id: USER.id,
   ad: 'Ayşe',
   soyad: 'Kaya',

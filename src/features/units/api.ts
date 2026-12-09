@@ -57,7 +57,7 @@ export function unitStatus(u: UnitRow): UnitStatus {
   return 'odendi';
 }
 
-export const unitKeys = {
+const unitKeys = {
   list: (buildingId: string) => ['units', buildingId] as const,
   detail: (unitId: string) => ['unit', unitId] as const,
 };

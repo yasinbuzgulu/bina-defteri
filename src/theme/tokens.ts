@@ -4,7 +4,7 @@
  */
 import { Platform, type TextStyle } from 'react-native';
 
-export const palette = {
+const palette = {
   ink900: '#12243F',
   ink800: '#1B355C', // logo laciverti — ana renk
   ink700: '#2A4A77',

@@ -11,7 +11,6 @@ export * from './ListSection';
 export * from './MoneyText';
 export * from './Screen';
 export * from './SegmentedControl';
-export * from './Sheet';
 export * from './Skeleton';
 export * from './TextField';
 export * from './Toast';

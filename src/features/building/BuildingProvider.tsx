@@ -13,7 +13,7 @@ import {
 import { useAuth } from '@/features/auth/AuthProvider';
 import { supabase, type Enums, type Tables } from '@/lib/supabase';
 
-export type Membership = Tables<'memberships'> & { building: Tables<'buildings'> };
+type Membership = Tables<'memberships'> & { building: Tables<'buildings'> };
 
 type BuildingState = {
   memberships: Membership[] | undefined;

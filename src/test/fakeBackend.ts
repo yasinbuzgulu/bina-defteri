@@ -7,7 +7,7 @@
 export type Row = Record<string, any>;
 export type Db = Record<string, Row[]>;
 export type RpcHandler = (args: Record<string, any>, db: Db) => unknown;
-export type Call = { method: string; path: string; body: any };
+type Call = { method: string; path: string; body: any };
 
 export type FakeUser = { id: string; email: string };
 
@@ -193,7 +193,7 @@ function headerOf(init: RequestInit | undefined, name: string): string {
 }
 
 let idSeq = 0;
-export const newId = () => `00000000-0000-4000-8000-${String(++idSeq).padStart(12, '0')}`;
+const newId = () => `00000000-0000-4000-8000-${String(++idSeq).padStart(12, '0')}`;
 
 export function createFakeBackend(
   opts: { db?: Db; user?: FakeUser | null; rpc?: Record<string, RpcHandler> } = {},

@@ -2,7 +2,7 @@ import type { PickedImage } from '@/components/LogoPicker';
 
 /** Dekont olarak kabul edilen türler (depo kuralıyla aynı). */
 const ALLOWED = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
-export const MAX_SHARE_BYTES = 10 * 1024 * 1024;
+const MAX_SHARE_BYTES = 10 * 1024 * 1024;
 
 type SharedFile = {
   path: string;
