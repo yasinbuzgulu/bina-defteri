@@ -256,6 +256,12 @@ try {
       locale: 'tr-TR',
     });
     await ctx.route(`${SUPABASE}/**`, handlerFor(db, user));
+    await ctx.routeWebSocket(/\/realtime\/v1\/websocket/, (ws) =>
+      ws.onMessage((m) => {
+        const [joinRef, ref, topic] = JSON.parse(String(m));
+        ws.send(JSON.stringify([joinRef, ref, topic, 'phx_reply', { status: 'ok', response: {} }]));
+      }),
+    );
     if (role !== 'cikis') {
       const session = {
         access_token: 'x',
