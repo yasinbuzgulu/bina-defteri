@@ -62,6 +62,14 @@ const SCENARIOS = {
     ['/hukuki/kvkk', 'KVKK'],
   ],
 };
+// iPhone SE, iPhone 16, iPhone Pro Max, iPad; uygulama hepsinde düzgün görünmeli.
+const DEVICES = [
+  ['se', 375, 667],
+  ['iphone', 393, 852],
+  ['promax', 440, 956],
+  ['ipad', 820, 1180],
+];
+const CONTENT_MAX = 640;
 const FORBIDDEN = ['Yüklenemedi', 'Bir şeyler ters gitti', 'Unmatched Route', 'This screen'];
 
 // ---- Sahte Supabase (PostgREST + Auth), demo verisiyle
@@ -228,6 +236,28 @@ function handlerFor(db, user) {
   };
 }
 
+// Yatay taşma olmamalı; geniş ekranda metinler ortadaki sütunda kalmalı (üst çubuk ve sekme çubuğu hariç).
+function layoutProblems(max) {
+  const W = innerWidth;
+  const H = innerHeight;
+  const out = [];
+  const sw = document.documentElement.scrollWidth;
+  if (sw > W + 1) out.push(`yatay taşma: ${sw}px > ${W}px`);
+  if (W <= max) return out;
+  const lo = (W - max) / 2 - 1;
+  const hi = (W + max) / 2 + 1;
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.children.length || !el.textContent.trim()) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || r.top < 110 || r.bottom > H - 100) continue;
+    if (r.left < lo || r.right > hi) {
+      out.push(`sütun dışında: "${el.textContent.trim().slice(0, 30)}"`);
+      if (out.length > 2) break;
+    }
+  }
+  return out;
+}
+
 // ---- Statik sunucu (SPA geri dönüşlü)
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);
@@ -249,69 +279,73 @@ const failures = [];
 await new Promise((r) => server.listen(PORT, r));
 const browser = await chromium.launch();
 try {
-  for (const [role, screens] of Object.entries(SCENARIOS)) {
-    const { db, user } = dbFor(role);
-    const ctx = await browser.newContext({
-      viewport: { width: 393, height: 852 },
-      locale: 'tr-TR',
-    });
-    await ctx.route(`${SUPABASE}/**`, handlerFor(db, user));
-    await ctx.routeWebSocket(/\/realtime\/v1\/websocket/, (ws) =>
-      ws.onMessage((m) => {
-        const [joinRef, ref, topic] = JSON.parse(String(m));
-        ws.send(JSON.stringify([joinRef, ref, topic, 'phx_reply', { status: 'ok', response: {} }]));
-      }),
-    );
-    if (role !== 'cikis') {
-      const session = {
-        access_token: 'x',
-        refresh_token: 'y',
-        token_type: 'bearer',
-        expires_in: 3600,
-        expires_at: 4102444800,
-        user: {
-          id: user.id,
-          email: 'demo@binadefteri.app',
-          aud: 'authenticated',
-          role: 'authenticated',
-        },
-      };
-      const key = `sb-${new URL(SUPABASE).hostname.split('.')[0]}-auth-token`;
-      await ctx.addInitScript(
-        ([k, v]) => localStorage.setItem(k, v),
-        [key, JSON.stringify(session)],
+  for (const [device, width, height] of DEVICES)
+    for (const [role, screens] of Object.entries(SCENARIOS)) {
+      const { db, user } = dbFor(role);
+      const ctx = await browser.newContext({
+        viewport: { width, height },
+        locale: 'tr-TR',
+      });
+      await ctx.route(`${SUPABASE}/**`, handlerFor(db, user));
+      await ctx.routeWebSocket(/\/realtime\/v1\/websocket/, (ws) =>
+        ws.onMessage((m) => {
+          const [joinRef, ref, topic] = JSON.parse(String(m));
+          ws.send(
+            JSON.stringify([joinRef, ref, topic, 'phx_reply', { status: 'ok', response: {} }]),
+          );
+        }),
       );
-    }
-    const page = await ctx.newPage();
-    for (const [url, expected] of screens) {
-      const errors = [];
-      const onError = (e) => errors.push(String(e));
-      const onConsole = (m) => m.type() === 'error' && errors.push(m.text());
-      page.on('pageerror', onError);
-      page.on('console', onConsole);
-      await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'networkidle' });
-      let text = '';
-      try {
-        await page.getByText(expected, { exact: false }).first().waitFor({ timeout: 8000 });
-      } catch {
-        // metin aşağıda tekrar kontrol edilir
+      if (role !== 'cikis') {
+        const session = {
+          access_token: 'x',
+          refresh_token: 'y',
+          token_type: 'bearer',
+          expires_in: 3600,
+          expires_at: 4102444800,
+          user: {
+            id: user.id,
+            email: 'demo@binadefteri.app',
+            aud: 'authenticated',
+            role: 'authenticated',
+          },
+        };
+        const key = `sb-${new URL(SUPABASE).hostname.split('.')[0]}-auth-token`;
+        await ctx.addInitScript(
+          ([k, v]) => localStorage.setItem(k, v),
+          [key, JSON.stringify(session)],
+        );
       }
-      text = await page.evaluate(() => document.body.innerText);
-      const name = `${role}${url.replace(/[/?=&]/g, '_')}.png`;
-      await page.screenshot({ path: path.join(OUT, name) });
-      const problems = [];
-      if (!text.toLocaleLowerCase('tr-TR').includes(expected.toLocaleLowerCase('tr-TR')))
-        problems.push(`"${expected}" görünmedi`);
-      for (const f of FORBIDDEN) if (text.includes(f)) problems.push(`"${f}" göründü`);
-      problems.push(...errors.map((e) => `hata: ${e.slice(0, 300)}`));
-      page.off('pageerror', onError);
-      page.off('console', onConsole);
-      console.log(`${problems.length ? '✕' : '✓'} ${role} ${url}`);
-      for (const pr of problems) console.log(`    ${pr}`);
-      if (problems.length) failures.push(`${role} ${url}`);
+      const page = await ctx.newPage();
+      for (const [url, expected] of screens) {
+        const errors = [];
+        const onError = (e) => errors.push(String(e));
+        const onConsole = (m) => m.type() === 'error' && errors.push(m.text());
+        page.on('pageerror', onError);
+        page.on('console', onConsole);
+        await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'networkidle' });
+        let text = '';
+        try {
+          await page.getByText(expected, { exact: false }).first().waitFor({ timeout: 8000 });
+        } catch {
+          // metin aşağıda tekrar kontrol edilir
+        }
+        text = await page.evaluate(() => document.body.innerText);
+        const name = `${device}-${role}${url.replace(/[/?=&]/g, '_')}.png`;
+        await page.screenshot({ path: path.join(OUT, name) });
+        const problems = [];
+        if (!text.toLocaleLowerCase('tr-TR').includes(expected.toLocaleLowerCase('tr-TR')))
+          problems.push(`"${expected}" görünmedi`);
+        for (const f of FORBIDDEN) if (text.includes(f)) problems.push(`"${f}" göründü`);
+        problems.push(...errors.map((e) => `hata: ${e.slice(0, 300)}`));
+        problems.push(...(await page.evaluate(layoutProblems, CONTENT_MAX)));
+        page.off('pageerror', onError);
+        page.off('console', onConsole);
+        console.log(`${problems.length ? '✕' : '✓'} ${device} ${role} ${url}`);
+        for (const pr of problems) console.log(`    ${pr}`);
+        if (problems.length) failures.push(`${device} ${role} ${url}`);
+      }
+      await ctx.close();
     }
-    await ctx.close();
-  }
 } finally {
   await browser.close();
   server.close();

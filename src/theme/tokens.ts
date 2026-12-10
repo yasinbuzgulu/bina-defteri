@@ -110,6 +110,8 @@ export const type = {
 export type TypeVariant = keyof typeof type;
 
 export const minTouch = 44;
+// iPad'de satırlar ekran boyu uzamasın; içerik okunur genişlikte ortalanır.
+export const contentMaxWidth = 640;
 export const hitSlop = { top: 8, bottom: 8, left: 8, right: 8 } as const;
 
 export const cardShadow = Platform.select({

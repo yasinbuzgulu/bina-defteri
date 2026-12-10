@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
-import { spacing, useTheme } from '@/theme';
+import { contentMaxWidth, spacing, useTheme } from '@/theme';
 
 type Props = {
   children: ReactNode;
@@ -39,11 +39,11 @@ export function KeyboardScreen({
           contentInsetAdjustmentBehavior="automatic"
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
-          contentContainerStyle={[styles.content, contentStyle]}
+          contentContainerStyle={[styles.content, styles.column, contentStyle]}
         >
           {children}
         </ScrollView>
-        {footer ? <View style={styles.footer}>{footer}</View> : null}
+        {footer ? <View style={[styles.footer, styles.column]}>{footer}</View> : null}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -51,6 +51,7 @@ export function KeyboardScreen({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  column: { width: '100%', maxWidth: contentMaxWidth, alignSelf: 'center' },
   content: {
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.lg,

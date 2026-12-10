@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText, BrandMark, Button, Icon, Navigate } from '@/components';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { tr } from '@/i18n/tr';
-import { cardShadow, minTouch, radius, spacing, useTheme } from '@/theme';
+import { cardShadow, contentMaxWidth, minTouch, radius, spacing, useTheme } from '@/theme';
 
 export default function Start() {
   const { session, profile, signOut } = useAuth();
@@ -91,7 +91,15 @@ function Choice({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  content: { flex: 1, paddingHorizontal: spacing.xl, paddingTop: spacing.huge, gap: spacing.md },
+  content: {
+    flex: 1,
+    width: '100%',
+    maxWidth: contentMaxWidth,
+    alignSelf: 'center',
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.huge,
+    gap: spacing.md,
+  },
   title: { marginTop: spacing.lg },
   choices: { gap: spacing.md, marginTop: spacing.xxl },
   choice: {

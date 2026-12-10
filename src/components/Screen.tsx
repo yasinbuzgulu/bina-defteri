@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
-import { spacing, useTheme } from '@/theme';
+import { contentMaxWidth, spacing, useTheme } from '@/theme';
 
 type Props = {
   children: ReactNode;
@@ -38,7 +38,7 @@ export function Screen({
           contentInsetAdjustmentBehavior="automatic"
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
-          contentContainerStyle={[styles.content, contentStyle]}
+          contentContainerStyle={[styles.content, styles.column, contentStyle]}
           refreshControl={
             onRefresh ? (
               <RefreshControl
@@ -52,7 +52,7 @@ export function Screen({
           {children}
         </ScrollView>
       ) : (
-        <View style={[styles.flex, styles.content, contentStyle]}>{children}</View>
+        <View style={[styles.flex, styles.content, styles.column, contentStyle]}>{children}</View>
       )}
       {footer ? (
         <SafeAreaView
@@ -62,7 +62,7 @@ export function Screen({
             { backgroundColor: colors.background, borderTopColor: colors.hairline },
           ]}
         >
-          {footer}
+          <View style={styles.column}>{footer}</View>
         </SafeAreaView>
       ) : null}
     </SafeAreaView>
@@ -71,6 +71,7 @@ export function Screen({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  column: { width: '100%', maxWidth: contentMaxWidth, alignSelf: 'center' },
   content: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.huge },
   footer: {
     paddingHorizontal: spacing.lg,

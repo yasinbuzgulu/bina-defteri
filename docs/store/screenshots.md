@@ -1,6 +1,6 @@
 # Ekran görüntüsü senaryosu
 
-Zorunlu boyut: 6,9" iPhone (1320 × 2868 px, dikey). Demo hesapla (`demo@binadefteri.app` / `246810`), açık tema, saat 9:41, tam pil. Simulator: iPhone 17 Pro Max → `Cmd+S`.
+Zorunlu boyutlar: 6,9" iPhone (1320 × 2868 px, dikey) ve iPad desteklendiği için 13" iPad (2064 × 2752 px, dikey). Demo hesapla (`demo@binadefteri.app` / `246810`), açık tema, saat 9:41, tam pil. Simulator: iPhone 17 Pro Max → `Cmd+S`.
 
 Her görüntünün üstünde lacivert (#1F3A5F) zemin üzerinde kısa başlık; altta ekran. Başlıklar Türkçe (EN yerelleştirmesinde parantez içindekiler).
 
