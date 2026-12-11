@@ -88,3 +88,8 @@ Değişirse: `npx eas-cli env:create --environment production --name EXPO_PUBLIC
 İki gizli bilgi sorar (ekranda görünmez, kaydedilmez): Supabase kişisel erişim anahtarı (supabase.com/dashboard/account/tokens) ve Gmail uygulama şifresi (myaccount.google.com/apppasswords). Ortam değişkeniyle de verilebilir: `SUPABASE_ACCESS_TOKEN`, `GMAIL_APP_PASSWORD`. İş bitince Supabase anahtarını silin.
 
 Derleme başında `scripts/check-supabase-env.mjs` adres ile anahtarın aynı projeye ait olduğunu doğrular; uyuşmazsa derleme durur. (9 Ara: Expo panelindeki Supabase entegrasyonu adresi ABD'de açtığı yeni bir projeye çevirmiş, Build 3'te giriş çalışmamıştı.)
+
+### iOS derlemesi Mac'te (Expo ücretsiz planın aylık bulut hakkı bitince)
+Gereken: Xcode, `brew install cocoapods fastlane`. Komut, Terminal'de: `scripts/derle-ios.command` (Finder'dan çift tıklanabilir).
+Derler, `../bina-defteri-builds/` altına .ipa yazar ve TestFlight'a yükler. Anahtar zinciri kullandığı için kullanıcının kendi Terminal'inde çalışmalı.
+İlk denemede "Distribution certificate … hasn't been imported successfully" hatası Apple WWDR G3 ara sertifikası eksikliğindendir; betik onu kurar.
