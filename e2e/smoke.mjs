@@ -52,6 +52,8 @@ const SCENARIOS = {
     ['/gider-ekle', 'Gider ekle'],
     ['/duyuru-yaz', 'Duyuru yaz'],
     ['/ek-borc', 'Ek borç'],
+    ['/yonetim', 'Yardımcı yöneticiler'],
+    ['/davet-olustur?unit=71c345d1-e43d-439c-9eab-a6d0c9d3d69b', 'kimin yerine'],
     [
       '/odeme-duzelt?unit=71c345d1-e43d-439c-9eab-a6d0c9d3d69b&payment=1a7ead8a-b49b-4d43-80d3-c83d60f30a2d',
       'değişiklik geçmişinde',

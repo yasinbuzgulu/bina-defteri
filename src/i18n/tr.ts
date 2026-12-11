@@ -1,5 +1,6 @@
 export const tr = {
   common: {
+    selected: 'seçili',
     appName: 'Bina Defteri',
     continue: 'Devam et',
     cancel: 'Vazgeç',
@@ -64,8 +65,7 @@ export const tr = {
     phone: 'Telefon',
     phoneHint: 'Yalnız apartman yönetimi görür.',
     nameRequired: 'Bu alan zorunlu.',
-    consent:
-      'Kullanım şartlarını kabul ediyorum ve aydınlatma metnini okudum.',
+    consent: 'Kullanım şartlarını kabul ediyorum ve aydınlatma metnini okudum.',
     consentLink: 'Aydınlatma metni',
     consentRequired: 'Devam etmek için onay vermeniz gerekiyor.',
     finish: 'Başla',
@@ -178,6 +178,11 @@ export const tr = {
     shareMessage: (building: string, unit: string, code: string, link: string) =>
       `${building} – Daire ${unit} için Bina Defteri davetiniz.\n\nUygulamayı açıp "Davet kodum var" deyin ve şu kodu girin: ${code}\n\n${link}`,
     copyCode: 'Kodu kopyala',
+    replaceLabel: 'Bu kişi kimin yerine geliyor?',
+    replaces: (name: string) => `${name} yerine (taşınıyor)`,
+    together: 'Kimsenin yerine değil, birlikte oturacak',
+    replaceHint: (name: string) =>
+      `${name}, yeni sakin davete katıldığında daireden çıkarılır ve apartmanı artık göremez. Borç ve ödeme kayıtları silinmez.`,
     cancelInvite: 'Daveti iptal et',
     joinTitle: 'Davet kodunu girin',
     joinBody: 'Yöneticinizin WhatsApp, SMS ya da e-postayla gönderdiği 8 karakterli kod.',
@@ -291,7 +296,8 @@ export const tr = {
   },
   report: {
     hideNames: 'Sakin adlarını gizle',
-    hideNamesHelp: 'Adlar baş harfleriyle yazılır (A*** K***). Belgeyi başkasıyla paylaşacaksanız açık bırakın.',
+    hideNamesHelp:
+      'Adlar baş harfleriyle yazılır (A*** K***). Belgeyi başkasıyla paylaşacaksanız açık bırakın.',
     open: 'Raporlar (PDF)',
     screenTitle: 'Raporlar',
     managerOnly: 'Raporları yalnız apartman yönetimi oluşturabilir.',
@@ -529,7 +535,34 @@ export const tr = {
     notFound: 'Metin bulunamadı',
     read: 'Metinleri okuyun:',
   },
+  team: {
+    title: 'Yönetim ekibi',
+    intro:
+      'Yardımcı yöneticiler aidat, ödeme, gider ve duyuruları sizin gibi yönetir. Rol vermeyi, yöneticiliği devretmeyi ve apartmanı silmeyi yalnız yönetici yapabilir.',
+    ownerOnly: 'Rolleri yalnız apartmanın yöneticisi değiştirebilir.',
+    managers: 'Yönetim',
+    residents: 'Uygulamayı kullanan sakinler',
+    residentsHint:
+      'Bir sakine dokunarak onu yardımcı yönetici yapabilir ya da yöneticiliği devredebilirsiniz.',
+    you: 'siz',
+    empty:
+      'Yardımcı yönetici atamak için önce kişiyi bir daireye davet edin. Davete katıldıktan sonra burada görünür.',
+    makeHelper: 'Yardımcı yönetici yap',
+    removeHelper: 'Yardımcılıktan al',
+    removeBody: (name: string) =>
+      `${name} yönetim yetkilerini kaybeder ve sakin olarak devam eder.`,
+    removeLeaveBody: (name: string) =>
+      `${name} yönetim yetkilerini kaybeder. Bu apartmanda dairesi olmadığı için apartmanı artık göremez.`,
+    helperAdded: (name: string) => `${name} artık yardımcı yönetici`,
+    helperRemoved: (name: string) => `${name} yardımcılıktan alındı`,
+    transfer: 'Yöneticiliği devret',
+    transferTitle: 'Yöneticilik devredilsin mi?',
+    transferBody: (name: string) =>
+      `${name} apartmanın yöneticisi olur. Siz yardımcı yönetici olarak devam edersiniz; yeni yönetici isterse sizi yönetimden çıkarabilir. Bu işlemi yalnız yeni yönetici geri devredebilir.`,
+    transferred: (name: string) => `Yöneticilik ${name} kişisine devredildi`,
+  },
   profile: {
+    team: 'Yönetim ekibi',
     deleteAccount: 'Hesabı sil',
     deleteTitle: 'Hesabınız silinsin mi?',
     deleteMessage:
@@ -571,10 +604,12 @@ export const tr = {
     cancelled: 'Ödeme iptal edildi',
     edit: 'Tutarı veya tarihi düzelt',
     editTitle: 'Ödemeyi düzelt',
-    editHint: 'Önceki hâli değişiklik geçmişinde saklanır; borçlar yeni tutara göre yeniden hesaplanır.',
+    editHint:
+      'Önceki hâli değişiklik geçmişinde saklanır; borçlar yeni tutara göre yeniden hesaplanır.',
     updated: 'Ödeme düzeltildi',
     revert: 'Onayı geri al',
-    revertBody: 'Ödeme yeniden onay bekleyenlere döner ve borçtan düşülmez. Sonra onaylayabilir ya da reddedebilirsiniz.',
+    revertBody:
+      'Ödeme yeniden onay bekleyenlere döner ve borçtan düşülmez. Sonra onaylayabilir ya da reddedebilirsiniz.',
     reverted: 'Onay geri alındı',
     noUnits: 'Önce daire ekleyin.',
   },
@@ -660,9 +695,8 @@ export const tr = {
     gecersiz_dekont: 'Dekont dosyası bu daireye ait değil. Lütfen yeniden yükleyin.',
     yetki_yok: 'Bu işlem için yetkiniz yok.',
     yonetici_devretmeli:
-      'Apartmanınızda başka üyeler var. Hesabınızı silmeden önce yöneticiliği başka birine devredin (binadefteri.app@gmail.com).',
+      'Apartmanınızda başka üyeler var. Hesabınızı silmeden önce Profil > Yönetim ekibi bölümünden yöneticiliği başka birine devredin.',
     demo_hesap: 'Demo hesap silinemez.',
-    uye_bulunamadi: 'Bu kişi apartmanın aktif bir sakini değil.',
     gecersiz_hedef: 'Seçilen daireler bu apartmana ait değil.',
     giris_gerekli: 'Oturumunuz kapanmış. Lütfen tekrar giriş yapın.',
     bulunamadi: 'Kayıt bulunamadı.',
@@ -683,6 +717,8 @@ export const tr = {
     donem_var: 'Bu ayın aidatı zaten oluşturulmuş.',
     aidat_tutari_yok: 'Aidat tutarı girilmemiş. Önce apartman ayarlarından aidatı belirleyin.',
     aciklama_gerekli: 'Açıklama yazın.',
+    gecersiz_rol: 'Bu rol bu şekilde verilemez.',
+    uye_bulunamadi: 'Bu kişi apartmanın aktif üyesi değil.',
     gecersiz_tutar: 'Geçerli bir tutar yazın.',
     daire_secilmedi: 'En az bir daire seçin.',
     gecersiz_odeyen: 'Ödeyen kişi bu dairede kayıtlı değil.',

@@ -1,7 +1,7 @@
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Copy, Share2, Ticket } from 'lucide-react-native';
+import { Check, Copy, Share2, Ticket } from 'lucide-react-native';
 import { useState } from 'react';
 import { Share, StyleSheet, View } from 'react-native';
 
@@ -11,6 +11,8 @@ import {
   Card,
   Icon,
   KeyboardScreen,
+  ListRow,
+  ListSection,
   ModalCancel,
   SegmentedControl,
   TextField,
@@ -40,6 +42,7 @@ export default function CreateInvite() {
   const [ad, setAd] = useState(p.ad ?? '');
   const [soyad, setSoyad] = useState(p.soyad ?? '');
   const [tip, setTip] = useState<Tip>(p.tip ?? 'ev_sahibi');
+  const [replaces, setReplaces] = useState<string | null>(null);
   const [code, setCode] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const create = useCreateInvite(building?.id ?? '');
@@ -47,11 +50,21 @@ export default function CreateInvite() {
   const { colors } = useTheme();
   const linked = !!p.occupancy;
   const unitName = unit?.ad ?? '';
+  const current = linked ? [] : (unit?.occupancies ?? []).filter((o) => !o.bitis);
+  const fullName = (o: { ad: string; soyad: string }) => `${o.ad} ${o.soyad}`.trim();
+  const replaced = current.find((o) => o.id === replaces);
 
   const submit = () => {
     if (!ad.trim()) return setError(tr.errors.ad_gerekli);
     create.mutate(
-      { unitId: p.unit, ad: ad.trim(), soyad: soyad.trim(), tip, occupancyId: p.occupancy },
+      {
+        unitId: p.unit,
+        ad: ad.trim(),
+        soyad: soyad.trim(),
+        tip,
+        occupancyId: p.occupancy,
+        replaces: replaced?.id,
+      },
       {
         onSuccess: (c) => {
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
@@ -171,6 +184,34 @@ export default function CreateInvite() {
             { value: 'kiraci', label: tr.occupancyType.kiraci },
           ]}
         />
+        {current.length ? (
+          <View style={styles.replace}>
+            <ListSection header={tr.invite.replaceLabel} headerStyle="title">
+              {[
+                ...current.map((o) => ({ id: o.id, label: tr.invite.replaces(fullName(o)) })),
+                { id: null, label: tr.invite.together },
+              ].map((c, i, all) => {
+                const selected = (replaced?.id ?? null) === c.id;
+                return (
+                  <ListRow
+                    key={c.id ?? 'birlikte'}
+                    title={c.label}
+                    chevron={false}
+                    isLast={i === all.length - 1}
+                    onPress={() => setReplaces(c.id)}
+                    right={selected ? <Icon icon={Check} size={20} color="primary" /> : undefined}
+                    accessibilityLabel={selected ? `${c.label}, ${tr.common.selected}` : c.label}
+                  />
+                );
+              })}
+            </ListSection>
+            {replaced ? (
+              <AppText variant="footnote" color="textSecondary">
+                {tr.invite.replaceHint(fullName(replaced))}
+              </AppText>
+            ) : null}
+          </View>
+        ) : null}
       </KeyboardScreen>
     </>
   );
@@ -179,6 +220,7 @@ export default function CreateInvite() {
 const styles = StyleSheet.create({
   lead: { marginBottom: spacing.xl },
   typeLabel: { marginBottom: spacing.sm },
+  replace: { marginTop: spacing.xl, gap: spacing.sm },
   ready: { alignItems: 'center', gap: spacing.md, paddingTop: spacing.xl },
   readyIcon: {
     width: 64,

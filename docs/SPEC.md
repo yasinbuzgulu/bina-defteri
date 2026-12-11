@@ -93,6 +93,8 @@ Bir kişi birden fazla apartmanda farklı rollerde olabilir; rol apartman üyeli
 - Bir dairede aynı anda birden fazla kişi olabilir (örn. karı-koca, ev sahibi + kiracı); her biri ayrı oturum kaydıdır.
 - "Duyuru yetkilisi" bir sakine ek olarak verilen bir yetkidir; başka yönetici yetkisi vermez.
 - Yönetici apartmandan ayrılamaz; önce yöneticiliği devretmeli ya da apartmanı silmelidir.
+- **RL-01 Yönetim ekibi (Profil > Yönetim ekibi):** Yönetici, uygulamayı kullanan bir sakini yardımcı yönetici yapar ya da yardımcılıktan alır. Yardımcılıktan alınan kişinin dairesi yoksa apartmandan çıkar.
+- **RL-02 Yöneticiliği devret:** Yönetici bir üyeyi seçip onaylayınca o kişi yönetici olur, devreden yardımcı yönetici olarak kalır; yeni yönetici isterse onu çıkarır.
 - Yöneticinin kendisi de bir dairede oturuyorsa aynı zamanda o dairenin sakinidir.
 
 ## Kullanıcı hikâyeleri ve kabul kriterleri
@@ -131,6 +133,9 @@ Her hikâye, kabul kriterlerinin tamamı otomatik ya da elle test edilerek geçt
   - Oturum kaydı kapanır, hiçbir borç/ödeme kaydı silinmez.
   - Kişi apartmanı artık göremez; daire boş görünür ve "Yeni sakin davet et" butonu çıkar.
   - Daire defterinde eski sakinin adı ve oturduğu tarih aralığı görünür.
+- **DV-05 Yeni sakin eskisinin yerine (kiracı değişimi, daire satışı):** Dairede oturan varken davet oluşturulursa "Bu kişi kimin yerine geliyor?" sorulur; varsayılan "kimsenin yerine değil" (eş, ev arkadaşı).
+  - Bir kişi seçilirse yeni sakin davete katıldığı anda eskisinin oturumu o günle kapanır (DV-03 ile aynı sonuç): eski kişi apartmanı ve daireyi göremez, kayıtları silinmez.
+  - Yeni sakin daireden devam eder; kendinden önceki dönemlerin borçlarını görmez (ev sahibi hepsini görür).
 - **DV-04 Uygulamasız sakin:** Yönetici, uygulamayı kullanmayan bir kişiyi yalnız ad-soyadla daireye kaydedebilir; kişi sonra davetle hesabını bağlayabilir.
 
 ### Aidat ve ödemeler

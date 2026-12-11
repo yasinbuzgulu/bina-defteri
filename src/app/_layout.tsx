@@ -103,6 +103,7 @@ function RootStack() {
         <Stack.Screen name="tasindi" options={{ title: tr.moveOut.title, ...sheet }} />
         <Stack.Screen name="daire-ayar" options={{ title: tr.units.settings, ...sheet }} />
         <Stack.Screen name="odeme-kaydet" options={{ title: tr.payment.title, ...sheet }} />
+        <Stack.Screen name="yonetim" options={{ title: tr.team.title }} />
         <Stack.Screen name="odeme-duzelt" options={{ title: tr.payment.editTitle, ...sheet }} />
         <Stack.Screen name="gider-ekle" options={{ title: tr.expense.title, ...sheet }} />
         <Stack.Screen name="ek-borc" options={{ title: tr.extra.title, ...sheet }} />

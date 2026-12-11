@@ -1,6 +1,6 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { supabase, type Tables } from '@/lib/supabase';
+import { supabase, type Enums, type Tables } from '@/lib/supabase';
 
 export function normalizeIban(input: string): string {
   return input.replace(/\s/g, '').toUpperCase();
@@ -96,5 +96,71 @@ export function useUpdateBuilding(buildingId: string) {
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['memberships'] }),
+  });
+}
+
+export type Member = { userId: string; rol: Enums<'member_role'>; name: string; units: string[] };
+
+const ROLE_ORDER = { yonetici: 0, yardimci: 1, sakin: 2 } as const;
+
+export function useMembers(buildingId: string | undefined) {
+  return useQuery({
+    queryKey: ['members', buildingId],
+    enabled: !!buildingId,
+    queryFn: async (): Promise<Member[]> => {
+      const [members, occ] = await Promise.all([
+        supabase
+          .from('memberships')
+          .select('user_id, rol')
+          .eq('building_id', buildingId!)
+          .eq('aktif', true),
+        supabase
+          .from('occupancies')
+          .select('user_id, unit:units(ad)')
+          .eq('building_id', buildingId!)
+          .is('bitis', null)
+          .not('user_id', 'is', null),
+      ]);
+      if (members.error) throw members.error;
+      if (occ.error) throw occ.error;
+      const ids = members.data.map((m) => m.user_id);
+      const profiles = await supabase.from('profiles').select('id, ad, soyad').in('id', ids);
+      if (profiles.error) throw profiles.error;
+      const names = new Map(profiles.data.map((p) => [p.id, `${p.ad} ${p.soyad}`.trim()]));
+      return members.data
+        .map((m) => ({
+          userId: m.user_id,
+          rol: m.rol,
+          name: names.get(m.user_id) || '—',
+          units: occ.data.filter((o) => o.user_id === m.user_id).map((o) => o.unit?.ad ?? ''),
+        }))
+        .sort(
+          (a, b) => ROLE_ORDER[a.rol] - ROLE_ORDER[b.rol] || a.name.localeCompare(b.name, 'tr'),
+        );
+    },
+  });
+}
+
+export function useChangeRole(buildingId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (
+      v: { userId: string; rol: 'yardimci' | 'sakin' } | { userId: string; transfer: true },
+    ) => {
+      const { error } =
+        'transfer' in v
+          ? await supabase.rpc('transfer_management', { p_building: buildingId, p_user: v.userId })
+          : await supabase.rpc('set_member_role', {
+              p_building: buildingId,
+              p_user: v.userId,
+              p_rol: v.rol,
+            });
+      if (error) throw error;
+    },
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ['members', buildingId] }),
+        qc.invalidateQueries({ queryKey: ['memberships'] }),
+      ]),
   });
 }

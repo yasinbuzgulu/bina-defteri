@@ -62,6 +62,7 @@ export function useCreateInvite(buildingId: string) {
       soyad: string;
       tip: Enums<'occupancy_type'>;
       occupancyId?: string;
+      replaces?: string;
     }) => {
       const { data, error } = await supabase.rpc('create_invite', {
         p_unit: v.unitId,
@@ -69,6 +70,7 @@ export function useCreateInvite(buildingId: string) {
         p_soyad: v.soyad,
         p_tip: v.tip,
         p_occupancy: v.occupancyId,
+        p_yerine: v.replaces,
       });
       if (error) throw error;
       return data;

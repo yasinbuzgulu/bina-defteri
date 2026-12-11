@@ -434,6 +434,7 @@ export type Database = {
           soyad: string;
           tip: Database['public']['Enums']['occupancy_type'];
           unit_id: string;
+          yerine: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -450,6 +451,7 @@ export type Database = {
           soyad?: string;
           tip: Database['public']['Enums']['occupancy_type'];
           unit_id: string;
+          yerine?: string | null;
         };
         Update: {
           ad?: string;
@@ -465,6 +467,7 @@ export type Database = {
           soyad?: string;
           tip?: Database['public']['Enums']['occupancy_type'];
           unit_id?: string;
+          yerine?: string | null;
         };
         Relationships: [
           {
@@ -1044,6 +1047,7 @@ export type Database = {
           p_soyad?: string;
           p_tip?: Database['public']['Enums']['occupancy_type'];
           p_unit: string;
+          p_yerine?: string;
         };
         Returns: string;
       };
@@ -1076,6 +1080,14 @@ export type Database = {
         Returns: undefined;
       };
       revert_payment_approval: { Args: { p_payment: string }; Returns: undefined };
+      set_member_role: {
+        Args: {
+          p_building: string;
+          p_rol: Database['public']['Enums']['member_role'];
+          p_user: string;
+        };
+        Returns: undefined;
+      };
       set_post_permission: {
         Args: { p_allow: boolean; p_building: string; p_user: string };
         Returns: undefined;
@@ -1091,6 +1103,10 @@ export type Database = {
           p_yontem?: Database['public']['Enums']['payment_method'];
         };
         Returns: string;
+      };
+      transfer_management: {
+        Args: { p_building: string; p_user: string };
+        Returns: undefined;
       };
       update_payment: {
         Args: {

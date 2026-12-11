@@ -96,6 +96,8 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] TF-03 Girişi kolaylaştır: oturum açık kalır; son kullanılan hesaplar tek dokunuşla, hesap değiştirme — oturum zaten kalıcı (çıkış yapılmadıkça kod istenmez); giriş ekranında "Bu cihazdaki hesaplar" (en çok 3, yalnız adres)
 - [x] TF-04 Aynı kişi bir apartmanda yönetici, başka birinde sakin ya da birçok yerde yönetici: geçiş görünür ve kolay — üyelik apartman başına rol (zaten vardı); başlıktaki geçiş düğmesi artık tek apartmanda da görünür (ekle / davetle katıl)
 - [x] TF-05 Bankadan "Paylaş" ile dekont: paylaşım menüsünde Bina Defteri (uzantı doğrulaması, PDF/görsel/bağlantı) — etkinleşme kuralı görsel+PDF (UTI); PDF veri olarak gelirse geçici dosyaya yazılır (eklenti yaması, prebuild'de doğrulandı). Cihazda banka uygulamasıyla denenecek (Yasin)
+- [x] RL-01/RL-02 Yönetim ekibi: yardımcı yönetici ver/al, yöneticiliği devret — set_member_role, transfer_management (022); Profil > Yönetim ekibi; roles_tenant_test.sql
+- [x] DV-05 Yeni kiracı eskisinin yerine: davette "kimin yerine?" seçimi, katılınca eski oturum kapanır — invites.yerine, accept_invite; eski kiracının görmediği SQL testiyle doğrulandı
 - [x] TF-06 Yönetici onay/ret ekranında dekontu uygulama içinde görür (tek ekranda dekont + Onayla/Reddet) — /dekont-incele: görsel tam genişlik (dokununca büyür), PDF'i aç, paylaş, Onayla/Reddet; Kasa'da "Dekontu incele"
 
 ## Faz 6 — Güvenlik denetimi (Yasin'in 8 Aralık isteği: yayından önce son adım, açık kalmasın)

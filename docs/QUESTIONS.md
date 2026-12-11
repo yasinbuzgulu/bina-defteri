@@ -86,3 +86,10 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - KVKK aydınlatma, gizlilik ve kullanım şartları baştan yazıldı (`src/legal/docs.ts`); veri sorumlusu Yasin Büzgülü.
 - Varsayımlar: apartman kayıtlarında yönetim veri sorumlusu, Bina Defteri veri işleyen; açık rızaya dayalı işlem yok (onay kutusu artık "şartları kabul ediyorum ve aydınlatma metnini okudum"); yurt dışı aktarım m.9 uygun güvence (standart sözleşme).
 - **Sizden:** (1) Supabase ve Expo ile Kurul'un standart sözleşmesinin imzalanıp 5 iş günü içinde Kurum'a bildirilmesi (metin bunu söylüyor); (2) VERBİS muafiyetinin kontrolü; (3) yayından önce bir hukukçuya okutma; (4) isterseniz metne posta adresi eklenmesi.
+
+## 22. Yönetim devri ve kiracı değişimi (11 Ara) — varsayımlar
+
+- Devreden yönetici yardımcı yönetici olarak kalır (devir anında yönetimsiz kalmasın, yeni yönetici işlere alışana kadar destek olabilsin). Yeni yönetici isterse onu Yönetim ekibinden çıkarır. İsterseniz "devredince tamamen ayrıl" seçeneği eklenir.
+- "Kimin yerine" seçilen eski sakin, davet oluşturulduğunda değil yeni kişi davete **katıldığında** çıkarılır. Böylece davet hiç kullanılmazsa eski kiracı boşuna dışarıda kalmaz. Hemen çıkarmak isterseniz mevcut "Taşındı" kullanılır.
+- Varsayılan seçim "kimsenin yerine değil": yanlışlıkla birinin erişimini kapatmamak için.
+- Yardımcı yönetici yalnız uygulamayı kullanan (davete katılmış) kişiden seçilebilir.

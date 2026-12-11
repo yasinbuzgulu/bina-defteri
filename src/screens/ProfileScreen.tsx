@@ -9,6 +9,7 @@ import {
   Settings,
   Shield,
   Trash2,
+  Users,
   Mail,
   Pencil,
   Phone,
@@ -96,6 +97,9 @@ export function ProfileScreen() {
               title={tr.profile.buildingSettings}
               onPress={() => router.push('/ayarlar')}
             />
+          ) : null}
+          {isManager ? (
+            <ListRow icon={Users} title={tr.profile.team} onPress={() => router.push('/yonetim')} />
           ) : null}
           <ListRow
             icon={KeyRound}
