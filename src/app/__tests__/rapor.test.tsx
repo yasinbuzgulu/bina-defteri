@@ -148,6 +148,7 @@ describe('Rapor türleri (RP-03..07)', () => {
     expect(await screen.findByText(tr.report.help.cizelge)).toBeTruthy();
     expect(await screen.findByRole('header', { name: String(YEAR) })).toBeTruthy();
     expect(await screen.findByLabelText(tr.report.matrixTitle(YEAR))).toBeTruthy();
+    await fireEvent(screen.getByLabelText(tr.report.hideNames), 'valueChange', false);
     await fireEvent.press(screen.getByText(tr.report.create));
     await waitFor(() => expect(mockHtml).toHaveLength(1));
     expect(mockHtml[0].landscape).toBe(true);
@@ -165,11 +166,27 @@ describe('Rapor türleri (RP-03..07)', () => {
     );
     expect(await screen.findByText(tr.report.help.borclular)).toBeTruthy();
     await waitFor(() => expect(screen.getByText(tr.report.create)).toBeTruthy());
+    await fireEvent(screen.getByLabelText(tr.report.hideNames), 'valueChange', false);
     await fireEvent.press(screen.getByText(tr.report.create));
     await waitFor(() => expect(mockHtml).toHaveLength(1));
     expect(mockHtml[0].html).toContain('Ayşe Kaya');
     expect(mockHtml[0].html).toContain('1.500,00 ₺');
     expect(mockHtml[0].html).not.toContain('>4<');
+  });
+
+  it('çizelge ve borçlu listesinde sakin adları varsayılan olarak gizlenir', async () => {
+    await renderScreen('/rapor', routes, { db: yearDb(), rpc: { cash_summary: cashSummary } });
+    for (const k of ['cizelge', 'borclular'] as const) {
+      await fireEvent.press(await screen.findByRole('radio', { name: tr.report.types[k].title }));
+      expect(await screen.findByLabelText(tr.report.hideNames)).toBeTruthy();
+      await waitFor(() => expect(screen.getByText(tr.report.create)).toBeTruthy());
+      await fireEvent.press(screen.getByText(tr.report.create));
+    }
+    await waitFor(() => expect(mockHtml).toHaveLength(2));
+    for (const h of mockHtml) {
+      expect(h.html).not.toContain('Ayşe Kaya');
+      expect(h.html).toContain('A*** K***');
+    }
   });
 
   it('daire ekstresi seçilen dairenin hareketlerini yürüyen bakiyeyle verir', async () => {

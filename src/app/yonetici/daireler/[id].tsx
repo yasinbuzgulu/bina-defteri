@@ -28,7 +28,7 @@ import {
 } from '@/components';
 import { usePosters, useSetPostPermission } from '@/features/announcements/api';
 import { useBuilding } from '@/features/building/BuildingProvider';
-import { useCancelPayment } from '@/features/cash/api';
+import { useCancelPayment, useRevertApproval } from '@/features/cash/api';
 import { inviteLink, useCancelInvite } from '@/features/invites/api';
 import {
   buildLedger,
@@ -50,6 +50,7 @@ export default function UnitDetail() {
   const q = useUnit(id);
   const cancelInvite = useCancelInvite(building?.id ?? '');
   const cancelPayment = useCancelPayment(building?.id ?? '');
+  const revertApproval = useRevertApproval(building?.id ?? '');
   const toast = useToast();
   const posters = usePosters(building?.id, true);
   const setPost = useSetPostPermission(building?.id ?? '');
@@ -273,6 +274,25 @@ export default function UnitDetail() {
         entries={buildLedger(u)}
         onPaymentPress={(p) =>
           showActions(`${formatMoney(p.tutar)} · ${formatDate(p.tarih)}`, [
+            {
+              label: tr.payment.edit,
+              onPress: () =>
+                router.push({ pathname: '/odeme-duzelt', params: { unit: u.id, payment: p.id } }),
+            },
+            ...(p.karar_veren && p.kaydeden !== p.karar_veren
+              ? [
+                  {
+                    label: tr.payment.revert,
+                    onPress: () =>
+                      confirm(tr.payment.revert, tr.payment.revertBody, tr.payment.revert, () =>
+                        revertApproval.mutate(p.id, {
+                          onSuccess: () => toast(tr.payment.reverted),
+                          onError: (e) => toast(errorMessage(e)),
+                        }),
+                      ),
+                  },
+                ]
+              : []),
             {
               label: tr.payment.cancel,
               destructive: true,

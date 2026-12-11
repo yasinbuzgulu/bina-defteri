@@ -50,6 +50,7 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
           'Uygunsuz içeriği filtrelemek, şikâyetleri yönetime ve bize iletmek, kötüye kullanımı önlemek; hizmetin ve verilerin güvenliğini sağlamak.',
           'Taleplerinizi ve KVKK başvurularınızı yanıtlamak; hukuki yükümlülükleri yerine getirmek ve olası uyuşmazlıklarda hakları korumak.',
           'Verileriniz reklam, pazarlama veya profil çıkarma amacıyla kullanılmaz ve satılmaz.',
+          'Verileriniz KVKK m.4’teki ilkelere uygun olarak; hukuka ve dürüstlük kurallarına uygun, doğru ve güncel, belirli ve meşru amaçlarla, amaçla bağlantılı, sınırlı ve ölçülü biçimde ve gerektiği süre kadar işlenir. Bu nedenle yalnız gerekli veriyi isteriz, raporlarda kişi adlarını varsayılan olarak gizleriz ve kayıt düzeltmelerini değişiklik geçmişinde saklarız.',
         ],
       },
       {
@@ -150,6 +151,7 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
           'Her apartmanın verisi yalnız o apartmanın üyelerine açıktır ve bu, veritabanı düzeyindeki erişim kurallarıyla sağlanır.',
           'Sakinler yalnız kendi dairelerinin kayıtlarını görür. Taşınan kiracı eski apartmanını, yeni kiracı önceki kiracının borçlarını göremez. Telefonunuzu yalnız yönetim görür.',
           'Duyurular apartmanın tüm üyelerine (veya yönetimin seçtiği dairelere) görünür ve yazanın adını taşır.',
+          'Apartman grubunda paylaşılabilen raporlar kişi adı ve daire bazında borç içermez. Daire bazında bilgi içeren yönetici raporlarında (aidat çizelgesi, borçlu listesi) sakin adları varsayılan olarak yalnız baş harfleriyle yazılır (A*** K***) ve bu belgeler “Gizli” ibaresi taşır.',
         ],
       },
       {
@@ -165,6 +167,8 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
         body: [
           'Bağlantılar şifreli (HTTPS/TLS) yapılır; veriler sunucuda şifreli disklerde tutulur. Dekont, fiş ve fotoğraflar herkese açık olmayan bir depoda saklanır ve yalnız yetkili kişilere kısa süreli bağlantıyla gösterilir.',
           'Giriş şifresizdir: her girişte e-postanıza tek kullanımlık kod gönderilir. Uygulama oturumu cihazınızın güvenli bölümünde saklar.',
+          'Borç, ödeme ve gider kayıtlarındaki her ekleme, düzeltme ve iptal; kimin ne zaman yaptığıyla birlikte değişiklik geçmişine yazılır. Böylece yanlış girilen bir kayıt düzeltilse de önceki hâli kaybolmaz ve hesaplar denetlenebilir kalır.',
+          'Her kullanıcı yalnız görevi için gereken veriye erişir (en az yetki ilkesi). Telefon numarası isteğe bağlıdır ve yalnız yönetime görünür.',
           'Bir veri ihlali olursa KVKK’ya uygun olarak Kurul’a ve etkilenen kullanıcılara en kısa sürede bildiririz.',
         ],
       },
@@ -233,7 +237,18 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
         ],
       },
       {
-        heading: '4. İçerik kuralları ve sıfır tolerans',
+        heading: '4. Apartman yönetiminin veri sorumluluğu',
+        body: [
+          'Apartmanı kuran ve yöneten kişi, apartman kayıtları bakımından KVKK’ya göre veri sorumlusu olan apartman yönetimi adına hareket eder; Bina Defteri bu kayıtlar için yalnız veri işleyen olarak hizmet verir. Yönetim şunları kabul eder:',
+          'Sakinlerin ve kat maliklerinin verilerini girmek için hukuki dayanağı (ör. Kat Mülkiyeti Kanunu kapsamındaki hesap tutma yükümlülüğü) bulunduğunu ve yalnız apartman yönetimi için gerekli verileri gireceğini.',
+          'İlgili kişileri, verilerinin bu uygulamada işlendiği konusunda bilgilendireceğini; Bina Defteri’nin aydınlatma metnine bağlantı verebileceğini.',
+          'Raporları ve dışa aktarılan belgeleri yalnız yetkili kişilerle paylaşacağını; borç bilgisini apartman grubunda veya ortak alanlarda teşhir etmeyeceğini.',
+          'Hatalı kayıtları düzelteceğini ve sakinlerin düzeltme, silme gibi KVKK başvurularını yanıtlayacağını; bize ulaşan bu tür başvuruları yönetime ileteceğimizi.',
+          'Yönetimin bu yükümlülüklere aykırı davranmasından doğan sonuçlardan, kanunen sorumlu tutulamayacağımız ölçüde yönetim sorumludur.',
+        ],
+      },
+      {
+        heading: '5. İçerik kuralları ve sıfır tolerans',
         body: [
           'Duyurular, notlar, fotoğraflar ve belgeler dâhil hiçbir içerikte şunlar paylaşılamaz: hakaret, küfür, tehdit, taciz, nefret söylemi veya ayrımcılık; müstehcen veya cinsel içerik; şiddeti öven içerik; başkalarının kişisel verilerinin (borç durumu, telefon, adres, fotoğraf) izinsiz ifşası; yasa dışı, yanıltıcı veya başkasının haklarını ihlal eden içerik; reklam ve spam.',
           'Uygunsuz içeriğe ve bu içeriği paylaşan kullanıcılara hiçbir şekilde tolerans gösterilmez.',
@@ -242,41 +257,42 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
         ],
       },
       {
-        heading: '5. Dekontlar ve belgeler',
+        heading: '6. Dekontlar ve belgeler',
         body: [
           'Bina Defteri, yüklenen dekont ve belgelerin gerçekliğini, tutarını veya ödemenin yapılıp yapılmadığını doğrulamaz. Belgeyi yalnız saklar; görüntülenmesini, indirilmesini ve onaydan önce değiştirilmesini sağlar.',
           'Ödemenin hesaba geçtiğini kontrol edip onaylamak apartman yönetiminin sorumluluğundadır. Gerçeğe aykırı belge yükleyen kişi bundan doğan hukuki ve cezai sonuçlardan kendisi sorumludur.',
         ],
       },
       {
-        heading: '6. Yasak kullanımlar',
+        heading: '7. Yasak kullanımlar',
         body: [
           'Uygulamayı yasa dışı amaçlarla kullanmak; başkasının verisine yetkisiz erişmeye çalışmak; uygulamanın güvenliğini aşmaya, tersine mühendislik yapmaya veya hizmeti aşırı yükle aksatmaya çalışmak; otomatik araçlarla veri toplamak yasaktır.',
         ],
       },
       {
-        heading: '7. Fikri mülkiyet ve lisans',
+        heading: '8. Fikri mülkiyet ve lisans',
         body: [
           'Uygulamanın yazılımı, tasarımı, adı ve logosu üzerindeki haklar geliştiriciye aittir. Size uygulamayı bu şartlara uygun, kişisel ve ticari olmayan amaçla kullanmanız için münhasır olmayan, devredilemez ve geri alınabilir bir lisans verilir.',
           'Yüklediğiniz içerikler size aittir. İçeriklerinizi yalnız hizmetin sunulması için (saklamak, yetkili kişilere göstermek, rapora eklemek) kullanma izni vermiş olursunuz.',
         ],
       },
       {
-        heading: '8. Hizmetin sürekliliği ve sorumluluk',
+        heading: '9. Hizmetin sürekliliği ve sorumluluk',
         body: [
           'Hizmeti makul özenle sunarız; ancak kesintisiz, hatasız veya belirli bir amaca uygun olacağını garanti etmeyiz. Önemli kayıtlarınızı raporlar aracılığıyla ayrıca saklamanızı öneririz.',
+          'Uygulamadaki tutarlar ve raporlar, yönetimin ve kullanıcıların girdiği kayıtlara dayanır; resmî muhasebe kaydı, mali müşavir onayı veya hukuki görüş yerine geçmez.',
           'Kast ve ağır ihmal hâlleri ile kanunen sınırlandırılamayan durumlar saklı kalmak üzere; kullanıcıların veya apartman yönetiminin girdiği bilgilerden, yönetim kararlarından, üçüncü taraf hizmetlerindeki kesintilerden ve dolaylı zararlardan sorumlu değiliz.',
           'Hizmetin bir kısmını veya tamamını değiştirebilir ya da sonlandırabiliriz. Sonlandırma hâlinde kayıtlarınızı rapor olarak alabilmeniz için makul bir süre önceden duyururuz.',
         ],
       },
       {
-        heading: '9. Hesabın askıya alınması ve sona erme',
+        heading: '10. Hesabın askıya alınması ve sona erme',
         body: [
           'Bu şartları ihlal eden hesapları askıya alabilir veya kapatabiliriz. Hesabınızı istediğiniz an silebilirsiniz. Hesap silindiğinde apartman muhasebe kayıtlarının durumu Gizlilik politikasında açıklanmıştır.',
         ],
       },
       {
-        heading: '10. Apple ve App Store',
+        heading: '11. Apple ve App Store',
         body: [
           'Bu şartlar yalnız sizinle geliştirici arasındadır; Apple Inc. taraf değildir ve uygulamadan, içeriğinden, bakım ve desteğinden sorumlu değildir. Uygulamayı App Store Kullanım Kuralları’na uygun olarak, sahibi olduğunuz veya kontrol ettiğiniz Apple cihazlarında kullanabilirsiniz.',
           'Uygulamanın yasal bir garantiye uymaması hâlinde Apple’a bildirebilirsiniz; Apple’ın bu konudaki başka bir yükümlülüğü yoktur. Uygulamaya ilişkin talepler, şikâyetler ve fikri mülkiyet ihlali iddiaları Apple’a değil bize yöneltilir.',
@@ -285,19 +301,19 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
         ],
       },
       {
-        heading: '11. Uygulanacak hukuk ve uyuşmazlıklar',
+        heading: '12. Uygulanacak hukuk ve uyuşmazlıklar',
         body: [
           'Bu şartlara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda Türkiye Cumhuriyeti mahkemeleri ve icra daireleri yetkilidir. Tüketici sıfatıyla kullananlar için 6502 sayılı Tüketicinin Korunması Hakkında Kanun’daki tüketici hakem heyetlerine ve tüketici mahkemelerine başvurma hakkı saklıdır.',
         ],
       },
       {
-        heading: '12. Değişiklikler',
+        heading: '13. Değişiklikler',
         body: [
           'Şartları güncelleyebiliriz. Güncel sürüm uygulamada ve internet sitemizde yayımlanır; önemli değişiklikleri uygulama içinden duyururuz. Değişiklikten sonra kullanmaya devam etmeniz güncel şartları kabul ettiğiniz anlamına gelir.',
         ],
       },
       {
-        heading: '13. İletişim',
+        heading: '14. İletişim',
         body: [`Sorularınız, şikâyetleriniz ve bildirimleriniz için: ${CONTACT}`],
       },
     ],

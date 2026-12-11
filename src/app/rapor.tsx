@@ -26,6 +26,7 @@ import {
   ModalCancel,
   SegmentedControl,
   Skeleton,
+  SwitchRow,
   useToast,
 } from '@/components';
 import { useBuilding } from '@/features/building/BuildingProvider';
@@ -54,6 +55,7 @@ import { tr } from '@/i18n/tr';
 import { currentPeriod, formatPeriod, isValidPeriod, toISODate } from '@/lib/date';
 import { errorMessage } from '@/lib/errors';
 import { formatMoney } from '@/lib/money';
+import { maskName } from '@/lib/privacy';
 import { hitSlop, minTouch, radius, spacing, useTheme } from '@/theme';
 
 type ReportType = 'aylik' | 'cizelge' | 'borclular' | 'ekstre' | 'yillik';
@@ -84,6 +86,7 @@ export default function ReportScreen() {
   const [year, setYear] = useState(thisYear);
   const [kind, setKind] = useState<ReportKind>('paylasim');
   const [unitId, setUnitId] = useState<string | null>(null);
+  const [hideNames, setHideNames] = useState(true);
   const [busy, setBusy] = useState(false);
   const { colors } = useTheme();
   const toast = useToast();
@@ -98,8 +101,13 @@ export default function ReportScreen() {
   const unit = useUnit(type === 'ekstre' ? (selectedUnitId ?? undefined) : undefined);
 
   const unitRows = useMemo(
-    () => (units.data ?? []).map((u) => ({ id: u.id, ad: u.ad, residents: residentNames(u) })),
-    [units.data],
+    () =>
+      (units.data ?? []).map((u) => ({
+        id: u.id,
+        ad: u.ad,
+        residents: hideNames ? maskName(residentNames(u)) : residentNames(u),
+      })),
+    [units.data, hideNames],
   );
 
   const t = tr.report;
@@ -251,7 +259,15 @@ export default function ReportScreen() {
     if (!ready) return;
     setBusy(true);
     try {
-      if (type === 'aylik' && monthly.input) await shareReportPdf(monthly.input);
+      if (type === 'aylik' && monthly.input)
+        await shareReportPdf(
+          hideNames && monthly.input.units
+            ? {
+                ...monthly.input,
+                units: monthly.input.units.map((u) => ({ ...u, residents: maskName(u.residents) })),
+              }
+            : monthly.input,
+        );
       else await shareHtmlPdf(ready.build());
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     } catch (e) {
@@ -339,6 +355,17 @@ export default function ReportScreen() {
             ) : (
               <Skeleton height={44} rounded={radius.md} />
             )
+          ) : null}
+          {type === 'cizelge' ||
+          type === 'borclular' ||
+          (type === 'aylik' && kind === 'yonetici') ? (
+            <SwitchRow
+              title={t.hideNames}
+              subtitle={t.hideNamesHelp}
+              value={hideNames}
+              onChange={setHideNames}
+              isLast
+            />
           ) : null}
         </View>
 

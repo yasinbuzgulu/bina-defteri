@@ -199,6 +199,40 @@ export function useCancelPayment(buildingId: string) {
   });
 }
 
+export function useUpdatePayment(buildingId: string) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (v: {
+      paymentId: string;
+      tutar: number;
+      tarih: string;
+      yontem: 'nakit' | 'havale';
+      not: string;
+    }) => {
+      const { error } = await supabase.rpc('update_payment', {
+        p_payment: v.paymentId,
+        p_tutar: v.tutar,
+        p_tarih: v.tarih,
+        p_yontem: v.yontem,
+        p_not: v.not,
+      });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export function useRevertApproval(buildingId: string) {
+  const invalidate = useInvalidateMoney(buildingId);
+  return useMutation({
+    mutationFn: async (paymentId: string) => {
+      const { error } = await supabase.rpc('revert_payment_approval', { p_payment: paymentId });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
 async function uploadReceipt(
   folder: string,
   uri: string,

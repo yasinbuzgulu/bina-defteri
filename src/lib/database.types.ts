@@ -1075,6 +1075,7 @@ export type Database = {
         Args: { p_neden: string; p_payment: string };
         Returns: undefined;
       };
+      revert_payment_approval: { Args: { p_payment: string }; Returns: undefined };
       set_post_permission: {
         Args: { p_allow: boolean; p_building: string; p_user: string };
         Returns: undefined;
@@ -1090,6 +1091,16 @@ export type Database = {
           p_yontem?: Database['public']['Enums']['payment_method'];
         };
         Returns: string;
+      };
+      update_payment: {
+        Args: {
+          p_not: string;
+          p_payment: string;
+          p_tarih: string;
+          p_tutar: number;
+          p_yontem: Database['public']['Enums']['payment_method'];
+        };
+        Returns: undefined;
       };
       update_payment_receipt: {
         Args: { p_dekont_url: string; p_payment: string };

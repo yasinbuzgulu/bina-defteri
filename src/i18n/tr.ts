@@ -290,6 +290,8 @@ export const tr = {
     rejected: 'Ödeme reddedildi',
   },
   report: {
+    hideNames: 'Sakin adlarını gizle',
+    hideNamesHelp: 'Adlar baş harfleriyle yazılır (A*** K***). Belgeyi başkasıyla paylaşacaksanız açık bırakın.',
     open: 'Raporlar (PDF)',
     screenTitle: 'Raporlar',
     managerOnly: 'Raporları yalnız apartman yönetimi oluşturabilir.',
@@ -567,6 +569,13 @@ export const tr = {
     cancel: 'Ödemeyi iptal et',
     cancelBody: 'Ödeme defterde üstü çizili kalır; borç yeniden açılır.',
     cancelled: 'Ödeme iptal edildi',
+    edit: 'Tutarı veya tarihi düzelt',
+    editTitle: 'Ödemeyi düzelt',
+    editHint: 'Önceki hâli değişiklik geçmişinde saklanır; borçlar yeni tutara göre yeniden hesaplanır.',
+    updated: 'Ödeme düzeltildi',
+    revert: 'Onayı geri al',
+    revertBody: 'Ödeme yeniden onay bekleyenlere döner ve borçtan düşülmez. Sonra onaylayabilir ya da reddedebilirsiniz.',
+    reverted: 'Onay geri alındı',
     noUnits: 'Önce daire ekleyin.',
   },
   expense: {
