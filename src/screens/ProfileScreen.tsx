@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import {
   Building2,
+  Compass,
   EyeOff,
   FileText,
   KeyRound,
@@ -134,6 +135,21 @@ export function ProfileScreen() {
                     ),
                 })),
               )
+            }
+          />
+        </ListSection>
+      ) : null}
+
+      {building ? (
+        <ListSection>
+          <ListRow
+            icon={Compass}
+            title={tr.tour.replay}
+            onPress={() =>
+              router.navigate({
+                pathname: isManager ? '/yonetici/ana' : '/sakin/ana',
+                params: { tur: '1' },
+              })
             }
           />
         </ListSection>

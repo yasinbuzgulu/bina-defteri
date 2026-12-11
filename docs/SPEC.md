@@ -121,6 +121,14 @@ Her hikâye, kabul kriterlerinin tamamı otomatik ya da elle test edilerek geçt
 - **AP-03 Ayarlar:** Sakinler gelir-gider özetini görsün mü (varsayılan: evet); borç hatırlatmaları açık/kapalı.
 - **AP-04 Birden fazla apartman:** Kullanıcının birden fazla apartmanı varsa üstte apartman seçici görünür; tek apartmanı varsa seçici görünmez.
 
+### Tanıtım turu
+
+- **TN-01 Rol bazlı tanıtım turu:** Kişi bir rolle (yönetim ya da sakin) ilk kez ana sayfaya geldiğinde ekran kararır, anlatılan alan kehribar halkayla vurgulanır ve yanında bir balon açıklama gösterir (4 adım; Geri, İleri, Geç).
+  - Görüldü bilgisi hesapta tutulur (cihaz değişse de tekrar çıkmaz). Geçmek de görüldü sayılır.
+  - Rol değişince (sakin → yardımcı yönetici ya da yönetici, devir dahil) yönetim turu bir kez gösterilir.
+  - Profil > "Uygulama turunu tekrar izle" ile istenildiğinde açılır.
+  - Demo hesapta tur her girişte görünür (App Store incelemesi dahil herkes görsün diye görüldü yazılmaz).
+
 ### Davet ve kiracı değişimi
 
 - **DV-01 Davet oluştur:** Yönetici daireyi seçer, kişinin adını, soyadını ve ev sahibi/kiracı bilgisini girer; uygulama 8 karakterli kod ve link üretir.

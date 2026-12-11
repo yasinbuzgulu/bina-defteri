@@ -535,6 +535,55 @@ export const tr = {
     notFound: 'Metin bulunamadı',
     read: 'Metinleri okuyun:',
   },
+  tour: {
+    step: (i: number, n: number) => `${i}/${n}`,
+    next: 'İleri',
+    back: 'Geri',
+    skip: 'Geç',
+    finish: 'Başlayalım',
+    replay: 'Uygulama turunu tekrar izle',
+    manager: [
+      {
+        target: 'hero',
+        title: 'Bu ayın tahsilatı',
+        body: 'Ayın aidatını buradan tek dokunuşla oluşturursunuz. Şerit, hangi dairenin ödediğini renkleriyle gösterir.',
+      },
+      {
+        target: 'quick',
+        title: 'Hızlı işlemler',
+        body: 'Elden ya da havaleyle gelen ödemeyi kaydedin, gider girin, duyuru yazın, asansör tamiri gibi ek borçları paylaştırın.',
+      },
+      {
+        target: 'cash',
+        title: 'Kasa ve onay bekleyenler',
+        body: 'Sakinlerin "Ödedim" diye bildirdiği ödemeler burada birikir. Dekontu uygulamada görüp onaylar ya da reddedersiniz.',
+      },
+      {
+        title: 'Daireler, davet ve ekip',
+        body: 'Daireler sekmesinden sakinleri davet eder, taşınanı çıkarırsınız. Profil > Yönetim ekibi’nden yardımcı yönetici atar ya da yöneticiliği devredersiniz.',
+      },
+    ],
+    resident: [
+      {
+        target: 'hero',
+        title: 'Borcunuz bir bakışta',
+        body: 'Ödeme yaptıktan sonra "Ödedim" deyip dekontu ekleyin; yönetici onaylayınca borcunuzdan düşer.',
+      },
+      {
+        target: 'quick',
+        title: 'Geçmiş ve duyurular',
+        body: 'Ödeme geçmişinizi ve apartman duyurularını buradan açarsınız.',
+      },
+      {
+        title: 'Dekontu bankadan paylaşın',
+        body: 'Banka uygulamasında dekontu açıp Paylaş’a basın ve Bina Defteri’ni seçin. İndirmeniz gerekmez.',
+      },
+      {
+        title: 'Birden fazla apartman',
+        body: 'Başka bir apartmanda da oturuyor ya da yöneticiyseniz, üstteki ⇄ düğmesiyle apartmanlar arasında geçersiniz.',
+      },
+    ],
+  },
   team: {
     title: 'Yönetim ekibi',
     intro:

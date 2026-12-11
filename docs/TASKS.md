@@ -98,6 +98,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] TF-05 Bankadan "Paylaş" ile dekont: paylaşım menüsünde Bina Defteri (uzantı doğrulaması, PDF/görsel/bağlantı) — etkinleşme kuralı görsel+PDF (UTI); PDF veri olarak gelirse geçici dosyaya yazılır (eklenti yaması, prebuild'de doğrulandı). Cihazda banka uygulamasıyla denenecek (Yasin)
 - [x] RL-01/RL-02 Yönetim ekibi: yardımcı yönetici ver/al, yöneticiliği devret — set_member_role, transfer_management (022); Profil > Yönetim ekibi; roles_tenant_test.sql
 - [x] DV-05 Yeni kiracı eskisinin yerine: davette "kimin yerine?" seçimi, katılınca eski oturum kapanır — invites.yerine, accept_invite; eski kiracının görmediği SQL testiyle doğrulandı
+- [x] TN-01 Rol bazlı tanıtım turu (vurgu halkası + balon), rol başına bir kez, devirde yönetim turu — profiles.gorulen_turlar + mark_tour_seen (023); src/features/tour/Tour.tsx; 7 cihaz boyutunda duman testi
 - [x] TF-06 Yönetici onay/ret ekranında dekontu uygulama içinde görür (tek ekranda dekont + Onayla/Reddet) — /dekont-incele: görsel tam genişlik (dokununca büyür), PDF'i aç, paylaş, Onayla/Reddet; Kasa'da "Dekontu incele"
 
 ## Faz 6 — Güvenlik denetimi (Yasin'in 8 Aralık isteği: yayından önce son adım, açık kalmasın)

@@ -53,6 +53,7 @@ const SCENARIOS = {
     ['/duyuru-yaz', 'Duyuru yaz'],
     ['/ek-borc', 'Ek borç'],
     ['/yonetim', 'Yardımcı yöneticiler'],
+    ['/yonetici/ana?tur=1', 'Bu ayın tahsilatı'],
     ['/davet-olustur?unit=71c345d1-e43d-439c-9eab-a6d0c9d3d69b', 'kimin yerine'],
     [
       '/odeme-duzelt?unit=71c345d1-e43d-439c-9eab-a6d0c9d3d69b&payment=1a7ead8a-b49b-4d43-80d3-c83d60f30a2d',
@@ -68,6 +69,7 @@ const SCENARIOS = {
     ['/sakin/gecmis', 'Ödeme ·'],
     ['/sakin/duyurular', 'Asansör revizyonu tamamlandı'],
     ['/sakin/profil', 'Profil'],
+    ['/sakin/ana?tur=1', 'Borcunuz bir bakışta'],
     ['/odedim', 'Bina Defteri dekontları doğrulamaz'],
   ],
   cikis: [

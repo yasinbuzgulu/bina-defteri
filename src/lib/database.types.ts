@@ -792,6 +792,7 @@ export type Database = {
           ad: string;
           created_at: string;
           deleted_at: string | null;
+          gorulen_turlar: string[];
           id: string;
           kvkk_onay_at: string | null;
           push_token: string | null;
@@ -804,6 +805,7 @@ export type Database = {
           ad?: string;
           created_at?: string;
           deleted_at?: string | null;
+          gorulen_turlar?: string[];
           id: string;
           kvkk_onay_at?: string | null;
           push_token?: string | null;
@@ -815,6 +817,7 @@ export type Database = {
           ad?: string;
           created_at?: string;
           deleted_at?: string | null;
+          gorulen_turlar?: string[];
           id?: string;
           kvkk_onay_at?: string | null;
           push_token?: string | null;
@@ -1061,6 +1064,7 @@ export type Database = {
         Args: { p_bitis?: string; p_occupancy: string };
         Returns: undefined;
       };
+      mark_tour_seen: { Args: { p_tur: string }; Returns: undefined };
       preview_invite: { Args: { p_kod: string }; Returns: Json };
       record_payment: {
         Args: {
