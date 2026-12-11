@@ -49,6 +49,13 @@ const SCENARIOS = {
     ['/yonetici/profil', 'Profil'],
     ['/rapor', 'PDF oluştur ve paylaş'],
     ['/ayarlar', 'Aylık rapor'],
+    ['/gider-ekle', 'Gider ekle'],
+    ['/duyuru-yaz', 'Duyuru yaz'],
+    ['/ek-borc', 'Ek borç'],
+  ],
+  yeni: [
+    ['/', 'Apartmanımı kuracağım'],
+    ['/apartman-yeni', 'Apartman kur'],
   ],
   sakin: [
     ['/', 'Aidat hesabı'],
@@ -62,12 +69,15 @@ const SCENARIOS = {
     ['/hukuki/kvkk', 'KVKK'],
   ],
 };
-// iPhone SE, iPhone 16, iPhone Pro Max, iPad; uygulama hepsinde düzgün görünmeli.
+// Telefon ve tablet, dikey ve yatay, iPad bölünmüş ekran (en dar pencere 320 pt); uygulama hepsinde düzgün görünmeli.
 const DEVICES = [
   ['se', 375, 667],
   ['iphone', 393, 852],
   ['promax', 440, 956],
+  ['iphone-yatay', 852, 393],
   ['ipad', 820, 1180],
+  ['ipad-yatay', 1180, 820],
+  ['ipad-bolunmus', 320, 1180],
 ];
 const CONTENT_MAX = 640;
 const FORBIDDEN = ['Yüklenemedi', 'Bir şeyler ters gitti', 'Unmatched Route', 'This screen'];
@@ -76,6 +86,7 @@ const FORBIDDEN = ['Yüklenemedi', 'Bir şeyler ters gitti', 'Unmatched Route', 
 function dbFor(role) {
   const db = JSON.parse(fs.readFileSync(path.join(here, 'fixtures.json'), 'utf8'));
   const user = db.profiles[0];
+  if (role === 'yeni') db.memberships = [];
   if (role === 'sakin') {
     db.memberships[0].rol = 'sakin';
     const u3 = db.units.find((u) => u.ad === '3');
@@ -243,6 +254,60 @@ function layoutProblems(max) {
   const out = [];
   const sw = document.documentElement.scrollWidth;
   if (sw > W + 1) out.push(`yatay taşma: ${sw}px > ${W}px`);
+  const scrollsTo = (el, axis) => {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      const o = getComputedStyle(p)[axis === 'y' ? 'overflowY' : 'overflowX'];
+      if (o === 'auto' || o === 'scroll') return true;
+    }
+    return false;
+  };
+  const scroller = (el) => {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      const o = getComputedStyle(p).overflowY;
+      if (o === 'auto' || o === 'scroll') return p;
+    }
+    return null;
+  };
+  const items = [...document.querySelectorAll('body *')].filter(
+    (el) =>
+      el.matches('[role="button"], [role="link"], img') ||
+      (!el.children.length && el.textContent.trim()),
+  );
+  const label = (el) =>
+    (el.textContent.trim() || el.getAttribute('aria-label') || el.tagName).slice(0, 24);
+  const seen = [];
+  for (const el of items) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const box = scroller(el);
+    const hit = seen.find(
+      (q) =>
+        q.box === box &&
+        !q.el.contains(el) &&
+        !el.contains(q.el) &&
+        Math.min(r.right, q.r.right) - Math.max(r.left, q.r.left) > 4 &&
+        Math.min(r.bottom, q.r.bottom) - Math.max(r.top, q.r.top) > 4,
+    );
+    if (hit) {
+      out.push(`üst üste: "${label(el)}" / "${label(hit.el)}"`);
+      if (out.length > 2) return out;
+    }
+    seen.push({ el, r, box });
+    if (
+      el.textContent.includes('₺') &&
+      (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) &&
+      getComputedStyle(el).overflow === 'hidden'
+    ) {
+      out.push(`tutar kesildi: "${label(el)}"`);
+      if (out.length > 2) return out;
+    }
+    const offY = (r.bottom > H + 1 || r.top < -1) && !scrollsTo(el, 'y');
+    const offX = (r.right > W + 1 || r.left < -1) && !scrollsTo(el, 'x');
+    if (offY || offX) {
+      out.push(`ekran dışında, kaydırılamıyor: "${label(el)}"`);
+      if (out.length > 2) return out;
+    }
+  }
   if (W <= max) return out;
   const lo = (W - max) / 2 - 1;
   const hi = (W + max) / 2 + 1;

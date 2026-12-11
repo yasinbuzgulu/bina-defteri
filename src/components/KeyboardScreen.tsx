@@ -11,6 +11,8 @@ import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { contentMaxWidth, spacing, useTheme } from '@/theme';
 
+import { withSides } from './Screen';
+
 type Props = {
   children: ReactNode;
   footer?: ReactNode;
@@ -28,7 +30,10 @@ export function KeyboardScreen({
 }: Props) {
   const { colors } = useTheme();
   return (
-    <SafeAreaView edges={edges} style={[styles.flex, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={withSides(edges)}
+      style={[styles.flex, { backgroundColor: colors.background }]}
+    >
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}

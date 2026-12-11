@@ -15,7 +15,7 @@ SPEC "Apple ve Google uyumluluk kontrol listesi"nin madde madde sonucu (8 Aralı
 | Kamera/fotoğraf izin metinleri Türkçe ve amaçlı | ✅ | `app.json` infoPlist + expo-image-picker eklentisi; mikrofon izni kapatıldı (video yok). Kamera izni yalnız "Fotoğraf çek" seçilince istenir. |
 | Üçüncü taraf giriş yok → Sign in with Apple gerekmez | ✅ | Yalnız e-posta + tek kullanımlık kod. |
 | Uygulama içinde ödeme yok (3.1.3) | ✅ | Ödeme kaydı yalnız kayıt; IAP/kart yok. Review notunda açıkça yazıyor. |
-| iPhone ve iPad | ✅ | `ios.supportsTablet: true`, yalnız dikey (`requireFullScreen`). İçerik iPad'de 640 pt sütunda ortalanır; duman testi SE, iPhone, Pro Max ve iPad boyutlarında taşma ve sütun kontrolü yapar. |
+| iPhone ve iPad | ✅ | `ios.supportsTablet: true`, tüm yönler ve iPad bölünmüş ekran. İçerik geniş ekranda 640 pt sütunda ortalanır; duman testi 7 cihaz boyutunda (dikey/yatay, 320 pt pencere dahil) taşma, üst üste binme, ulaşılamayan öğe ve kesilen tutar kontrolü yapar. |
 | Boş/bozuk/"yakında" ekranı yok (2.1, 4.2) | ✅ | Kodda "yakında" metni yok; tüm boş durumlar tek aksiyonla yönlendiriyor. Profil'deki hukuki satırlar artık gerçek metne bağlı. |
 | Çökme yok: TestFlight'ta gerçek iPhone'da tüm akışlar | 🟡 | Bu konteynerde iOS cihaz/simulator yok; web önizleme + 38 birim testi + SQL testleri geçti. Sizin adımınız: BLOCKERS "EAS build" → preview build ile iPhone'da deneme. |
 

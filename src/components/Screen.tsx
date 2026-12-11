@@ -28,7 +28,7 @@ export function Screen({
   const { colors } = useTheme();
   return (
     <SafeAreaView
-      edges={edges}
+      edges={withSides(edges)}
       style={[styles.flex, { backgroundColor: colors.background }]}
       testID={testID}
     >
@@ -68,6 +68,9 @@ export function Screen({
     </SafeAreaView>
   );
 }
+
+// Yatay telefonda çentik ve köşeler yanlarda kalır.
+export const withSides = (edges: Edge[]): Edge[] => [...new Set<Edge>([...edges, 'left', 'right'])];
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },

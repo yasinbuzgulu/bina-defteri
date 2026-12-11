@@ -56,6 +56,7 @@ Rakiplerden ayrışmamızın ana yolu arayüz. Hedef: sakin, güven veren, moder
 - Sistem fontu, Dynamic Type; tutarlar büyük ve tabular rakamlarla. Köşeler 12–16, gölge çok az, ince çizgiler.
 - Her ekranda en fazla bir birincil buton. Boş durumlar tek aksiyonla yönlendirir. Yüklemede iskelet görünüm.
 - Dokunma alanı ≥ 44 pt, kontrast ≥ 4,5:1, ikon butonlarda erişilebilirlik etiketi.
+- Cihaz uyumu: iPhone ve iPad, dikey ve yatay, iPad bölünmüş ekran (320 pt'ye kadar). Ekranlar `Screen`/`KeyboardScreen` ile kurulur (640 pt ortalanmış sütun, yan güvenli alanlar, kaydırma); yan yana kutular dar pencerede alt alta geçer, tutar asla kesilmez. Her yeni ekran `e2e/smoke.mjs` SCENARIOS'a eklenir; duman testi 7 cihaz boyutunda taşma, üst üste binme, ulaşılamayan öğe ve kesilen tutar arar.
 - Haptik: ödeme kaydedildiğinde, davet kopyalandığında. Geçişler kısa ve doğal (reanimated).
 - Logo `assets/logo.png`, ikon `assets/icon.png` (Yasin ChatGPT'de üretti). Yoksa geçici ikon kullan ve BLOCKERS'a not düş.
 - Her ana ekran bittiğinde iOS Simulator yoksa bile web önizlemesi ya da bileşen testleriyle düzen kontrol edilir; sabah Yasin'in göreceği ilk izlenim önemli.

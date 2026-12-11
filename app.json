@@ -3,13 +3,12 @@
     "name": "Bina Defteri",
     "slug": "bina-defteri",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "scheme": "binadefteri",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "requireFullScreen": true,
       "bundleIdentifier": "com.yasinbuzgulu.binadefteri",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,

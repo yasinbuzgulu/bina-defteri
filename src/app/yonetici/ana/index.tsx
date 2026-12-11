@@ -346,9 +346,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   quickRow: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xl },
-  bento: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.xl },
+  // Dar pencerede (iPad bölünmüş ekran) kasa kartı tam genişliğe geçer, tutar kesilmez.
+  bento: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, marginTop: spacing.xl },
   cashTile: {
-    flex: 1.1,
+    flexGrow: 1.1,
+    flexBasis: 180,
     borderRadius: radius.lg,
     padding: spacing.lg,
     justifyContent: 'space-between',
@@ -367,7 +369,7 @@ const styles = StyleSheet.create({
   flowRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   flowLabel: { flex: 1 },
   cashLink: { flexDirection: 'row', alignItems: 'center', gap: 2, marginTop: spacing.xs },
-  bentoCol: { flex: 1, gap: spacing.md },
+  bentoCol: { flexGrow: 1, flexBasis: 130, gap: spacing.md },
   tile: { flex: 1, gap: spacing.xs, justifyContent: 'space-between', padding: spacing.md + 2 },
   tileTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   tileIcon: {

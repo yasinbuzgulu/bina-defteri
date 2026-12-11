@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { Building2, ChevronRight, KeyRound, type LucideIcon } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText, BrandMark, Button, Icon, Navigate } from '@/components';
@@ -14,7 +14,7 @@ export default function Start() {
   if (session === null) return <Navigate href="/" />;
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: colors.background }]}>
-      <View style={styles.content}>
+      <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
         <BrandMark size={56} variant="tile" />
         <AppText variant="largeTitle" accessibilityRole="header" style={styles.title}>
           {tr.start.title(profile?.ad ?? '')}
@@ -38,8 +38,9 @@ export default function Start() {
             testID="start-join"
           />
         </View>
-      </View>
-      <Button title={tr.profile.signOut} variant="plain" size="medium" onPress={signOut} />
+        <View style={styles.spacer} />
+        <Button title={tr.profile.signOut} variant="plain" size="medium" onPress={signOut} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -92,14 +93,16 @@ function Choice({
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: {
-    flex: 1,
+    flexGrow: 1,
     width: '100%',
     maxWidth: contentMaxWidth,
     alignSelf: 'center',
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.huge,
+    paddingBottom: spacing.md,
     gap: spacing.md,
   },
+  spacer: { flex: 1 },
   title: { marginTop: spacing.lg },
   choices: { gap: spacing.md, marginTop: spacing.xxl },
   choice: {

@@ -174,9 +174,11 @@ const styles = StyleSheet.create({
   disabled: { opacity: 0.3 },
   month: { flex: 1, textAlign: 'center' },
   card: { marginBottom: spacing.xxl },
-  split: { flexDirection: 'row', gap: spacing.sm, marginVertical: spacing.sm },
+  // Dar pencerede (iPad bölünmüş ekran) tutar kesilmesin diye alt alta geçer.
+  split: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginVertical: spacing.sm },
   pill: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 130,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
