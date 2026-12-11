@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { legalDocs, type LegalDocKey } from '../src/legal/docs.ts';
+import { SITE_URL, SUPPORT_EMAIL } from '../src/lib/site.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'web');
@@ -38,12 +39,12 @@ const page = (title: string, body: string, extraHead = '') => `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · Bina Defteri</title>
-<link rel="icon" href="/icon.png"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="${SITE_URL}/icon.png"><meta name="color-scheme" content="light dark">
 <style>${css}</style>${extraHead}</head>
 <body><main>
-<header><img src="/icon.png" alt=""><a href="/">Bina Defteri</a></header>
+<header><img src="${SITE_URL}/icon.png" alt=""><a href="${SITE_URL}/">Bina Defteri</a></header>
 ${body}
-<footer><a href="/gizlilik.html">Gizlilik</a><a href="/kvkk.html">KVKK</a><a href="/sartlar.html">Kullanım şartları</a><a href="/destek.html">Destek</a></footer>
+<footer><a href="${SITE_URL}/gizlilik.html">Gizlilik</a><a href="${SITE_URL}/kvkk.html">KVKK</a><a href="${SITE_URL}/sartlar.html">Kullanım şartları</a><a href="${SITE_URL}/destek.html">Destek</a></footer>
 </main></body></html>
 `;
 
@@ -71,7 +72,7 @@ writeFileSync(
     'Destek',
     `<h1>Destek</h1>
 <div class="card"><p>Sorularınız, hata bildirimleri ve KVKK başvurularınız için:</p>
-<p><a href="mailto:destek@binadefteri.app">destek@binadefteri.app</a></p></div>
+<p><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p></div>
 <h2>Sık sorulanlar</h2>
 <p><b>Giriş kodu gelmedi.</b> Gereksiz/spam klasörüne bakın; 60 saniye sonra “Kodu tekrar gönder”e dokunun.</p>
 <p><b>Davet kodum çalışmıyor.</b> Kodlar 8 karakterdir ve bir kez kullanılır. Yöneticinizden yeni kod isteyin.</p>

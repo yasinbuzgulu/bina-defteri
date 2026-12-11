@@ -38,7 +38,8 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 ## 14. Şikâyetlerin geliştiriciye ulaşması (Apple 1.2)
 - Apple, bildirilen uygunsuz içeriğe geliştiricinin 24 saat içinde müdahale etmesini istiyor. Şikâyetler `reports` tablosuna yazılıyor ve yöneticiye sayı olarak görünüyor; size ayrıca bildirim gitmiyor.
 - Kullanım şartlarına "bildirimler bize de ulaşır, 24 saat içinde incelenir" yazıldı.
-- **Önerim (sizin onayınızla):** yeni şikâyette size e-posta gönderen küçük bir Edge Function ya da Supabase'de günlük kontrol sorgusu. Şimdilik Supabase panelinden `select * from reports order by created_at desc` ile bakabilirsiniz.
+- **Çözüldü (11 Ara, migration 020):** her yeni şikâyet o apartmanın yöneticilerine ve `private.app_admins` listesindeki geliştirici hesabına anında push bildirimi olarak gider. Listede Yasin'in uygulamada kullandığı hesap var. Yeni hesap eklemek: `insert into private.app_admins (user_id) select id from auth.users where email = '...'`.
+- İnceleme: Supabase SQL editöründe `select r.created_at, b.ad, a.baslik, a.metin, r.neden from reports r join announcements a on a.id = r.announcement_id join buildings b on b.id = r.building_id order by r.created_at desc;` Kaldırmak: `update announcements set kaldirildi_at = now() where id = '...'`.
 
 ## 15. Aylık rapor: grupta paylaşım ve KVKK (RP-01)
 - İsteğiniz: yönetici raporu WhatsApp grubunda paylaşabilsin.
@@ -80,3 +81,8 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - Yeni cümle: "Aydınlatma metnini okudum, verilerimin bu metinde anlatıldığı şekilde işlenmesini kabul ediyorum." Sunucunun yeri ve yurt dışı aktarım, bağlantısı hemen altında duran aydınlatma metninde anlatılmaya devam ediyor.
 - **Varsayım:** SPEC'teki "yurt dışı aktarım onayı kayıt sırasında" kararı korunuyor; onay hâlâ zorunlu ve aydınlatma metnine dayanıyor.
 - **Hukukçuya sorulacak:** 2024 KVKK değişikliğinden sonra düzenli yurt dışı aktarımın dayanağı çoğunlukla standart sözleşme (Kurula bildirimiyle); açık rıza yalnız arızi aktarım için kullanılabiliyor. Bu durumda onay kutusunun kapsamı ve Supabase/Expo ile standart sözleşme gerekip gerekmediği netleşmeli (#11 ile birlikte).
+
+## 21. Hukuki metinler (11 Ara)
+- KVKK aydınlatma, gizlilik ve kullanım şartları baştan yazıldı (`src/legal/docs.ts`); veri sorumlusu Yasin Büzgülü.
+- Varsayımlar: apartman kayıtlarında yönetim veri sorumlusu, Bina Defteri veri işleyen; açık rızaya dayalı işlem yok (onay kutusu artık "şartları kabul ediyorum ve aydınlatma metnini okudum"); yurt dışı aktarım m.9 uygun güvence (standart sözleşme).
+- **Sizden:** (1) Supabase ve Expo ile Kurul'un standart sözleşmesinin imzalanıp 5 iş günü içinde Kurum'a bildirilmesi (metin bunu söylüyor); (2) VERBİS muafiyetinin kontrolü; (3) yayından önce bir hukukçuya okutma; (4) isterseniz metne posta adresi eklenmesi.

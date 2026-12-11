@@ -3,6 +3,9 @@ import { tr } from '@/i18n/tr';
 import { errorMessage } from '../errors';
 
 describe('errorMessage', () => {
+  it('uygunsuz içerik filtresi (Apple 1.2) anlaşılır bir mesaj verir', () =>
+    expect(errorMessage({ message: 'uygunsuz_icerik', code: '23514' })).toMatch(/uygunsuz/i));
+
   it('bilinen hata kodunu Türkçeye çevirir', () =>
     expect(errorMessage({ message: 'davet_bulunamadi' })).toBe(tr.errors.davet_bulunamadi));
 

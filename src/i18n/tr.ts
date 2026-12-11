@@ -65,7 +65,7 @@ export const tr = {
     phoneHint: 'Yalnız apartman yönetimi görür.',
     nameRequired: 'Bu alan zorunlu.',
     consent:
-      'Aydınlatma metnini okudum, verilerimin bu metinde anlatıldığı şekilde işlenmesini kabul ediyorum.',
+      'Kullanım şartlarını kabul ediyorum ve aydınlatma metnini okudum.',
     consentLink: 'Aydınlatma metni',
     consentRequired: 'Devam etmek için onay vermeniz gerekiyor.',
     finish: 'Başla',
@@ -646,6 +646,8 @@ export const tr = {
       'Dekontlar doğrulanmaz. Onaylamadan önce tutarın hesaba geçtiğini kontrol edin.',
   },
   errors: {
+    uygunsuz_icerik:
+      'Duyuruda uygunsuz bir ifade var. Lütfen hakaret ya da küfür içermeyecek şekilde düzenleyin.',
     gecersiz_dekont: 'Dekont dosyası bu daireye ait değil. Lütfen yeniden yükleyin.',
     yetki_yok: 'Bu işlem için yetkiniz yok.',
     yonetici_devretmeli:

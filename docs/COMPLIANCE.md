@@ -8,7 +8,7 @@ SPEC "Apple ve Google uyumluluk kontrol listesi"nin madde madde sonucu (8 Aralı
 | --- | --- | --- |
 | Uygulama içinden hesap silme (5.1.1(v)) | ✅ | Profil > Hesabı sil → `delete_my_account` RPC. Test: `supabase/tests/delete_account_test.sql` uzak projede geçti (anonimleştirme, devretme engeli, demo koruması). Yönetici + başka aktif üye varsa engellenir (QUESTIONS #10). Demo hesapta kapalı. |
 | Demo hesapla tüm özellikler açılır, demo apartman dolu (2.1) | ✅ | Uzak veritabanında `demo@binadefteri.app` var; "Lale Apartmanı": 12 daire, aidat 2026-12'ye kadar, 15 gider, 3 duyuru, onay bekleyen bildirimler. ⚠️ İncelemeye göndermeden önce o ayın aidatı yoksa demo hesapla oluşturun (veri taze görünsün). |
-| Duyurularda şikâyet + kişiyi gizle; yönetici kaldırabilir (1.2) | ✅ / 🟡 | Duyuru "…" menüsü; `announcements_test.sql` geçti. Kullanım şartlarına sıfır tolerans + 24 saatte inceleme maddesi eklendi. Şikâyetler size otomatik ulaşmıyor (QUESTIONS #14). |
+| Duyurularda şikâyet + kişiyi gizle; yönetici kaldırabilir (1.2) | ✅ | Duyuru "…" menüsü; `announcements_test.sql` geçti. Duyurular yayından önce küfür/hakaret filtresinden geçer; şikâyet anında yöneticiye ve geliştiriciye push gider (`moderation_test.sql`). Şartlarda sıfır tolerans + 24 saat. |
 | Gizlilik politikası ve kullanım şartları uygulama içinden (Profil > Hukuki) | ✅ | `/hukuki/[doc]` ekranı; metinler taslak (QUESTIONS #11). |
 | KVKK aydınlatma ve yurt dışı aktarım onayı kayıtta | ✅ | İlk giriş ekranında zorunlu onay kutusu (Frankfurt'a aktarım açıkça yazıyor) + metin bağlantıları. |
 | Bildirim izni ilk duyuru ekranında gerekçesiyle | ✅ | `requestPermissionsAsync` yalnız `PushPrompt` kartındaki butondan çağrılıyor; açılışta yalnız mevcut izin okunur. |

@@ -8,64 +8,117 @@ export type LegalDoc = {
 };
 
 const CONTACT = SUPPORT_EMAIL;
-const UPDATED = '8 Aralık 2026';
+const UPDATED = '11 Aralık 2026';
+const OWNER = 'Yasin Büzgülü';
 
 export const legalDocs: Record<LegalDocKey, LegalDoc> = {
   kvkk: {
     title: 'KVKK aydınlatma metni',
     updated: UPDATED,
     intro:
-      '6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, Bina Defteri uygulamasını kullanırken kişisel verilerinizin nasıl işlendiğini açıklarız.',
+      '6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Bina Defteri uygulamasını ve internet sitesini kullanırken kişisel verilerinizin kim tarafından, hangi amaçla, hangi hukuki sebeple ve nasıl işlendiğini, kimlere aktarıldığını ve haklarınızı açıklarız.',
     sections: [
       {
-        heading: 'Veri sorumlusu',
+        heading: '1. Veri sorumlusu',
         body: [
-          `Bina Defteri uygulamasının geliştiricisi veri sorumlusudur. Bize ${CONTACT} adresinden ulaşabilirsiniz.`,
+          `Bina Defteri’nin geliştiricisi ve işleteni ${OWNER} veri sorumlusudur. İletişim: ${CONTACT}.`,
+          'Apartman kayıtlarında roller şöyledir: Hangi daireye hangi borcun yazılacağına, hangi ödemenin onaylanacağına ve hangi duyurunun yayımlanacağına apartman yönetimi (yönetici ve kat malikleri kurulu) karar verir. Bu kayıtlar bakımından apartman yönetimi veri sorumlusu, Bina Defteri ise yönetimin talimatıyla ve yalnız bu hizmet için veri işleyen konumundadır. Hesabınız, giriş işlemleri, bildirimler, güvenlik ve destek talepleriniz bakımından veri sorumlusu Bina Defteri’dir.',
         ],
       },
       {
-        heading: 'İşlenen veriler',
+        heading: '2. İşlenen kişisel veriler',
         body: [
-          'Kimlik ve iletişim: ad, soyad, e-posta adresi, isteğe bağlı telefon.',
-          'Apartman bilgileri: apartman adı ve adresi, daire, oturma tarihleri, ev sahibi/kiracı bilgisi.',
-          'Mali kayıtlar: aidat ve ek borçlar, ödemeler, ödeme yöntemi, dekont ve fiş fotoğrafları, giderler.',
-          'Kullanım verileri: duyuruların okunma bilgisi, bildirim için cihaz anahtarı (push token), şikâyet ve gizleme tercihleri.',
+          'Kimlik: ad, soyad.',
+          'İletişim: e-posta adresi; isteğe bağlı telefon numarası (yalnız apartman yönetimi görür).',
+          'Apartman ve daire bilgileri: apartman adı ve adresi, daire numarası, malik/kiracı bilgisi, oturma ve taşınma tarihleri, apartmandaki rolünüz.',
+          'Finansal kayıtlar: aidat ve ek borçlar, yapılan ödemeler, ödeme tarihi ve yöntemi, ödeme bildirimleriniz ve notlarınız, giderler; yönetimin girdiği apartman IBAN’ı. Kart veya kendi banka hesap bilgileriniz istenmez.',
+          'Belgeler ve görseller: dekont (fotoğraf veya PDF), gider fişleri, apartman logosu, duyuru fotoğrafları.',
+          'Duyuru ve etkileşim: yazdığınız duyurular, okunma bilgisi, şikâyetleriniz ve gizlediğiniz kişiler.',
+          'İşlem güvenliği: hesap kimliği, giriş zamanları, sunucu kayıtlarındaki IP adresi ve cihaz/uygulama sürümü bilgisi, bildirim için cihaz anahtarı (push token).',
+          'Destek: bize yazdığınız e-postalar ve içerikleri.',
+          'Özel nitelikli kişisel veri (sağlık, din, biyometrik vb.) istemeyiz. Duyuru, not veya belgelerde bu tür bilgiler paylaşmamanızı rica ederiz.',
         ],
       },
       {
-        heading: 'İşleme amaçları',
+        heading: '3. İşleme amaçları',
         body: [
-          'Apartmanın aidat, ödeme, gider ve duyuru kayıtlarını tutmak ve size göstermek.',
-          'Giriş yapmanızı sağlamak (e-posta ile tek kullanımlık kod).',
-          'Duyuru ve borç hatırlatma bildirimleri göndermek (yalnız izin verirseniz).',
-          'Uygunsuz içerik bildirimlerini yönetime iletmek, hizmetin güvenliğini sağlamak.',
+          'Hesabınızı oluşturmak ve e-postanıza gönderilen tek kullanımlık kodla giriş yapmanızı sağlamak.',
+          'Apartmanın aidat, ödeme, gider ve duyuru kayıtlarını tutmak; size ve yönetime ilgili kayıtları göstermek; rapor ve daire ekstresi üretmek.',
+          'Davet koduyla apartmana katılmanızı, taşınma ve kiracı değişikliklerini yönetmek.',
+          'Ödeme bildirimlerini ve dekontları yönetimin onayına sunmak.',
+          'Duyuru, ödeme onayı ve borç hatırlatma bildirimleri göndermek (cihazınızda bildirim izni verdiyseniz).',
+          'Uygunsuz içeriği filtrelemek, şikâyetleri yönetime ve bize iletmek, kötüye kullanımı önlemek; hizmetin ve verilerin güvenliğini sağlamak.',
+          'Taleplerinizi ve KVKK başvurularınızı yanıtlamak; hukuki yükümlülükleri yerine getirmek ve olası uyuşmazlıklarda hakları korumak.',
+          'Verileriniz reklam, pazarlama veya profil çıkarma amacıyla kullanılmaz ve satılmaz.',
         ],
       },
       {
-        heading: 'Hukuki sebepler',
+        heading: '4. Toplama yöntemi',
         body: [
-          'Sözleşmenin kurulması ve ifası için gerekli olması (KVKK m.5/2-c), veri sorumlusunun meşru menfaati (m.5/2-f) ve bildirimler gibi isteğe bağlı işlemler için açık rızanız (m.5/1).',
+          'Veriler, uygulama ve internet sitesi aracılığıyla elektronik ortamda, kısmen otomatik yollarla toplanır: Bilgilerinizin bir kısmını siz girersiniz (profil, ödeme bildirimi, dekont, duyuru). Bir kısmını apartman yönetimi girer (daire, davet sırasında adınız, borç ve ödeme kayıtları, giderler). İşlem güvenliği verileri ise uygulama kullanılırken otomatik olarak oluşur.',
         ],
       },
       {
-        heading: 'Kimler görür, kime aktarılır',
+        heading: '5. Hukuki sebepler',
         body: [
-          'Apartman yönetimi daire defterinizi görür. Diğer sakinler sizin borç ve ödemelerinizi görmez; yönetim izin verirse yalnızca apartmanın toplam gelir-gider özetini görür.',
-          'Veriler Supabase altyapısında, Avrupa Birliği’nde (Frankfurt) barındırılır. Bildirimler Expo ve Apple/Google bildirim servisleri üzerinden iletilir. Bu hizmet sağlayıcılar yurt dışında bulunduğundan aktarım açık rızanıza dayanır.',
-          'Verileriniz reklam amacıyla kullanılmaz ve satılmaz.',
+          'Sözleşmenin kurulması ve ifası için gerekli olması (KVKK m.5/2-c): hesap, giriş, apartman kayıtlarının tutulup size gösterilmesi, bildirimler, destek.',
+          'Hukuki yükümlülük (KVKK m.5/2-ç): apartman yönetiminin 634 sayılı Kat Mülkiyeti Kanunu kapsamındaki hesap tutma ve gelir-gider bildirme yükümlülükleri; resmî makamların kanuni talepleri.',
+          'Bir hakkın tesisi, kullanılması veya korunması (KVKK m.5/2-e): borç ve ödeme kayıtlarının ispatı, dekontların saklanması, uyuşmazlıkların çözümü.',
+          'Meşru menfaat (KVKK m.5/2-f), temel hak ve özgürlüklerinize zarar vermemek kaydıyla: güvenlik kayıtları, kötüye kullanımın ve uygunsuz içeriğin önlenmesi, şikâyetlerin incelenmesi, hizmetin iyileştirilmesi.',
+          'Açık rızanıza dayalı bir işleme yapmayız. İleride gerekirse ayrıca, işlemeye özgü ve bilgilendirilmiş açık rızanızı isteriz; rızanızı her zaman geri alabilirsiniz.',
         ],
       },
       {
-        heading: 'Saklama süresi',
+        heading: '6. Kimlere ve hangi amaçla aktarılır',
         body: [
-          'Hesabınız açık olduğu sürece saklanır. Hesabınızı sildiğinizde kimlik ve iletişim bilgileriniz silinir; apartmanın muhasebesi bozulmasın diye geçmiş ödeme kayıtları "Silinmiş kullanıcı" adıyla kalır.',
+          'Apartman yönetimi: daire kayıtlarınızı, ödeme bildirimlerinizi, dekontlarınızı ve telefonunuzu görür. Apartmandaki diğer sakinler sizin borç, ödeme ve iletişim bilgilerinizi görmez. Yönetim açarsa yalnız apartmanın toplam gelir-gider özetini görürler. Yazdığınız duyurularda adınız görünür.',
+          'Hizmet sağlayıcılarımız (veri işleyenler), yalnız hizmetin sunulması için ve sözleşmeyle bağlı olarak: Supabase Inc. (veritabanı, dosya depolama ve kimlik doğrulama; sunucular Avrupa Birliği’nde, Frankfurt’ta); Google LLC (giriş kodu e-postalarının gönderimi); Expo (650 Industries Inc., bildirim iletimi); Apple Inc. ve Google LLC (cihazınıza bildirim iletimi); GitHub Inc. (internet sitesinin barındırılması; sitede kişisel veri toplanmaz).',
+          'Yetkili kamu kurum ve kuruluşları ile yargı mercileri: yalnız kanunen zorunlu olduğunda ve talep ölçüsünde.',
         ],
       },
       {
-        heading: 'Haklarınız (KVKK m.11)',
+        heading: '7. Yurt dışına aktarım',
         body: [
-          'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı üçüncü kişileri bilme, itiraz etme ve zarar hâlinde tazminat isteme haklarına sahipsiniz.',
-          `Başvurularınızı ${CONTACT} adresine iletebilirsiniz; en geç 30 gün içinde yanıtlanır.`,
+          'Yukarıdaki hizmet sağlayıcıların sunucuları veya şirket merkezleri Türkiye dışında (Avrupa Birliği ve ABD) bulunduğundan verileriniz yurt dışına aktarılır. Ana veritabanı Avrupa Birliği’ndedir (Frankfurt).',
+          'Aktarım, KVKK m.9’da öngörülen şartlara uygun olarak yapılır. Esas olarak uygun güvencelere dayanılır: Kurul’un ilan ettiği standart sözleşmeler imzalanır ve Kurum’a bildirilir. Bu araçların uygulanamadığı arızi durumlarda m.9/6’daki istisnalara başvurulur.',
+          'Hizmet sağlayıcılar verilere yalnız hizmet için erişir. Veriler aktarım sırasında ve depolamada şifrelenir.',
+        ],
+      },
+      {
+        heading: '8. Saklama süreleri',
+        body: [
+          'Hesap ve profil bilgileri: hesabınız açık olduğu sürece. Profil > Hesabı sil ile hesabınızı sildiğinizde adınız, e-postanız, telefonunuz ve cihaz anahtarlarınız silinir.',
+          'Apartman muhasebe kayıtları (borç, ödeme, gider, dekont): apartmanın hesapları bozulmasın diye hesabınız silindikten sonra da “Silinmiş kullanıcı” adıyla, kimliğinizle ilişkilendirilmeden kalır. Bu kayıtlar apartman yönetimi sildirene veya apartman hesabı kapatılana kadar, en fazla genel zamanaşımı süresi olan 10 yıl saklanır.',
+          'Bildirim cihaz anahtarı: çıkış yaptığınızda veya hesabınızı sildiğinizde silinir.',
+          'Sunucu ve güvenlik kayıtları: hizmet sağlayıcının saklama süresi kadar, en fazla 1 yıl.',
+          'Destek yazışmaları ve KVKK başvuruları: talebin sonuçlanmasından itibaren 2 yıl.',
+          'Süresi dolan veriler, Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hâle Getirilmesi Hakkında Yönetmelik’e uygun olarak ilk periyodik imha işleminde silinir veya anonim hâle getirilir.',
+        ],
+      },
+      {
+        heading: '9. Haklarınız (KVKK m.11)',
+        body: [
+          'Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme.',
+          'İşlenme amacını ve verilerin amacına uygun kullanılıp kullanılmadığını öğrenme.',
+          'Yurt içinde veya yurt dışında verilerinizin aktarıldığı üçüncü kişileri bilme.',
+          'Eksik veya yanlış işlenmişse düzeltilmesini, KVKK m.7’deki şartlar oluşmuşsa silinmesini veya yok edilmesini isteme; bu işlemlerin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme.',
+          'İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme.',
+          'Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme.',
+        ],
+      },
+      {
+        heading: '10. Başvuru yöntemi',
+        body: [
+          `Başvurunuzu, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ’e uygun olarak, uygulamada kayıtlı e-posta adresinizden ${CONTACT} adresine gönderebilirsiniz. Başvuruda adınız, soyadınız, kayıtlı e-postanız ve talebiniz açıkça yer almalıdır. Kimliğinizi doğrulamak için ek bilgi isteyebiliriz.`,
+          'Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. İşlemin ayrıca bir maliyet gerektirmesi hâlinde Kurul’un belirlediği tarifedeki ücret alınabilir.',
+          'Başvurunuz reddedilirse, cevabı yetersiz bulursanız veya süresinde cevap verilmezse, cevabı öğrendiğiniz tarihten itibaren 30 gün ve her hâlde başvuru tarihinden itibaren 60 gün içinde Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz.',
+          'Apartman kayıtlarına ilişkin düzeltme taleplerinizi öncelikle apartman yönetiminize iletmenizi öneririz; bize ulaşan bu tür talepleri yönetime iletir ve sonucunu size bildiririz.',
+        ],
+      },
+      {
+        heading: '11. Değişiklikler',
+        body: [
+          'Bu metin, işleme faaliyetlerimiz veya mevzuat değiştiğinde güncellenir. Güncel sürüm uygulamada ve internet sitemizde yayımlanır; önemli değişiklikleri uygulama içinden duyururuz.',
         ],
       },
     ],
@@ -73,94 +126,179 @@ export const legalDocs: Record<LegalDocKey, LegalDoc> = {
   gizlilik: {
     title: 'Gizlilik politikası',
     updated: UPDATED,
-    intro:
-      'Bina Defteri, gönüllü apartman yöneticileri ve sakinler için bir kayıt uygulamasıdır. Gizliliğinizi şu ilkelerle koruruz.',
+    intro: `Bina Defteri, gönüllü apartman yöneticileri ve sakinler için aidat, ödeme, gider ve duyuru kayıt uygulamasıdır. Uygulamayı ${OWNER} geliştirir ve işletir. Bu politika hangi bilgileri neden topladığımızı, kimlerle paylaştığımızı, ne kadar sakladığımızı ve bilgileriniz üzerindeki haklarınızı anlatır. Kişisel verilerin işlenmesine dair yasal ayrıntılar KVKK aydınlatma metnindedir.`,
     sections: [
       {
         heading: 'Topladığımız bilgiler',
         body: [
-          'Hesap için e-posta adresiniz, adınız ve isteğe bağlı telefonunuz; apartman, daire, borç, ödeme, gider ve duyuru kayıtları; izin verirseniz bildirim anahtarı. Konum, rehber veya reklam kimliği toplamayız.',
+          'Sizin verdikleriniz: e-posta adresiniz (giriş için), adınız ve soyadınız, isteğe bağlı telefonunuz; ödeme bildirimleriniz, notlarınız, yüklediğiniz dekont ve fotoğraflar, yazdığınız duyurular, şikâyetleriniz.',
+          'Apartman yönetiminin girdikleri: apartman ve daire bilgileri, malik/kiracı bilgisi, borç ve ödeme kayıtları, giderler, apartman IBAN’ı ve logosu.',
+          'Otomatik oluşanlar: hesap kimliği, giriş zamanları, duyuruların okunma bilgisi, bildirim izni verdiyseniz cihazınızın bildirim anahtarı, sunucu kayıtlarındaki IP adresi ve uygulama sürümü.',
+          'Toplamadıklarımız: konum, rehber, takvim, sağlık verisi, reklam kimliği (IDFA), kart veya kişisel banka hesap bilgisi. Uygulamada reklam, analitik veya takip yazılımı yoktur. İnternet sitemiz çerez kullanmaz.',
         ],
       },
       {
-        heading: 'Nasıl kullanırız',
+        heading: 'Bilgileri nasıl kullanırız',
         body: [
-          'Yalnızca uygulamanın çalışması için: kayıtları göstermek, giriş kodu göndermek, duyuru ve hatırlatma bildirimi iletmek. Takip, reklam veya profil çıkarma yapmayız.',
+          'Yalnız uygulamanın çalışması için: giriş kodu göndermek, apartman kayıtlarını size ve yönetime göstermek, rapor ve ekstre üretmek, duyuru ve hatırlatma bildirimi iletmek, şikâyetleri incelemek, hizmeti güvenli tutmak ve sorularınızı yanıtlamak.',
+          'Bilgilerinizi reklam için kullanmayız, satmayız, başka uygulamalar veya sitelerdeki etkinliğinizle birleştirmeyiz (Apple’ın tanımıyla takip yapmayız). Bir amaçla topladığımız bilgiyi, izniniz olmadan başka bir amaç için kullanmayız.',
         ],
       },
       {
         heading: 'Kimler görür',
         body: [
-          'Her apartmanın verisi yalnız o apartmanın üyelerine açıktır. Sakinler yalnız kendi dairelerinin kayıtlarını görür; taşınan kiracı eski apartmanını, yeni kiracı önceki kiracının borçlarını göremez.',
+          'Her apartmanın verisi yalnız o apartmanın üyelerine açıktır ve bu, veritabanı düzeyindeki erişim kurallarıyla sağlanır.',
+          'Sakinler yalnız kendi dairelerinin kayıtlarını görür. Taşınan kiracı eski apartmanını, yeni kiracı önceki kiracının borçlarını göremez. Telefonunuzu yalnız yönetim görür.',
+          'Duyurular apartmanın tüm üyelerine (veya yönetimin seçtiği dairelere) görünür ve yazanın adını taşır.',
         ],
       },
       {
-        heading: 'Fotoğraflar',
+        heading: 'Paylaştığımız hizmet sağlayıcılar',
         body: [
-          'Dekont (fotoğraf ya da PDF), fiş ve duyuru fotoğrafları özel depolamada tutulur ve yalnız yetkili kişilere kısa süreli bağlantıyla gösterilir. Bir dekont değiştirildiğinde önceki dosya kayıt bütünlüğü için saklanır.',
+          'Supabase (veritabanı, dosya depolama, giriş; Frankfurt), Google (giriş kodu e-postası), Expo ile Apple/Google bildirim servisleri (bildirim iletimi), GitHub (internet sitesi barındırma).',
+          'Bu sağlayıcılar bilgilere yalnız bize hizmet vermek için erişir. Sözleşmeleri gereği bilgilerinizi bu politikadaki ve yasalardaki ile aynı düzeyde koruma sağlamakla yükümlüdür.',
+          'Kanunen zorunlu olduğunda yetkili makamlarla paylaşabiliriz.',
         ],
       },
       {
-        heading: 'Hesap silme',
+        heading: 'Güvenlik',
         body: [
-          'Profil > Hesabı sil ile hesabınızı istediğiniz an silebilirsiniz. Ayrıntılar KVKK aydınlatma metnindedir.',
+          'Bağlantılar şifreli (HTTPS/TLS) yapılır; veriler sunucuda şifreli disklerde tutulur. Dekont, fiş ve fotoğraflar herkese açık olmayan bir depoda saklanır ve yalnız yetkili kişilere kısa süreli bağlantıyla gösterilir.',
+          'Giriş şifresizdir: her girişte e-postanıza tek kullanımlık kod gönderilir. Uygulama oturumu cihazınızın güvenli bölümünde saklar.',
+          'Bir veri ihlali olursa KVKK’ya uygun olarak Kurul’a ve etkilenen kullanıcılara en kısa sürede bildiririz.',
+        ],
+      },
+      {
+        heading: 'Saklama ve silme',
+        body: [
+          'Bilgilerinizi hesabınız açık olduğu sürece saklarız.',
+          'Uygulamada Profil > Hesabı sil ile hesabınızı istediğiniz an silebilirsiniz. Adınız, e-postanız, telefonunuz ve cihaz anahtarlarınız silinir. Apartmanın muhasebesi bozulmasın diye geçmiş borç ve ödeme kayıtları “Silinmiş kullanıcı” adıyla, size bağlanmadan kalır.',
+          `Uygulamaya erişemiyorsanız kayıtlı e-postanızdan ${CONTACT} adresine “Hesabımı silin” yazın; en geç 30 gün içinde silinir.`,
+          'Saklama sürelerinin ayrıntısı KVKK aydınlatma metnindedir.',
+        ],
+      },
+      {
+        heading: 'Seçimleriniz ve izinleriniz',
+        body: [
+          'Bildirim, kamera ve fotoğraf izinleri yalnız ilgili özelliği kullandığınızda istenir. Bu izinleri istediğiniz an iPhone Ayarlar’dan geri alabilirsiniz; uygulamanın geri kalanı çalışmaya devam eder.',
+          'Bilgilerinizi Profil > Bilgilerimi düzenle’den güncelleyebilir; bir kişinin duyurularını gizleyebilir, uygunsuz içeriği şikâyet edebilirsiniz.',
+          'Erişim, düzeltme, silme ve itiraz haklarınızı kullanmak için bize yazabilirsiniz.',
         ],
       },
       {
         heading: 'Çocuklar',
-        body: ['Uygulama 18 yaşından küçükler için tasarlanmamıştır.'],
+        body: [
+          'Bina Defteri 18 yaşından küçükler için tasarlanmamıştır ve bilerek çocuklardan veri toplamaz. Böyle bir hesap fark ederseniz bize bildirin; sileriz.',
+        ],
+      },
+      {
+        heading: 'Değişiklikler',
+        body: [
+          'Bu politikayı güncelleyebiliriz. Güncel sürüm uygulamada ve internet sitemizde yayımlanır; önemli değişiklikleri uygulama içinden duyururuz.',
+        ],
       },
       {
         heading: 'İletişim',
-        body: [`Sorularınız için: ${CONTACT}`],
+        body: [`Sorularınız ve talepleriniz için: ${CONTACT}`],
       },
     ],
   },
   sartlar: {
     title: 'Kullanım şartları',
     updated: UPDATED,
-    intro: 'Bina Defteri’ni kullanarak aşağıdaki şartları kabul etmiş olursunuz.',
+    intro: `Bu şartlar, ${OWNER} tarafından sunulan Bina Defteri uygulamasının ve internet sitesinin kullanımını düzenler. Uygulamayı kullanarak bu şartları kabul etmiş olursunuz. Kabul etmiyorsanız lütfen uygulamayı kullanmayın.`,
     sections: [
       {
-        heading: 'Hizmet',
+        heading: '1. Hizmet',
         body: [
-          'Bina Defteri bir kayıt ve iletişim aracıdır. Para transferi yapmaz, ödeme almaz; ödemeler apartmanın banka hesabına sizin tarafınızdan yapılır.',
+          'Bina Defteri; apartman yönetiminin aidat, ek borç, ödeme, gider ve duyuru kayıtlarını tutmasını, sakinlerin kendi borç ve ödemelerini görmesini, ödeme bildirmesini ve dekont paylaşmasını sağlayan bir kayıt ve iletişim aracıdır.',
+          'Uygulama ücretsizdir. Para transferi yapmaz, ödeme almaz, kart veya banka bilgisi istemez. Ödemeler apartmanın banka hesabına sizin tarafınızdan uygulama dışında yapılır.',
+          'Bina Defteri apartman yönetimi değildir; yönetimin kararlarından ve hesaplarından sorumlu değildir.',
         ],
       },
       {
-        heading: 'Sorumluluklarınız',
+        heading: '2. Hesap',
         body: [
-          'Girdiğiniz bilgilerin doğru olmasından ve hesabınızın güvenliğinden siz sorumlusunuz.',
-          'Duyurularda yasa dışı, hakaret içeren, kişisel veri ifşa eden veya taciz niteliğinde içerik paylaşılamaz. Bu tür içeriğe ve kötüye kullanan kullanıcılara hiçbir şekilde tolerans gösterilmez.',
-          'Uygunsuz içeriği duyurudaki “…” menüsünden bildirebilir, o kişinin duyurularını gizleyebilirsiniz. Bildirimler apartman yönetimine ve bize ulaşır; en geç 24 saat içinde incelenir, içerik kaldırılır ve gerekirse paylaşan kullanıcının hesabı kapatılır.',
+          'Hesap açmak için 18 yaşını doldurmuş olmanız gerekir. Giriş, e-postanıza gönderilen tek kullanımlık kodla yapılır. E-posta hesabınızın ve cihazınızın güvenliğinden siz sorumlusunuz.',
+          'Bilgilerinizi doğru ve güncel tutmalısınız. Başkası adına hesap açamaz, başkasının hesabını kullanamazsınız.',
+          'Hesabınızı istediğiniz an Profil > Hesabı sil ile silebilirsiniz.',
         ],
       },
       {
-        heading: 'Yönetimin rolü',
+        heading: '3. Roller ve sorumluluklar',
         body: [
-          'Apartman kayıtlarının doğruluğu apartman yönetiminin sorumluluğundadır. Bina Defteri, yönetim ile sakinler arasındaki uyuşmazlıklarda taraf değildir.',
+          'Apartman yönetimi; girdiği daire, borç, ödeme ve gider kayıtlarının doğruluğundan, sakinleri davet etmekten, ödemeleri kontrol edip onaylamaktan ve bu kayıtlara ilişkin kişisel verilerin hukuka uygun işlenmesinden sorumludur.',
+          'Sakinler; ödeme bildirimlerinin ve yükledikleri belgelerin doğruluğundan sorumludur.',
+          'Bina Defteri, yönetim ile sakinler veya sakinler arasındaki uyuşmazlıklarda taraf değildir.',
         ],
       },
       {
-        heading: 'Dekontlar',
+        heading: '4. İçerik kuralları ve sıfır tolerans',
         body: [
-          'Bina Defteri, yüklenen dekont ve belgelerin gerçekliğini, tutarını veya ödemenin yapılıp yapılmadığını doğrulamaz. Uygulama yalnızca yüklenen belgeyi saklar; görüntülenmesini, indirilmesini, paylaşılmasını ve onaylanmadan önce değiştirilmesini sağlar.',
-          'Bir ödemenin hesaba geçtiğini kontrol etmek ve onaylamak apartman yönetiminin sorumluluğundadır. Gerçeğe aykırı belge yükleyen kişi bundan doğan hukuki sonuçlardan kendisi sorumludur.',
+          'Duyurular, notlar, fotoğraflar ve belgeler dâhil hiçbir içerikte şunlar paylaşılamaz: hakaret, küfür, tehdit, taciz, nefret söylemi veya ayrımcılık; müstehcen veya cinsel içerik; şiddeti öven içerik; başkalarının kişisel verilerinin (borç durumu, telefon, adres, fotoğraf) izinsiz ifşası; yasa dışı, yanıltıcı veya başkasının haklarını ihlal eden içerik; reklam ve spam.',
+          'Uygunsuz içeriğe ve bu içeriği paylaşan kullanıcılara hiçbir şekilde tolerans gösterilmez.',
+          'Duyurular yayımlanmadan önce otomatik bir filtreden geçer; uygunsuz ifade içeren duyuru kaydedilmez.',
+          'Uygunsuz bir içeriği duyurudaki “…” menüsünden şikâyet edebilir, o kişinin duyurularını kendiniz için gizleyebilirsiniz. Şikâyetler anında apartman yönetimine ve bize iletilir. En geç 24 saat içinde incelenir; kurallara aykırı içerik kaldırılır ve paylaşan kullanıcının hesabı uyarılmadan askıya alınabilir veya kapatılabilir.',
         ],
       },
       {
-        heading: 'Hizmetin sürekliliği',
+        heading: '5. Dekontlar ve belgeler',
         body: [
-          'Hizmeti makul özenle sunarız ancak kesintisiz veya hatasız olacağını garanti etmeyiz. Önemli kayıtlarınızın ayrıca yedeğini tutmanızı öneririz.',
+          'Bina Defteri, yüklenen dekont ve belgelerin gerçekliğini, tutarını veya ödemenin yapılıp yapılmadığını doğrulamaz. Belgeyi yalnız saklar; görüntülenmesini, indirilmesini ve onaydan önce değiştirilmesini sağlar.',
+          'Ödemenin hesaba geçtiğini kontrol edip onaylamak apartman yönetiminin sorumluluğundadır. Gerçeğe aykırı belge yükleyen kişi bundan doğan hukuki ve cezai sonuçlardan kendisi sorumludur.',
         ],
       },
       {
-        heading: 'Değişiklikler',
-        body: ['Şartlar güncellenebilir; önemli değişiklikler uygulama içinde duyurulur.'],
+        heading: '6. Yasak kullanımlar',
+        body: [
+          'Uygulamayı yasa dışı amaçlarla kullanmak; başkasının verisine yetkisiz erişmeye çalışmak; uygulamanın güvenliğini aşmaya, tersine mühendislik yapmaya veya hizmeti aşırı yükle aksatmaya çalışmak; otomatik araçlarla veri toplamak yasaktır.',
+        ],
       },
       {
-        heading: 'İletişim',
-        body: [`${CONTACT}`],
+        heading: '7. Fikri mülkiyet ve lisans',
+        body: [
+          'Uygulamanın yazılımı, tasarımı, adı ve logosu üzerindeki haklar geliştiriciye aittir. Size uygulamayı bu şartlara uygun, kişisel ve ticari olmayan amaçla kullanmanız için münhasır olmayan, devredilemez ve geri alınabilir bir lisans verilir.',
+          'Yüklediğiniz içerikler size aittir. İçeriklerinizi yalnız hizmetin sunulması için (saklamak, yetkili kişilere göstermek, rapora eklemek) kullanma izni vermiş olursunuz.',
+        ],
+      },
+      {
+        heading: '8. Hizmetin sürekliliği ve sorumluluk',
+        body: [
+          'Hizmeti makul özenle sunarız; ancak kesintisiz, hatasız veya belirli bir amaca uygun olacağını garanti etmeyiz. Önemli kayıtlarınızı raporlar aracılığıyla ayrıca saklamanızı öneririz.',
+          'Kast ve ağır ihmal hâlleri ile kanunen sınırlandırılamayan durumlar saklı kalmak üzere; kullanıcıların veya apartman yönetiminin girdiği bilgilerden, yönetim kararlarından, üçüncü taraf hizmetlerindeki kesintilerden ve dolaylı zararlardan sorumlu değiliz.',
+          'Hizmetin bir kısmını veya tamamını değiştirebilir ya da sonlandırabiliriz. Sonlandırma hâlinde kayıtlarınızı rapor olarak alabilmeniz için makul bir süre önceden duyururuz.',
+        ],
+      },
+      {
+        heading: '9. Hesabın askıya alınması ve sona erme',
+        body: [
+          'Bu şartları ihlal eden hesapları askıya alabilir veya kapatabiliriz. Hesabınızı istediğiniz an silebilirsiniz. Hesap silindiğinde apartman muhasebe kayıtlarının durumu Gizlilik politikasında açıklanmıştır.',
+        ],
+      },
+      {
+        heading: '10. Apple ve App Store',
+        body: [
+          'Bu şartlar yalnız sizinle geliştirici arasındadır; Apple Inc. taraf değildir ve uygulamadan, içeriğinden, bakım ve desteğinden sorumlu değildir. Uygulamayı App Store Kullanım Kuralları’na uygun olarak, sahibi olduğunuz veya kontrol ettiğiniz Apple cihazlarında kullanabilirsiniz.',
+          'Uygulamanın yasal bir garantiye uymaması hâlinde Apple’a bildirebilirsiniz; Apple’ın bu konudaki başka bir yükümlülüğü yoktur. Uygulamaya ilişkin talepler, şikâyetler ve fikri mülkiyet ihlali iddiaları Apple’a değil bize yöneltilir.',
+          'Uygulamayı ABD ambargosu altındaki bir ülkede bulunmadığınızı ve ABD’nin yasaklı kişiler listelerinde yer almadığınızı kabul ederek kullanırsınız.',
+          'Apple ve bağlı şirketleri bu şartların lehtar üçüncü kişileridir ve bu şartları size karşı uygulama hakkına sahiptir.',
+        ],
+      },
+      {
+        heading: '11. Uygulanacak hukuk ve uyuşmazlıklar',
+        body: [
+          'Bu şartlara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda Türkiye Cumhuriyeti mahkemeleri ve icra daireleri yetkilidir. Tüketici sıfatıyla kullananlar için 6502 sayılı Tüketicinin Korunması Hakkında Kanun’daki tüketici hakem heyetlerine ve tüketici mahkemelerine başvurma hakkı saklıdır.',
+        ],
+      },
+      {
+        heading: '12. Değişiklikler',
+        body: [
+          'Şartları güncelleyebiliriz. Güncel sürüm uygulamada ve internet sitemizde yayımlanır; önemli değişiklikleri uygulama içinden duyururuz. Değişiklikten sonra kullanmaya devam etmeniz güncel şartları kabul ettiğiniz anlamına gelir.',
+        ],
+      },
+      {
+        heading: '13. İletişim',
+        body: [`Sorularınız, şikâyetleriniz ve bildirimleriniz için: ${CONTACT}`],
       },
     ],
   },
