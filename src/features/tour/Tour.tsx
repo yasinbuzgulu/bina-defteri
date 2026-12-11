@@ -52,8 +52,15 @@ export function TourHost({
   const qc = useQueryClient();
   const [targets] = useState(() => new Map<string, Node | null>());
   const [closed, setClosed] = useState(false);
+  const [settled, setSettled] = useState(false);
   const seen = profile?.gorulen_turlar?.includes(kind) ?? true;
-  const open = !closed && (replay || (!!profile && !seen));
+  const open = settled && !closed && (replay || (!!profile && !seen));
+
+  // iOS, kapanmakta olan bir sayfanın (ör. apartman kurulumu) üstüne yeni katman açmayı sessizce reddeder.
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(true), 700);
+    return () => clearTimeout(timer);
+  }, []);
 
   const close = useCallback(() => {
     setClosed(true);
