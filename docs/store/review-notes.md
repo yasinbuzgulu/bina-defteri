@@ -27,10 +27,16 @@ only records them. There is no in-app purchase or subscription in this
 version.
 
 USER-GENERATED CONTENT (Guideline 1.2)
-Announcements are visible only to members of the same building. Every
-announcement has a "..." menu with "Report inappropriate content" and
-"Hide this person's announcements". Managers can remove any announcement;
-reports are shown to the manager.
+Announcements are visible only to members of the same building.
+- Filter: announcements are checked on the server before they are saved;
+  text with profanity or insults is rejected with an explanation.
+- Report: every announcement has a "..." menu with "Report inappropriate
+  content". A report instantly sends a push notification to the building's
+  managers and to the developer, and is reviewed within 24 hours.
+- Block: the same menu has "Hide this person's announcements".
+- Managers can remove any announcement; violating accounts are suspended.
+- The Terms of Use (shown at sign-up and in Profile > Legal) state zero
+  tolerance for objectionable content. Contact: binadefteri.app@gmail.com
 
 ACCOUNT DELETION (Guideline 5.1.1(v))
 Profile tab > "Hesabı sil" (Delete account). (Disabled for the shared demo
