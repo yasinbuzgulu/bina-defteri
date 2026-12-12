@@ -1,6 +1,13 @@
 # Günaydın Yasin — Sabah raporu
 
-_Son güncelleme: 9 Aralık 2026 — TestFlight Build 8_
+_Son güncelleme: 12 Aralık 2026 — TestFlight Build 20, Android hazırlığı_
+
+## 11–12 Aralık
+
+- RL-01/RL-02, DV-05: yardımcı yönetici, yöneticilik devri, yeni kiracı eskisinin yerine (Build 14).
+- TN-01: rol bazlı tanıtım turu (Build 15; 0,7 sn gecikme önlemi Build 20'de).
+- YY-02: iOS derlemeleri artık Mac'te (`scripts/derle-ios.command`); Build 20 TestFlight'a yüklendi.
+- AN-01: Android'e hazır mimari. Aynı apartmana iPhone ve Android'den davet koduyla katılınır; tüm ekran testleri Android'de de koşuyor; Android'de bozulan menü ve ret nedeni sorusu düzeldi. Play hesabı ve Firebase (bildirim) sizde: QUESTIONS #23.
 
 ## 9 Aralık: TestFlight düzeltmeleri (Build 4–8)
 
