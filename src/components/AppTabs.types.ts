@@ -1,3 +1,4 @@
+import type { AndroidSymbol } from 'expo-symbols';
 import type { LucideIcon } from 'lucide-react-native';
 import type { SFSymbol } from 'sf-symbols-typescript';
 
@@ -7,6 +8,7 @@ export type AppTab = {
   label: string;
   sf: SFSymbol;
   sfSelected?: SFSymbol;
+  md: AndroidSymbol;
   icon: LucideIcon;
   badge?: string;
 };

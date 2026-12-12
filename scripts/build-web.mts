@@ -17,6 +17,15 @@ copyFileSync(join(root, 'assets/icon.png'), join(out, 'icon.png'));
 copyFileSync(join(root, 'assets/logo.png'), join(out, 'logo.png'));
 
 const APP_STORE_URL = 'https://apps.apple.com/tr/app/bina-defteri/id0000000000'; // QUESTIONS #12
+// Play'de yayına girince bağlantı yazılır; o zamana kadar Android ziyaretçiye "yakında" denir (QUESTIONS #23).
+const PLAY_STORE_URL: string | null = null;
+const storeButtons = [
+  `<a class="btn" href="${APP_STORE_URL}">App Store’dan indirin</a>`,
+  PLAY_STORE_URL ? `<a class="btn" href="${PLAY_STORE_URL}">Google Play’den indirin</a>` : '',
+].join(' ');
+const androidNote = PLAY_STORE_URL
+  ? ''
+  : '<p class="small">Android sürümü hazırlanıyor; Google Play’de yayına girince bu sayfadan indirebileceksiniz.</p>';
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -62,7 +71,7 @@ writeFileSync(
     'Apartman aidatı ve duyuruları, tek defterde',
     `<h1>Apartman aidatı ve duyuruları, tek defterde</h1>
 <p>Gönüllü apartman yöneticileri için aidat takibi, ödeme geçmişi, gider ve duyurular. Sakinler kendi borcunu ve apartmanın duyurularını telefonundan görür.</p>
-<p><a class="btn" href="${APP_STORE_URL}">App Store’dan indirin</a></p>`,
+<p>${storeButtons}</p>${androidNote}`,
   ),
 );
 
@@ -91,13 +100,19 @@ writeFileSync(
 <div id="gecerli"><div class="card"><div class="code" id="kod">—</div></div>
 <p><a class="btn" id="ac" href="binadefteri://">Uygulamada aç</a></p></div>
 <p id="gecersiz" hidden>Bu bağlantı eksik ya da hatalı. Yöneticinizden davet bağlantısını yeniden göndermesini isteyin.</p>
-<p class="small">Uygulama yüklü değilse önce <a href="${APP_STORE_URL}">App Store’dan indirin</a>, ardından “Davet kodum var” deyip kodu girin.</p>
+<p class="small" id="magaza">Uygulama yüklü değilse önce <a id="indir" href="${APP_STORE_URL}">App Store’dan indirin</a>, ardından “Davet kodum var” deyip kodu girin.</p>
+<p class="small" id="android-yakinda" hidden>Android sürümü hazırlanıyor. Yayına girince yöneticinizden davet bağlantısını yeniden isteyin.</p>
 <script>
 (function(){
   var m = location.pathname.match(/davet\\/([A-Za-z0-9]{8})/) || location.search.match(/[?&]kod=([A-Za-z0-9]{8})/);
   var kod = m ? m[1].toUpperCase() : '';
   if (!/^[A-HJ-NP-Z2-9]{8}$/.test(kod)) { document.getElementById('gecerli').hidden = true; document.getElementById('gecersiz').hidden = false; return; }
   document.getElementById('kod').textContent = kod;
+  if (/Android/i.test(navigator.userAgent)) {
+    var play = ${JSON.stringify(PLAY_STORE_URL)};
+    if (play) { var a = document.getElementById('indir'); a.href = play; a.textContent = 'Google Play’den indirin'; }
+    else { document.getElementById('magaza').hidden = true; document.getElementById('android-yakinda').hidden = false; }
+  }
   var url = 'binadefteri://davet/' + kod;
   document.getElementById('ac').href = url;
   setTimeout(function(){ location.href = url; }, 300);

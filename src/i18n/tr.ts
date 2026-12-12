@@ -201,6 +201,7 @@ export const tr = {
       suresi_doldu: 'Bu davetin süresi dolmuş. Yöneticinizden yeni davet isteyin.',
     },
   },
+  push: { channel: 'Bildirimler' },
   offline: {
     title: 'Uygulamasız sakin',
     body: 'Uygulamayı kullanmayan bir kişiyi yalnız adıyla kaydedin. İsterse sonra davetle hesabını bağlar.',

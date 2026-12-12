@@ -13,7 +13,7 @@ import { AppState, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { ToastProvider } from '@/components';
+import { DialogHost, ToastProvider } from '@/components';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { BuildingProvider } from '@/features/building/BuildingProvider';
 import { PushBootstrap } from '@/features/push/PushBootstrap';
@@ -49,6 +49,7 @@ export default function RootLayout() {
                   <ToastProvider>
                     <PushBootstrap />
                     <RootStack />
+                    <DialogHost />
                   </ToastProvider>
                 </BuildingProvider>
               </AuthProvider>

@@ -4,7 +4,7 @@ import { Stack } from 'expo-router';
 import { act, renderRouter } from 'expo-router/testing-library';
 import type { ComponentType } from 'react';
 
-import { ToastProvider } from '@/components';
+import { DialogHost, ToastProvider } from '@/components';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { BuildingProvider } from '@/features/building/BuildingProvider';
 import { supabase } from '@/lib/supabase';
@@ -72,6 +72,7 @@ export async function renderScreen(
             <BuildingProvider>
               <ToastProvider>
                 <Stack />
+                <DialogHost />
               </ToastProvider>
             </BuildingProvider>
           </AuthProvider>

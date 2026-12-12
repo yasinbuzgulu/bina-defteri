@@ -24,13 +24,19 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-si
 <div id="gecerli"><div class="card"><div class="code" id="kod">—</div></div>
 <p><a class="btn" id="ac" href="binadefteri://">Uygulamada aç</a></p></div>
 <p id="gecersiz" hidden>Bu bağlantı eksik ya da hatalı. Yöneticinizden davet bağlantısını yeniden göndermesini isteyin.</p>
-<p class="small">Uygulama yüklü değilse önce <a href="https://apps.apple.com/tr/app/bina-defteri/id0000000000">App Store’dan indirin</a>, ardından “Davet kodum var” deyip kodu girin.</p>
+<p class="small" id="magaza">Uygulama yüklü değilse önce <a id="indir" href="https://apps.apple.com/tr/app/bina-defteri/id0000000000">App Store’dan indirin</a>, ardından “Davet kodum var” deyip kodu girin.</p>
+<p class="small" id="android-yakinda" hidden>Android sürümü hazırlanıyor. Yayına girince yöneticinizden davet bağlantısını yeniden isteyin.</p>
 <script>
 (function(){
   var m = location.pathname.match(/davet\/([A-Za-z0-9]{8})/) || location.search.match(/[?&]kod=([A-Za-z0-9]{8})/);
   var kod = m ? m[1].toUpperCase() : '';
   if (!/^[A-HJ-NP-Z2-9]{8}$/.test(kod)) { document.getElementById('gecerli').hidden = true; document.getElementById('gecersiz').hidden = false; return; }
   document.getElementById('kod').textContent = kod;
+  if (/Android/i.test(navigator.userAgent)) {
+    var play = null;
+    if (play) { var a = document.getElementById('indir'); a.href = play; a.textContent = 'Google Play’den indirin'; }
+    else { document.getElementById('magaza').hidden = true; document.getElementById('android-yakinda').hidden = false; }
+  }
   var url = 'binadefteri://davet/' + kod;
   document.getElementById('ac').href = url;
   setTimeout(function(){ location.href = url; }, 300);

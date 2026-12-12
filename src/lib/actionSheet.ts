@@ -2,7 +2,7 @@ import { ActionSheetIOS, Alert, Platform } from 'react-native';
 
 import { tr } from '@/i18n/tr';
 
-export type SheetAction = { label: string; onPress: () => void; destructive?: boolean };
+import { openDialog, type SheetAction } from './dialogStore';
 
 export function showActions(title: string, actions: SheetAction[], message?: string) {
   if (Platform.OS === 'ios') {
@@ -32,14 +32,7 @@ export function showActions(title: string, actions: SheetAction[], message?: str
     if (actions[idx]) actions[idx].onPress();
     return;
   }
-  Alert.alert(title, message, [
-    ...actions.map((a) => ({
-      text: a.label,
-      onPress: a.onPress,
-      style: a.destructive ? ('destructive' as const) : undefined,
-    })),
-    { text: tr.common.cancel, style: 'cancel' as const },
-  ]);
+  openDialog({ kind: 'actions', title, message, actions });
 }
 
 export function confirm(
@@ -59,7 +52,6 @@ export function confirm(
   ]);
 }
 
-// Android'de Alert.prompt yok; orada varsayılan metin kullanılır.
 export function askText(
   title: string,
   message: string,
@@ -88,5 +80,5 @@ export function askText(
     if (t !== null) onSubmit(t.trim() || fallback);
     return;
   }
-  confirm(title, `${message}\n\n${fallback}`, confirmLabel, () => onSubmit(fallback));
+  openDialog({ kind: 'text', title, message, confirmLabel, fallback, onSubmit });
 }

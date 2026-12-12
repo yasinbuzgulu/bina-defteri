@@ -100,6 +100,7 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] DV-05 Yeni kiracı eskisinin yerine: davette "kimin yerine?" seçimi, katılınca eski oturum kapanır — invites.yerine, accept_invite; eski kiracının görmediği SQL testiyle doğrulandı
 - [x] TN-01 Rol bazlı tanıtım turu (vurgu halkası + balon), rol başına bir kez, devirde yönetim turu — profiles.gorulen_turlar + mark_tour_seen (023); src/features/tour/Tour.tsx; 7 cihaz boyutunda duman testi
 - [x] TF-06 Yönetici onay/ret ekranında dekontu uygulama içinde görür (tek ekranda dekont + Onayla/Reddet) — /dekont-incele: görsel tam genişlik (dokununca büyür), PDF'i aç, paylaş, Onayla/Reddet; Kasa'da "Dekontu incele"
+- [x] AN-01 Android'e hazır mimari: aynı apartmana iPhone ve Android'den davet koduyla katılım (Yasin, 12 Aralık) — sunucu zaten platformdan bağımsız; Android'de menü/metin sorusu uygulama içi pencere (DialogHost: Android uyarısı en çok 3 düğme gösteriyor, metin soramıyor), sekmelerde Material ikonları, Android 13 bildirim kanalı, davet sayfası Android'i tanıyor, SYSTEM_ALERT_WINDOW kapalı; CI: tüm ekran testleri Android'de de koşar (`npm run test:android`), `npm run check:android` (prebuild manifesti + JS paketi). Play hesabı ve FCM Yasin'de (QUESTIONS #23)
 
 ## Faz 6 — Güvenlik denetimi (Yasin'in 8 Aralık isteği: yayından önce son adım, açık kalmasın)
 

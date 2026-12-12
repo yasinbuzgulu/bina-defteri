@@ -93,3 +93,10 @@ Derleme başında `scripts/check-supabase-env.mjs` adres ile anahtarın aynı pr
 Gereken: Xcode, `brew install cocoapods fastlane`. Komut, Terminal'de: `scripts/derle-ios.command` (Finder'dan çift tıklanabilir).
 Derler, `../bina-defteri-builds/` altına .ipa yazar ve TestFlight'a yükler. Anahtar zinciri kullandığı için kullanıcının kendi Terminal'inde çalışmalı.
 İlk denemede "Distribution certificate … hasn't been imported successfully" hatası Apple WWDR G3 ara sertifikası eksikliğindendir; betik onu kurar.
+
+### Android (Play'e çıkmadan önce)
+- Deneme APK'sı: `npx eas-cli@latest build -p android --profile preview` → çıkan bağlantıdan Android telefona kurulur. Play hesabı gerekmez.
+- Mağaza paketi: `--profile production` (AAB). Yüklemek için Google Play geliştirici hesabı gerekir (QUESTIONS #23).
+- Bildirim için Firebase'de proje açılıp FCM anahtarı EAS'a yüklenir: `npx eas-cli@latest credentials -p android`.
+- Yerel kontrol: `npm run test:android` (ekran testleri Android'de), `npm run check:android` (manifest + JS paketi).
+

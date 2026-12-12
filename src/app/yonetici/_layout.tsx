@@ -25,6 +25,7 @@ export default function ManagerTabs() {
           label: tr.tabs.home,
           sf: 'house',
           sfSelected: 'house.fill',
+          md: 'home',
           icon: Home,
         },
         {
@@ -33,6 +34,7 @@ export default function ManagerTabs() {
           label: tr.tabs.units,
           sf: 'building.2',
           sfSelected: 'building.2.fill',
+          md: 'apartment',
           icon: Building2,
         },
         {
@@ -41,6 +43,7 @@ export default function ManagerTabs() {
           label: tr.tabs.cash,
           sf: 'turkishlirasign.circle',
           sfSelected: 'turkishlirasign.circle.fill',
+          md: 'account_balance_wallet',
           icon: Wallet,
           badge: pending > 0 ? String(pending) : undefined,
         },
@@ -50,6 +53,7 @@ export default function ManagerTabs() {
           label: tr.tabs.announcements,
           sf: 'megaphone',
           sfSelected: 'megaphone.fill',
+          md: 'campaign',
           icon: Bell,
           badge: unread > 0 ? String(unread) : undefined,
         },
@@ -59,6 +63,7 @@ export default function ManagerTabs() {
           label: tr.tabs.profile,
           sf: 'person.crop.circle',
           sfSelected: 'person.crop.circle.fill',
+          md: 'account_circle',
           icon: User,
         },
       ]}

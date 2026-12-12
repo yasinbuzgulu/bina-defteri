@@ -121,6 +121,12 @@ Her hikâye, kabul kriterlerinin tamamı otomatik ya da elle test edilerek geçt
 - **AP-03 Ayarlar:** Sakinler gelir-gider özetini görsün mü (varsayılan: evet); borç hatırlatmaları açık/kapalı.
 - **AP-04 Birden fazla apartman:** Kullanıcının birden fazla apartmanı varsa üstte apartman seçici görünür; tek apartmanı varsa seçici görünmez.
 
+### Platformlar (AN-01)
+- Aynı apartmanda iPhone ve Android kullanıcıları birlikte çalışır. Sunucu platformdan bağımsızdır: davet kodu, RLS, RPC'ler ve bildirim tablosu (`push_tokens.platform`) iki platformda aynıdır; bildirimler Expo push hizmetiyle APNs/FCM'e gider.
+- Davet bağlantısı (`/davet/KOD`) uygulama yüklüyse `binadefteri://davet/KOD` ile açar; değilse ziyaretçinin platformuna göre App Store ya da Google Play'i gösterir. Kod her durumda elle de girilebilir.
+- Android'de eylem menüleri ve metin soruları uygulama içi pencereyle (DialogHost) gösterilir; iOS'ta sistem menüsü kullanılır.
+- Her ekran testi iki platformda da koşar; Android manifesti CI'da denetlenir.
+
 ### Tanıtım turu
 
 - **TN-01 Rol bazlı tanıtım turu:** Kişi bir rolle (yönetim ya da sakin) ilk kez ana sayfaya geldiğinde ekran kararır, anlatılan alan kehribar halkayla vurgulanır ve yanında bir balon açıklama gösterir (4 adım; Geri, İleri, Geç).

@@ -419,6 +419,28 @@ try {
       }
       await ctx.close();
     }
+
+  // Davet sayfası: aynı bağlantı iPhone'da App Store'a, Android'de Play'e (ya da "yakında" notuna) götürür.
+  const invite = `file://${path.join(root, 'web/davet/index.html')}?kod=ABCDEFGH`;
+  for (const [os, ua] of [
+    ['iPhone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'],
+    ['Android', 'Mozilla/5.0 (Linux; Android 15; Pixel 9)'],
+  ]) {
+    const ctx = await browser.newContext({ userAgent: ua });
+    const page = await ctx.newPage();
+    await page.route('binadefteri://**', (r) => r.abort());
+    await page.goto(invite);
+    const text = await page.evaluate(() => document.body.innerText);
+    const href = await page.getAttribute('#indir', 'href');
+    const ok =
+      text.includes('ABCDEFGH') &&
+      (os === 'iPhone'
+        ? href.includes('apps.apple.com') && !text.includes('Android sürümü')
+        : href.includes('play.google.com') || text.includes('Android sürümü hazırlanıyor'));
+    console.log(`${ok ? '✓' : '✕'} davet sayfası ${os}`);
+    if (!ok) failures.push(`davet sayfası ${os}`);
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   server.close();

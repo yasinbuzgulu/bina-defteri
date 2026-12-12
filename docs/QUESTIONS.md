@@ -93,3 +93,12 @@ Biçim: soru · yaptığım varsayım. Cevabı altına yazın; sonraki oturum uy
 - "Kimin yerine" seçilen eski sakin, davet oluşturulduğunda değil yeni kişi davete **katıldığında** çıkarılır. Böylece davet hiç kullanılmazsa eski kiracı boşuna dışarıda kalmaz. Hemen çıkarmak isterseniz mevcut "Taşındı" kullanılır.
 - Varsayılan seçim "kimsenin yerine değil": yanlışlıkla birinin erişimini kapatmamak için.
 - Yardımcı yönetici yalnız uygulamayı kullanan (davete katılmış) kişiden seçilebilir.
+
+## 23. Android / Google Play (12 Ara)
+
+Uygulama Android'e hazır; Play'e çıkmak için sizden şunlar gerekecek (acele yok):
+- **Google Play geliştirici hesabı** (tek seferlik 25 USD). Bireysel hesaplarda Google, yayından önce 12 test kullanıcısıyla 14 günlük kapalı test istiyor; apartmandaki Android kullanıcıları bunun için iyi bir başlangıç.
+- **Firebase projesi (FCM):** Android'de anlık bildirim için gerekli. Ücretsiz; `google-services.json` dosyası ve EAS'a yüklenecek FCM anahtarı. Bu olmadan Android uygulaması çalışır ama bildirim gelmez.
+- **Play mağaza bağlantısı:** yayına girince `scripts/build-web.mts` içindeki `PLAY_STORE_URL` doldurulur; davet sayfası Android ziyaretçiye o zaman Play bağlantısını gösterir. O zamana kadar "Android sürümü hazırlanıyor" yazar.
+- **Varsayım:** Play'e çıkmadan önce Android kullanıcıları davete katılamaz. Erken denemek isterseniz `eas build -p android --profile preview` bir APK üretir; telefonla paylaşılıp kurulabilir (Play hesabı gerekmez, EAS Android bulut hakkı ayrı sayılır).
+- Play "Data safety" formu App Store gizlilik etiketiyle aynı bilgilerle doldurulur (`docs/store/privacy-labels.md`).

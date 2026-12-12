@@ -22,6 +22,7 @@ export default function ResidentTabs() {
           label: tr.tabs.home,
           sf: 'house',
           sfSelected: 'house.fill',
+          md: 'home',
           icon: Home,
         },
         {
@@ -30,6 +31,7 @@ export default function ResidentTabs() {
           label: tr.tabs.history,
           sf: 'clock',
           sfSelected: 'clock.fill',
+          md: 'history',
           icon: Clock,
         },
         {
@@ -38,6 +40,7 @@ export default function ResidentTabs() {
           label: tr.tabs.announcements,
           sf: 'megaphone',
           sfSelected: 'megaphone.fill',
+          md: 'campaign',
           icon: Bell,
           badge: unread > 0 ? String(unread) : undefined,
         },
@@ -47,6 +50,7 @@ export default function ResidentTabs() {
           label: tr.tabs.profile,
           sf: 'person.crop.circle',
           sfSelected: 'person.crop.circle.fill',
+          md: 'account_circle',
           icon: User,
         },
       ]}

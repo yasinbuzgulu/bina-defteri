@@ -4,3 +4,4 @@ dist
 docs
 supabase
 *.md
+e2e/fixtures.json

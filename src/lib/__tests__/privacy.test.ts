@@ -6,4 +6,3 @@ describe('maskName', () => {
     expect(maskName('Ayşe Kaya, Mehmet Ali Er')).toBe('A*** K***, M*** A*** E***'));
   it('boş ad boş kalır', () => expect(maskName('')).toBe(''));
 });
-

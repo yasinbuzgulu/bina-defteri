@@ -46,7 +46,10 @@ describe('Kullanım şartları (Apple 1.2 ve lisans)', () => {
     ['şikâyet ve 24 saat', /24 saat/],
     ['kullanıcıyı gizleme/engelleme', /gizleyebilir/i],
     ['Apple hükümleri', /Apple/],
-    ['yönetimin veri sorumlusu yükümlülükleri', /yönetim[\s\S]*veri sorumlusu[\s\S]*hukuki dayana/i],
+    [
+      'yönetimin veri sorumlusu yükümlülükleri',
+      /yönetim[\s\S]*veri sorumlusu[\s\S]*hukuki dayana/i,
+    ],
     ['kast ve ağır ihmal dışında sorumluluk sınırı', /ağır ihmal/],
     ['uygulanacak hukuk', /Türkiye Cumhuriyeti/],
   ])('%s', (_, re) => expect(t).toMatch(re));

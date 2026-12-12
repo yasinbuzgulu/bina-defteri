@@ -39,6 +39,9 @@ export function SwitchRow({ title, subtitle, value, onChange, disabled, isLast }
           onValueChange={onChange}
           disabled={disabled}
           trackColor={{ true: colors.success, false: colors.border }}
+          accessible
+          accessibilityRole="switch"
+          accessibilityState={{ checked: value, disabled }}
           accessibilityLabel={title}
           accessibilityHint={subtitle}
         />

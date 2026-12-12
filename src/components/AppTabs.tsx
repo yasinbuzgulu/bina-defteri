@@ -10,7 +10,10 @@ export function AppTabs({ tabs }: AppTabsProps) {
     <NativeTabs tintColor={colors.primary} badgeBackgroundColor={colors.danger}>
       {tabs.map((t) => (
         <NativeTabs.Trigger key={t.name} name={t.name}>
-          <NativeTabs.Trigger.Icon sf={{ default: t.sf, selected: t.sfSelected ?? t.sf }} />
+          <NativeTabs.Trigger.Icon
+            sf={{ default: t.sf, selected: t.sfSelected ?? t.sf }}
+            md={t.md}
+          />
           <NativeTabs.Trigger.Label>{t.label}</NativeTabs.Trigger.Label>
           {t.badge ? <NativeTabs.Trigger.Badge>{t.badge}</NativeTabs.Trigger.Badge> : null}
         </NativeTabs.Trigger>

@@ -31,7 +31,9 @@ describe('Duyuru bildirimi (DY-02)', () => {
         <PushBootstrap />
       </QueryClientProvider>,
     );
-    const listener = jest.mocked(Notifications.addNotificationReceivedListener).mock.calls.at(-1)?.[0];
+    const listener = jest
+      .mocked(Notifications.addNotificationReceivedListener)
+      .mock.calls.at(-1)?.[0];
     expect(listener).toBeDefined();
     listener!({
       request: { content: { data: { tur: 'duyuru', building_id: 'b1' } } },
@@ -47,8 +49,9 @@ describe('Duyuru bildirimi (DY-02)', () => {
         <PushBootstrap />
       </QueryClientProvider>,
     );
-    const onResponse = jest.mocked(Notifications.addNotificationResponseReceivedListener).mock
-      .calls.at(-1)?.[0];
+    const onResponse = jest
+      .mocked(Notifications.addNotificationResponseReceivedListener)
+      .mock.calls.at(-1)?.[0];
     onResponse!({
       notification: { request: { content: { data: { tur: 'duyuru', building_id: 'b1' } } } },
     } as never);

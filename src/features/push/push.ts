@@ -2,8 +2,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { tr } from '@/i18n/tr';
 import { supabase } from '@/lib/supabase';
 
 const TOKEN_KEY = 'bina-defteri:push-token';
@@ -52,8 +54,18 @@ export async function registerPushToken(): Promise<boolean> {
   }
 }
 
+// Android 13+ kanal yokken izin penceresini göstermiyor.
+async function ensureAndroidChannel() {
+  if (Platform.OS !== 'android') return;
+  await Notifications.setNotificationChannelAsync('default', {
+    name: tr.push.channel,
+    importance: AndroidImportance.HIGH,
+  });
+}
+
 export async function enablePush(): Promise<PushStatus> {
   if (Platform.OS === 'web' || !Device.isDevice) return 'unsupported';
+  await ensureAndroidChannel();
   const { status } = await Notifications.requestPermissionsAsync();
   if (status !== 'granted') return 'denied';
   await registerPushToken();

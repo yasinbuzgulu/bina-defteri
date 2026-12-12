@@ -14,7 +14,7 @@ describe('Apartman ayarları (YN-05, RP-02)', () => {
   it('aylık rapor anahtarı kapatılınca kaydetmede aylik_rapor_acik=false gider', async () => {
     const { backend } = await renderScreen('/ayarlar', routes, { db: managerDb() });
     const toggle = await screen.findByLabelText(tr.settings.monthlyReport);
-    expect(toggle.props.value).toBe(true);
+    expect(toggle).toBeChecked();
     await fireEvent(toggle, 'valueChange', false);
     await fireEvent.press(screen.getByText(tr.common.save));
     await waitFor(() => expect(patches(backend)).toHaveLength(1));
@@ -26,8 +26,8 @@ describe('Apartman ayarları (YN-05, RP-02)', () => {
     await renderScreen('/ayarlar', routes, {
       db: managerDb({ building: { aylik_rapor_acik: false, sakin_kasa_gorur: true } }),
     });
-    expect((await screen.findByLabelText(tr.settings.monthlyReport)).props.value).toBe(false);
-    expect(screen.getByLabelText(tr.settings.residentsSeeLedger).props.value).toBe(true);
+    expect(await screen.findByLabelText(tr.settings.monthlyReport)).not.toBeChecked();
+    expect(screen.getByLabelText(tr.settings.residentsSeeLedger)).toBeChecked();
   });
 
   it('geçersiz IBAN kaydedilmez', async () => {

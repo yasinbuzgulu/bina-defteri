@@ -9,7 +9,8 @@ const problems = [];
 
 execSync('npm run -s build:web', { stdio: 'ignore' });
 const diff = execSync('git diff --name-only -- web').toString().trim();
-if (diff) problems.push(`web/ kaynakla güncel değil; npm run build:web çalıştırıp commit edin:\n${diff}`);
+if (diff)
+  problems.push(`web/ kaynakla güncel değil; npm run build:web çalıştırıp commit edin:\n${diff}`);
 
 const files = readdirSync('web', { recursive: true }).filter((f) => String(f).endsWith('.html'));
 for (const f of files) {
@@ -17,7 +18,8 @@ for (const f of files) {
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g))
     problems.push(`${f}: kök adres "${url}" GitHub Pages alt klasöründe 404 verir`);
   for (const [email] of html.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g))
-    if (email !== SUPPORT_EMAIL) problems.push(`${f}: bilinmeyen e-posta ${email} (destek: ${SUPPORT_EMAIL})`);
+    if (email !== SUPPORT_EMAIL)
+      problems.push(`${f}: bilinmeyen e-posta ${email} (destek: ${SUPPORT_EMAIL})`);
 }
 
 if (problems.length) {
