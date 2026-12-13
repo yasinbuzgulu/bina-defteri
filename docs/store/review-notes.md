@@ -20,6 +20,14 @@ The demo account is the manager of a sample building ("Lale Apartmanı")
 with 12 units, four months of dues, payments, pending "I paid" notices,
 expenses and announcements, so every feature can be tried.
 
+FIRST SCREEN
+For the demo account a short guided tour opens on the home screen every
+time; tap "İleri" (Next) to follow it or "Geç" (Skip) to close it.
+
+SHARE EXTENSION
+Residents can share a bank receipt (image or PDF) from another app's Share
+sheet to Bina Defteri; the app then opens the "I paid" form with the file.
+
 PAYMENTS
 The app does not take or process any payments. Residents pay their building
 dues outside the app (cash or bank transfer) as they always have; the app

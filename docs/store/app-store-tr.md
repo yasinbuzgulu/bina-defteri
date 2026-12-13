@@ -30,23 +30,27 @@ YÖNETİCİ İÇİN
 • Sakinlerin "Ödedim" bildirimlerini dekontuyla görün, onaylayın ya da nedenini yazarak reddedin.
 • Giderleri fiş fotoğrafıyla kaydedin; aylık gelir-gider özeti ve kasa bakiyesi hazır.
 • Duyuru yayınlayın; kimlerin okuduğunu görün.
+• Hazır raporlar: daire daire, ay ay aidat çizelgesi; borçlu listesi; daire ekstresi; aylık ve yıllık faaliyet raporu (PDF, paylaşılabilir).
+• Yönetimi paylaşın: yardımcı yönetici ekleyin, görev süreniz bitince yöneticiliği tek dokunuşla devredin.
+• Birden çok apartmanı aynı hesaptan yönetin; bir yerde yönetici, başka yerde sakin olabilirsiniz.
 • İsterseniz borç hatırlatmalarını açın: son ödeme gününden önce ve sonra, ayda en fazla iki kez.
 
 SAKİN İÇİN
 • Güncel borcunuz ve son ödeme tarihiniz tek bakışta.
-• Ödeme yaptığınızda dekontu gönderin, onay durumunu uygulamadan izleyin.
+• Ödeme yaptığınızda dekontu gönderin: banka uygulamasında "Paylaş" deyip Bina Defteri'ni seçmeniz yeterli. Onay durumunu uygulamadan izleyin.
 • Ay ay borç ve ödeme geçmişiniz her zaman elinizde.
 • Apartmanın gelir-gider özetini görün (yönetici açtıysa).
 • Duyuruları kaçırmayın.
 
 KİRACI DEĞİŞİNCE DEFTER BOZULMAZ
-Taşınan sakinin kaydı kapanır ama geçmiş ödemeleri dairenin defterinde kalır. Yeni gelen kiracı eski borçları görmez.
+Yeni kiracıyı "eskisinin yerine" davet edin: katıldığı anda eski kiracının erişimi kapanır, geçmiş ödemeleri dairenin defterinde kalır. Yeni gelen kiracı eski borçları görmez.
 
 GÜVENLİ VE SADE
 • Şifre yok: e-postanıza gelen tek kullanımlık kodla girersiniz.
 • Her apartmanın verisi yalnız o apartmanın üyelerine görünür.
 • Reklam yok, takip yok.
 • Hesabınızı uygulama içinden istediğiniz an silebilirsiniz.
+• iPhone ve iPad'de, dikey ve yatay kullanılır; ilk girişte kısa bir tanıtım turu yol gösterir.
 
 Bina Defteri ödeme almaz; aidat ödemeleri bugün olduğu gibi nakit ya da havale/EFT ile yapılır, uygulama yalnız kaydını tutar.
 

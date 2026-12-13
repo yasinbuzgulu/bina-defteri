@@ -22,6 +22,10 @@
     "production": {
       "ios": {
         "ascAppId": "6844605189"
+      },
+      "android": {
+        "serviceAccountKeyPath": "../bina-defteri-builds/play-service-account.json",
+        "track": "internal"
       }
     }
   }
