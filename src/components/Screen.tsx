@@ -4,6 +4,9 @@ import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { contentMaxWidth, spacing, useTheme } from '@/theme';
 
+import { AppText } from './AppText';
+import { useTabTitle } from './TabStack';
+
 type Props = {
   children: ReactNode;
   scroll?: boolean;
@@ -26,6 +29,12 @@ export function Screen({
   testID,
 }: Props) {
   const { colors } = useTheme();
+  const tabTitle = useTabTitle();
+  const heading = tabTitle ? (
+    <AppText variant="largeTitle" accessibilityRole="header" style={styles.heading}>
+      {tabTitle}
+    </AppText>
+  ) : null;
   return (
     <SafeAreaView
       edges={withSides(edges)}
@@ -49,10 +58,14 @@ export function Screen({
             ) : undefined
           }
         >
+          {heading}
           {children}
         </ScrollView>
       ) : (
-        <View style={[styles.flex, styles.content, styles.column, contentStyle]}>{children}</View>
+        <View style={[styles.flex, styles.content, styles.column, contentStyle]}>
+          {heading}
+          {children}
+        </View>
       )}
       {footer ? (
         <SafeAreaView
@@ -74,6 +87,7 @@ export const withSides = (edges: Edge[]): Edge[] => [...new Set<Edge>([...edges,
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  heading: { marginBottom: spacing.md },
   column: { width: '100%', maxWidth: contentMaxWidth, alignSelf: 'center' },
   content: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.huge },
   footer: {
