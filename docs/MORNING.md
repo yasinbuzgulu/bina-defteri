@@ -1,6 +1,15 @@
 # Günaydın Yasin — Sabah raporu
 
-_Son güncelleme: 12 Aralık 2026 — TestFlight Build 20, Android hazırlığı_
+_Son güncelleme: 14 Aralık 2026 — App Store başvurusu (Build 21)_
+
+## 13–14 Aralık: başvuru hazırlığı
+
+- YY-03: mağaza metinleri güncel (`docs/store/`), Play hazırlığı (`docs/store/play-store.md`, simge ve öne çıkan görsel).
+- YY-04: yerel `.env.local` uygulamayı ABD'deki projeye bağlayamaz (derleme durur).
+- UI-12: iOS 27'de görünmeyen sekme başlıkları sayfa içinde çiziliyor.
+- YY-05: sitedeki ve davet sayfasındaki App Store bağlantısı gerçek kimlikte (id6844605189).
+- Mağaza ekran görüntüleri (6,9" iPhone 1320×2868 ve 13" iPad 2064×2752): Mac'te `bina-defteri-builds/shots/iphone` ve `shots/ipad`. Yeniden çekmek: `maestro test giris.yaml ekranlar.yaml -e OUT=iphone` (aynı klasörde).
+- Build 21 Mac'te derlenip TestFlight'a yüklendi; App Store başvurusu Yasin'de.
 
 ## 11–12 Aralık
 
