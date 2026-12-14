@@ -12,8 +12,8 @@ mkdir -p "$OUT" && rm -f "$OUT/bina-defteri.ipa"
 curl -fsSL -o "$OUT/AppleWWDRCAG3.cer" https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer \
   && security import "$OUT/AppleWWDRCAG3.cer" -k ~/Library/Keychains/login.keychain-db 2>&1 | tail -1
 
-npx eas-cli@latest build -p ios --profile production --local --non-interactive \
+npx --yes eas-cli@latest build -p ios --profile production --local --non-interactive \
   --output "$OUT/bina-defteri.ipa" 2>&1 | tee "$OUT/build.log" || { echo "DERLEME BASARISIZ"; exit 1; }
-npx eas-cli@latest submit -p ios --path "$OUT/bina-defteri.ipa" --non-interactive 2>&1 \
+npx --yes eas-cli@latest submit -p ios --path "$OUT/bina-defteri.ipa" --non-interactive 2>&1 \
   | tee "$OUT/submit.log" || { echo "YUKLEME BASARISIZ"; exit 1; }
 echo "BITTI"
