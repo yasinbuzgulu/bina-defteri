@@ -16,7 +16,7 @@ mkdirSync(join(out, 'davet'), { recursive: true });
 copyFileSync(join(root, 'assets/icon.png'), join(out, 'icon.png'));
 copyFileSync(join(root, 'assets/logo.png'), join(out, 'logo.png'));
 
-const APP_STORE_URL = 'https://apps.apple.com/tr/app/bina-defteri/id0000000000'; // QUESTIONS #12
+const APP_STORE_URL = 'https://apps.apple.com/tr/app/bina-defteri/id6844605189';
 // Play'de yayına girince bağlantı yazılır; o zamana kadar Android ziyaretçiye "yakında" denir (QUESTIONS #23).
 const PLAY_STORE_URL: string | null = null;
 const storeButtons = [

@@ -428,14 +428,14 @@ try {
   ]) {
     const ctx = await browser.newContext({ userAgent: ua });
     const page = await ctx.newPage();
-    await page.route('binadefteri://**', (r) => r.abort());
-    await page.goto(invite);
+    await page.route(/^(?!file:)/, (r) => r.abort());
+    await page.goto(invite, { waitUntil: 'domcontentloaded' });
     const text = await page.evaluate(() => document.body.innerText);
     const href = await page.getAttribute('#indir', 'href');
     const ok =
       text.includes('ABCDEFGH') &&
       (os === 'iPhone'
-        ? href.includes('apps.apple.com') && !text.includes('Android sürümü')
+        ? /apps\.apple\.com\/.*\/id[1-9]\d+/.test(href) && !text.includes('Android sürümü')
         : href.includes('play.google.com') || text.includes('Android sürümü hazırlanıyor'));
     console.log(`${ok ? '✓' : '✕'} davet sayfası ${os}`);
     if (!ok) failures.push(`davet sayfası ${os}`);
