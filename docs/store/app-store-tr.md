@@ -2,7 +2,7 @@
 
 | Alan | Metin | Sınır |
 | --- | --- | --- |
-| Ad | Bina Defteri: Aidat Takibi | 30 |
+| Ad | Bina Defterim: Aidat Takibi | 30 |
 | Alt başlık | Apartman ve Site Yönetimi | 30 |
 | Kategori | Birincil: Verimlilik (Productivity) · İkincil: Finans (Finance) | |
 | Yaş sınırı | 4+ (kullanıcı içeriği var: şikâyet/gizleme/kaldırma mevcut) | |
