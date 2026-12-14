@@ -28,6 +28,7 @@ export default function AddOfflineResident() {
   const buildingId = useBuildingId();
   const [ad, setAd] = useState('');
   const [soyad, setSoyad] = useState('');
+  const [telefon, setTelefon] = useState('');
   const [tip, setTip] = useState<Tip>('ev_sahibi');
   const [baslangic, setBaslangic] = useState(toISODate());
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +38,14 @@ export default function AddOfflineResident() {
   const submit = () => {
     if (!ad.trim()) return setError(tr.errors.ad_gerekli);
     add.mutate(
-      { unitId: unit, ad: ad.trim(), soyad: soyad.trim(), tip, baslangic },
+      {
+        unitId: unit,
+        ad: ad.trim(),
+        soyad: soyad.trim(),
+        tip,
+        baslangic,
+        telefon: telefon.trim() || undefined,
+      },
       {
         onSuccess: () => {
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
@@ -77,6 +85,18 @@ export default function AddOfflineResident() {
           value={soyad}
           onChangeText={setSoyad}
           autoCapitalize="words"
+        />
+        <TextField
+          label={tr.auth.phone}
+          optional
+          hint={tr.auth.phoneHint}
+          value={telefon}
+          onChangeText={setTelefon}
+          keyboardType="phone-pad"
+          textContentType="telephoneNumber"
+          autoComplete="tel"
+          maxLength={20}
+          placeholder="05xx xxx xx xx"
         />
         <AppText variant="subhead" weight="600" style={styles.typeLabel}>
           {tr.invite.typeLabel}

@@ -25,16 +25,29 @@ export function PushBootstrap() {
   useEffect(() => {
     if (Platform.OS === 'web' || !userId || !memberships) return;
     const refresh = (data: Record<string, unknown> | undefined) => {
-      if (data?.tur === 'duyuru' && typeof data.building_id === 'string')
+      if (typeof data?.building_id !== 'string') return;
+      if (data.tur === 'duyuru')
         qc.invalidateQueries({ queryKey: ['announcements', data.building_id] });
+      if (data.tur === 'odeme') {
+        qc.invalidateQueries({ queryKey: ['dashboard', data.building_id] });
+        qc.invalidateQueries({ queryKey: ['units', data.building_id] });
+        qc.invalidateQueries({ queryKey: ['unit'] });
+        qc.invalidateQueries({ queryKey: ['payment-review'] });
+      }
     };
     const open = (data: Record<string, unknown> | undefined) => {
       refresh(data);
-      if (data?.tur !== 'duyuru' && data?.tur !== 'rapor') return;
+      if (data?.tur !== 'duyuru' && data?.tur !== 'rapor' && data?.tur !== 'odeme') return;
       const m = memberships.find((x) => x.building_id === data.building_id);
       if (!m) return;
       setActive(m.building_id);
       const manager = m.rol === 'yonetici' || m.rol === 'yardimci';
+      if (data.tur === 'odeme') {
+        if (manager)
+          router.push({ pathname: '/dekont-incele', params: { id: String(data.payment_id) } });
+        else router.push('/sakin/gecmis');
+        return;
+      }
       if (data.tur === 'rapor') {
         if (manager)
           router.push({

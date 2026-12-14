@@ -9,7 +9,7 @@ import {
   UserRound,
   UserRoundX,
 } from 'lucide-react-native';
-import { Share, StyleSheet, View } from 'react-native';
+import { Linking, Share, StyleSheet, View } from 'react-native';
 
 import {
   AppText,
@@ -135,6 +135,9 @@ export default function UnitDetail() {
     const inv = inviteFor(o);
     const canPost = !!o.user_id && !!posters.data?.has(o.user_id);
     showActions(`${o.ad} ${o.soyad}`.trim(), [
+      ...(o.telefon
+        ? [{ label: tr.offline.call, onPress: () => Linking.openURL(`tel:${o.telefon}`) }]
+        : []),
       ...(o.user_id
         ? [
             {
@@ -227,6 +230,7 @@ export default function UnitDetail() {
                     ? tr.units.pendingInvite(inv.kod)
                     : tr.units.offlineUser,
                 tr.units.since(formatDate(o.baslangic)),
+                o.telefon,
                 o.user_id && posters.data?.has(o.user_id) ? tr.units.canPost : null,
               ]
                 .filter(Boolean)
@@ -272,39 +276,54 @@ export default function UnitDetail() {
       <LedgerList
         header={tr.units.ledger}
         entries={buildLedger(u)}
+        canPressPayment={(p) => p.durum === 'onaylandi' || p.durum === 'onay_bekliyor'}
         onPaymentPress={(p) =>
-          showActions(`${formatMoney(p.tutar)} · ${formatDate(p.tarih)}`, [
-            {
-              label: tr.payment.edit,
-              onPress: () =>
-                router.push({ pathname: '/odeme-duzelt', params: { unit: u.id, payment: p.id } }),
-            },
-            ...(p.karar_veren && p.kaydeden !== p.karar_veren
-              ? [
-                  {
-                    label: tr.payment.revert,
-                    onPress: () =>
-                      confirm(tr.payment.revert, tr.payment.revertBody, tr.payment.revert, () =>
-                        revertApproval.mutate(p.id, {
-                          onSuccess: () => toast(tr.payment.reverted),
-                          onError: (e) => toast(errorMessage(e)),
-                        }),
-                      ),
-                  },
-                ]
-              : []),
-            {
-              label: tr.payment.cancel,
-              destructive: true,
-              onPress: () =>
-                confirm(tr.payment.cancel, tr.payment.cancelBody, tr.payment.cancel, () =>
-                  cancelPayment.mutate(p.id, {
-                    onSuccess: () => toast(tr.payment.cancelled),
-                    onError: (e) => toast(errorMessage(e)),
-                  }),
-                ),
-            },
-          ])
+          p.durum === 'onay_bekliyor'
+            ? router.push({ pathname: '/dekont-incele', params: { id: p.id } })
+            : showActions(`${formatMoney(p.tutar)} · ${formatDate(p.tarih)}`, [
+                ...(p.dekont_url
+                  ? [
+                      {
+                        label: tr.review.open,
+                        onPress: () =>
+                          router.push({ pathname: '/dekont-incele', params: { id: p.id } }),
+                      },
+                    ]
+                  : []),
+                {
+                  label: tr.payment.edit,
+                  onPress: () =>
+                    router.push({
+                      pathname: '/odeme-duzelt',
+                      params: { unit: u.id, payment: p.id },
+                    }),
+                },
+                ...(p.karar_veren && p.kaydeden !== p.karar_veren
+                  ? [
+                      {
+                        label: tr.payment.revert,
+                        onPress: () =>
+                          confirm(tr.payment.revert, tr.payment.revertBody, tr.payment.revert, () =>
+                            revertApproval.mutate(p.id, {
+                              onSuccess: () => toast(tr.payment.reverted),
+                              onError: (e) => toast(errorMessage(e)),
+                            }),
+                          ),
+                      },
+                    ]
+                  : []),
+                {
+                  label: tr.payment.cancel,
+                  destructive: true,
+                  onPress: () =>
+                    confirm(tr.payment.cancel, tr.payment.cancelBody, tr.payment.cancel, () =>
+                      cancelPayment.mutate(p.id, {
+                        onSuccess: () => toast(tr.payment.cancelled),
+                        onError: (e) => toast(errorMessage(e)),
+                      }),
+                    ),
+                },
+              ])
         }
       />
 

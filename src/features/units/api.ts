@@ -4,7 +4,7 @@ import { supabase, type Enums, type Tables, type Views } from '@/lib/supabase';
 
 export type Occupancy = Pick<
   Tables<'occupancies'>,
-  'id' | 'ad' | 'soyad' | 'tip' | 'user_id' | 'baslangic' | 'bitis' | 'unit_id'
+  'id' | 'ad' | 'soyad' | 'tip' | 'user_id' | 'baslangic' | 'bitis' | 'unit_id' | 'telefon'
 >;
 export type Invite = Pick<
   Tables<'invites'>,
@@ -27,7 +27,7 @@ export type UnitRow = Tables<'units'> & {
 
 export type UnitStatus = 'gecikti' | 'bekliyor' | 'odendi' | 'bos' | 'alacakli';
 
-const OCC_COLS = 'id, ad, soyad, tip, user_id, baslangic, bitis, unit_id';
+const OCC_COLS = 'id, ad, soyad, tip, user_id, baslangic, bitis, unit_id, telefon';
 const INV_COLS =
   'kod, ad, soyad, tip, iptal_at, kullanildi_at, son_gecerlilik, occupancy_id, created_at';
 
@@ -223,6 +223,7 @@ export function useAddResident(buildingId: string) {
       soyad: string;
       tip: Enums<'occupancy_type'>;
       baslangic: string;
+      telefon?: string;
     }) => {
       const { data, error } = await supabase.rpc('add_resident', {
         p_unit: v.unitId,
@@ -230,6 +231,7 @@ export function useAddResident(buildingId: string) {
         p_soyad: v.soyad,
         p_tip: v.tip,
         p_baslangic: v.baslangic,
+        p_telefon: v.telefon ?? undefined,
       });
       if (error) throw error;
       return data;

@@ -204,7 +204,8 @@ export const tr = {
   push: { channel: 'Bildirimler' },
   offline: {
     title: 'Uygulamasız sakin',
-    body: 'Uygulamayı kullanmayan bir kişiyi yalnız adıyla kaydedin. İsterse sonra davetle hesabını bağlar.',
+    body: 'Uygulamayı kullanmayan bir kişiyi adıyla kaydedin. İsterse sonra davetle hesabını bağlar.',
+    call: 'Ara',
     startDate: 'Taşınma tarihi',
     add: 'Sakini ekle',
     added: 'Sakin eklendi',
@@ -290,6 +291,7 @@ export const tr = {
     title: 'Ödeme bildirimi',
     open: 'Dekontu incele',
     receiptImage: 'Dekont görseli',
+    thumb: 'Dekont önizlemesi, incelemek için dokunun',
     zoomHint: 'Büyütmek için dokunun',
     openPdf: 'PDF dekontu aç',
     noReceipt: 'Bu ödemeye dekont eklenmemiş.',

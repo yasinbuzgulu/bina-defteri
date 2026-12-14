@@ -112,6 +112,22 @@ describe('Kasa — onay bekleyen ödemeler (AD-04, DK-01, DK-02)', () => {
     expect(screen.getAllByText(tr.receipt.disclaimerManager).length).toBeGreaterThan(0);
   });
 
+  it('bekleyen ödemenin dekontu onay ve ret düğmelerinin yanında görünür', async () => {
+    await renderScreen('/yonetici/kasa', routes, {
+      db: pendingDb({ dekont_url: 'bld-1/unit-1/1.jpg' }),
+      rpc: { cash_summary: cashSummary },
+    });
+    expect(await screen.findByLabelText(tr.review.thumb)).toBeTruthy();
+  });
+
+  it('dekontsuz bekleyen ödemede dekont eklenmediği yazar', async () => {
+    await renderScreen('/yonetici/kasa', routes, {
+      db: pendingDb({ dekont_url: null }),
+      rpc: { cash_summary: cashSummary },
+    });
+    expect(await screen.findByText(tr.review.noReceipt)).toBeTruthy();
+  });
+
   it('dekontsuz ödemede dekont düğmesi yok', async () => {
     await renderScreen('/yonetici/kasa', routes, {
       db: pendingDb({ dekont_url: null }),

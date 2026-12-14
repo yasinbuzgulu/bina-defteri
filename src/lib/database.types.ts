@@ -569,6 +569,7 @@ export type Database = {
           created_at: string;
           id: string;
           soyad: string;
+          telefon: string | null;
           tip: Database['public']['Enums']['occupancy_type'];
           unit_id: string;
           user_id: string | null;
@@ -582,6 +583,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           soyad?: string;
+          telefon?: string | null;
           tip: Database['public']['Enums']['occupancy_type'];
           unit_id: string;
           user_id?: string | null;
@@ -594,6 +596,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           soyad?: string;
+          telefon?: string | null;
           tip?: Database['public']['Enums']['occupancy_type'];
           unit_id?: string;
           user_id?: string | null;
@@ -993,6 +996,7 @@ export type Database = {
           p_ad: string;
           p_baslangic?: string;
           p_soyad: string;
+          p_telefon?: string;
           p_tip: Database['public']['Enums']['occupancy_type'];
           p_unit: string;
         };

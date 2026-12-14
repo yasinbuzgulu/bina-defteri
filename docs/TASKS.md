@@ -102,6 +102,12 @@ Kurallar `CLAUDE.md`'de, hikâye ayrıntıları `docs/SPEC.md`'de.
 - [x] TF-06 Yönetici onay/ret ekranında dekontu uygulama içinde görür (tek ekranda dekont + Onayla/Reddet) — /dekont-incele: görsel tam genişlik (dokununca büyür), PDF'i aç, paylaş, Onayla/Reddet; Kasa'da "Dekontu incele"
 - [x] AN-01 Android'e hazır mimari: aynı apartmana iPhone ve Android'den davet koduyla katılım (Yasin, 12 Aralık) — sunucu zaten platformdan bağımsız; Android'de menü/metin sorusu uygulama içi pencere (DialogHost: Android uyarısı en çok 3 düğme gösteriyor, metin soramıyor), sekmelerde Material ikonları, Android 13 bildirim kanalı, davet sayfası Android'i tanıyor, SYSTEM_ALERT_WINDOW kapalı; CI: tüm ekran testleri Android'de de koşar (`npm run test:android`), `npm run check:android` (prebuild manifesti + JS paketi). Play hesabı ve FCM Yasin'de (QUESTIONS #23)
 
+## Faz 9 — Başvuru sonrası geri bildirim (Yasin, 14 Aralık)
+
+- [x] OB-01 Onay bekleyen ödemenin dekontu kartta önizleme olarak görünür (kasa); daire defterinde bekleyen ödemeye dokununca dekont ve onay ekranı açılır
+- [x] OB-02 "Ödedim" bildirimi yönetici ve yardımcılara, onay/ret (nedeniyle) sakine push olarak gider; bildirime dokununca ilgili ekran açılır
+- [x] OB-03 Uygulamasız sakin telefon numarasıyla eklenebilir (yalnız yönetim görür); daire sayfasında numara ve "Ara"
+
 ## Faz 6 — Güvenlik denetimi (Yasin'in 8 Aralık isteği: yayından önce son adım, açık kalmasın)
 
 Yayın öncesi en son yapılır. Her madde bulgu + düzeltme + (mümkünse) kalıcı test/CI kontrolü ile kapanır. Rapor: `docs/SECURITY.md`.

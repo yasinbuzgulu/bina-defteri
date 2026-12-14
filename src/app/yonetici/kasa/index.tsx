@@ -26,6 +26,7 @@ import {
   type PendingPayment,
 } from '@/features/cash/api';
 import { CashMonthCard, CategoryBars, MonthSwitcher } from '@/features/cash/CashMonthCard';
+import { ReceiptThumb } from '@/features/cash/ReceiptThumb';
 import { tr } from '@/i18n/tr';
 import { askText } from '@/lib/actionSheet';
 import { currentPeriod, formatDate } from '@/lib/date';
@@ -166,16 +167,8 @@ function PendingRow({
         value={formatMoney(p.tutar)}
         isLast
       />
+      <ReceiptThumb paymentId={p.id} path={p.dekont_url} />
       <View style={styles.actions}>
-        {p.dekont_url ? (
-          <Button
-            title={tr.review.open}
-            variant="tinted"
-            size="small"
-            style={styles.action}
-            onPress={() => router.push({ pathname: '/dekont-incele', params: { id: p.id } })}
-          />
-        ) : null}
         <Button
           title={tr.cash.reject}
           variant="destructive"

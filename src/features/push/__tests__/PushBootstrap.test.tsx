@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
+import { router } from 'expo-router';
 
 import { PushBootstrap } from '../PushBootstrap';
 
@@ -14,9 +15,10 @@ jest.mock('../push', () => ({
   registerPushToken: jest.fn(() => Promise.resolve(true)),
 }));
 jest.mock('@/features/auth/AuthProvider', () => ({ useAuth: () => ({ userId: 'u1' }) }));
+let mockRol = 'sakin';
 jest.mock('@/features/building/BuildingProvider', () => ({
   useBuilding: () => ({
-    memberships: [{ building_id: 'b1', rol: 'sakin' }],
+    memberships: [{ building_id: 'b1', rol: mockRol }],
     setActive: jest.fn(),
   }),
 }));
@@ -56,5 +58,48 @@ describe('Duyuru bildirimi (DY-02)', () => {
       notification: { request: { content: { data: { tur: 'duyuru', building_id: 'b1' } } } },
     } as never);
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['announcements', 'b1'] });
+  });
+
+  it('ödeme kararı bildirimine dokunan sakinin geçmişi yenilenip açılır', async () => {
+    mockRol = 'sakin';
+    const qc = new QueryClient();
+    const invalidate = jest.spyOn(qc, 'invalidateQueries');
+    await render(
+      <QueryClientProvider client={qc}>
+        <PushBootstrap />
+      </QueryClientProvider>,
+    );
+    const onResponse = jest
+      .mocked(Notifications.addNotificationResponseReceivedListener)
+      .mock.calls.at(-1)?.[0];
+    onResponse!({
+      notification: {
+        request: { content: { data: { tur: 'odeme', building_id: 'b1', payment_id: 'p1' } } },
+      },
+    } as never);
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['dashboard', 'b1'] });
+    expect(router.push).toHaveBeenLastCalledWith('/sakin/gecmis');
+  });
+
+  it('"Ödedim" bildirimine dokunan yöneticiye dekont ve onay ekranı açılır', async () => {
+    mockRol = 'yardimci';
+    const qc = new QueryClient();
+    await render(
+      <QueryClientProvider client={qc}>
+        <PushBootstrap />
+      </QueryClientProvider>,
+    );
+    const onResponse = jest
+      .mocked(Notifications.addNotificationResponseReceivedListener)
+      .mock.calls.at(-1)?.[0];
+    onResponse!({
+      notification: {
+        request: { content: { data: { tur: 'odeme', building_id: 'b1', payment_id: 'p1' } } },
+      },
+    } as never);
+    expect(router.push).toHaveBeenLastCalledWith({
+      pathname: '/dekont-incele',
+      params: { id: 'p1' },
+    });
   });
 });

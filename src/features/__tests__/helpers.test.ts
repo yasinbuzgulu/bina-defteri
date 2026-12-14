@@ -28,6 +28,7 @@ const unit = (over: Partial<UnitRow> = {}): UnitRow => ({
       baslangic: '2026-01-01',
       bitis: null,
       unit_id: 'u1',
+      telefon: null,
     },
   ],
   invites: [],

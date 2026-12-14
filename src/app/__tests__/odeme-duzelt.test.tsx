@@ -8,6 +8,7 @@ import { managerDb, payment } from '@/test/factories';
 import { renderScreen } from '@/test/render';
 
 const routes = {
+  'dekont-incele': () => null,
   'odeme-duzelt': EditPayment,
   'yonetici/daireler/[id]': UnitDetail,
   index: () => null,
@@ -37,6 +38,23 @@ describe('Ödeme düzeltme (yönetici)', () => {
     expect(dialogs.lastSheet().options).toEqual(
       expect.arrayContaining([tr.payment.edit, tr.payment.revert, tr.payment.cancel]),
     );
+  });
+
+  it('dekontlu ödemede defterden dekont incelenebilir', async () => {
+    const dialogs = captureDialogs();
+    await renderScreen('/yonetici/daireler/unit-1', routes, {
+      db: db({ dekont_url: 'bld-1/unit-1/1.jpg' }),
+    });
+    await fireEvent.press(await screen.findByText('+10.000,00 ₺'));
+    expect(dialogs.lastSheet().options[0]).toBe(tr.review.open);
+  });
+
+  it('onay bekleyen ödemeye dokununca dekont ve onay ekranı açılır', async () => {
+    const { router } = await renderScreen('/yonetici/daireler/unit-1', routes, {
+      db: db({ dekont_url: 'bld-1/unit-1/1.jpg', durum: 'onay_bekliyor', karar_veren: null }),
+    });
+    await fireEvent.press(await screen.findByText('+10.000,00 ₺'));
+    await waitFor(() => expect(router).toHavePathname('/dekont-incele'));
   });
 
   it('yöneticinin kendi kaydettiği ödemede onayı geri al yoktur', async () => {
