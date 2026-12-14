@@ -14,6 +14,11 @@ curl -fsSL -o "$OUT/AppleWWDRCAG3.cer" https://www.apple.com/certificateauthorit
 
 npx --yes eas-cli@latest build -p ios --profile production --local --non-interactive \
   --output "$OUT/bina-defteri.ipa" 2>&1 | tee "$OUT/build.log" || { echo "DERLEME BASARISIZ"; exit 1; }
-npx --yes eas-cli@latest submit -p ios --path "$OUT/bina-defteri.ipa" --non-interactive 2>&1 \
-  | tee "$OUT/submit.log" || { echo "YUKLEME BASARISIZ"; exit 1; }
+# App Store Connect bazen geçerli anahtarı bir kez reddediyor; ikinci deneme geçiyor.
+for deneme in 1 2; do
+  npx --yes eas-cli@latest submit -p ios --path "$OUT/bina-defteri.ipa" --non-interactive 2>&1 \
+    | tee "$OUT/submit.log" && break
+  [ $deneme = 2 ] && { echo "YUKLEME BASARISIZ"; exit 1; }
+  sleep 120
+done
 echo "BITTI"
