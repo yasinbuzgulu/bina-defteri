@@ -7,7 +7,7 @@ Paket adı (değişmez): `com.yasinbuzgulu.binadefteri`.
 
 | Alan | Metin | Sınır |
 | --- | --- | --- |
-| Uygulama adı | Bina Defteri: Aidat ve Apartman | 30 |
+| Uygulama adı | Bina Defteri: Aidat Takibi | 30 |
 | Kısa açıklama | Aidat, ödeme, gider ve duyurular tek defterde. Gönüllü yöneticiler için. | 80 |
 | Tam açıklama | `app-store-tr.md` > Açıklama bölümü aynen (4000 sınırının altında); sonuna "Android ve iPhone kullanıcıları aynı apartmanda birlikte çalışır." satırı eklenir | 4000 |
 | Kategori | İş (Business) — Play'de "Verimlilik" yerine yöneticiler bu kategoriyi arıyor; Finans da olur | |
