@@ -17,7 +17,7 @@ code directly on the code screen.
   E-mail: demo@binadefteri.app
   Code:   246810
 The demo account is the manager of a sample building ("Lale Apartmanı")
-with 12 units, four months of dues, payments, pending "I paid" notices,
+with 13 units, four months of dues, payments, pending "I paid" notices,
 expenses and announcements, so every feature can be tried.
 
 FIRST SCREEN
