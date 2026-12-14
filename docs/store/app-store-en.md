@@ -23,7 +23,7 @@ FOR MANAGERS
 • Send each unit a personal invite code by WhatsApp, SMS or e-mail.
 • Charge the month's dues to every unit in one tap; add one-off charges like heating or repairs.
 • Record payments: they settle the oldest debt first, with partial and over-payments handled for you.
-• Review residents' "I paid" notices with their receipt; approve, or decline with a reason.
+• Get notified when a resident reports a payment; view the receipt on the same screen and approve, or decline with a reason. The resident is notified of the result.
 • Log expenses with a photo of the receipt; get a monthly income/expense summary and fund balance.
 • Post announcements and see who has read them.
 • Ready-made PDF reports: unit-by-month dues chart, debtor list, unit statement, monthly and yearly reports.

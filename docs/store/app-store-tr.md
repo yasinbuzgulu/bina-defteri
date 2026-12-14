@@ -27,7 +27,7 @@ YÖNETİCİ İÇİN
 • Her daireye özel davet kodu gönderin; WhatsApp, SMS ya da e-postayla paylaşın.
 • Aylık aidatı tek dokunuşla tüm dairelere yazın; yakıt, tadilat gibi ek borçları ekleyin.
 • Ödemeyi kaydedin: en eski borçtan başlayarak kapanır, kısmi ödeme ve fazla ödeme otomatik hesaplanır.
-• Sakinlerin "Ödedim" bildirimlerini dekontuyla görün, onaylayın ya da nedenini yazarak reddedin.
+• Sakin "Ödedim" dediğinde anında bildirim alın; dekontu aynı ekranda görüp onaylayın ya da nedenini yazarak reddedin. Sakin de sonucu bildirimle öğrenir.
 • Giderleri fiş fotoğrafıyla kaydedin; aylık gelir-gider özeti ve kasa bakiyesi hazır.
 • Duyuru yayınlayın; kimlerin okuduğunu görün.
 • Hazır raporlar: daire daire, ay ay aidat çizelgesi; borçlu listesi; daire ekstresi; aylık ve yıllık faaliyet raporu (PDF, paylaşılabilir).
